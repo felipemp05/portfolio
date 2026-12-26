@@ -1,0 +1,6 @@
+packages:
+  - "."
+overrides:
+  browserslist: 4.30.0
+  baseline-browser-mapping: 2.11.46
+  source-map-js: 1.2.2
