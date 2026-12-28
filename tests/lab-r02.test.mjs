@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { advanceRequest, healthStatus, moveJourney, parseHealthReport, routeTask, SAMPLE_REPORTS, START, WORKFLOW_START } from '../lib/lab-r02.mjs'
+import { advanceRequest, assistantFlow, healthStatus, moveJourney, parseHealthReport, routeTask, SAMPLE_REPORTS, START, WORKFLOW_START } from '../lib/lab-r02.mjs'
 test('report accepts only valid bounded numeric metrics and retains no extra fields',()=>{
   const source = {...SAMPLE_REPORTS[0],device:'private-device',username:'private-user'}
   assert.deepEqual(parseHealthReport(JSON.stringify(source)),SAMPLE_REPORTS[0])
@@ -36,4 +36,14 @@ test('tickets progress independently and never reopen without reset',()=>{
   assert.equal(next[1],WORKFLOW_START[1])
   assert.equal(advanceRequest(next,1)[0].status,'done')
   assert.equal(advanceRequest(WORKFLOW_START,3)[2],WORKFLOW_START[2])
+})
+
+test('assistant examples prepare local drafts and cannot bypass the simulated external gate',()=>{
+  assert.deepEqual(assistantFlow('routine',false,false),{route:'rule',state:'ready'})
+  assert.deepEqual(assistantFlow('voice',false,true),{route:'rule',state:'prepared'})
+  assert.deepEqual(assistantFlow('slack',false,true),{route:'local',state:'prepared'})
+  assert.deepEqual(assistantFlow('external',false,true),{route:'blocked',state:'blocked'})
+  assert.deepEqual(assistantFlow('external',true,false),{route:'authorized',state:'ready'})
+  assert.deepEqual(assistantFlow('external',true,true),{route:'authorized',state:'prepared'})
+  assert.deepEqual(assistantFlow('external',false,false),{route:'blocked',state:'blocked'})
 })
