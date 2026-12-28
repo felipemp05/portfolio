@@ -10,3 +10,7 @@ export function moveJourney(state: Journey, dx: number, dy: number): Journey
 export const WORKFLOW_START: Request[]
 export function advanceRequest(rows: Request[], id: number): Request[]
 export function routeTask(task: "reminder" | "summary" | "external", permission: boolean): "rule" | "local" | "authorized" | "blocked"
+
+export function assistantFlow(scenario: "routine" | "slack" | "external" | "voice", permission: boolean, prepared: boolean): {
+  route: "rule" | "local" | "authorized" | "blocked"; state: "ready" | "prepared" | "blocked";
+}

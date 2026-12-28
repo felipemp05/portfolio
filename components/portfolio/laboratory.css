@@ -70,3 +70,21 @@
 
 @media(max-width:650px){.lab-chip,.lab-import,.lab-game-actions button,.lab-ticket button,.lab-icon-btn{min-height:44px}.lab-game-actions button{min-width:44px}.lab-icon-btn{width:44px}}
 @media(max-width:650px){.lab-metric-top{min-height:58px;align-content:start}}
+
+/* Assistant project exhibit: a truthful, entirely local example flow. */
+.lab-assistant-proof{display:flex;gap:7px;align-items:center;font:.73rem DM Mono,monospace;color:#b9d8ff;margin:-5px 0 11px;line-height:1.5}
+.lab-assistant-modules{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.lab-assistant-modules>span{font-size:.72rem;line-height:1.3;border:1px solid #526988;border-radius:3px;padding:5px 8px;background:#243b5b;color:#e1ecfa}
+.lab-assistant-output ol{grid-column:2;margin:3px 0 0;padding:0 0 0 16px;color:#bdcde4;font-size:.74rem;line-height:1.5}
+.lab-assistant-output li+li{margin-top:4px}
+.lab-assistant-actions{display:grid;gap:7px;margin-top:10px}
+.lab-assistant-actions .lab-permission{margin:0;min-height:42px}
+.lab-assistant-prepare{display:flex;align-items:center;justify-content:center;gap:7px;min-height:42px;border:1px solid #6387b9;border-radius:4px;color:#fff;background:#315b9a;font-size:.78rem!important;font-weight:700;padding:8px 10px}
+.lab-assistant-prepare:hover:not(:disabled){background:#4475b8}
+.lab-assistant-prepare:disabled{color:#a4b8d2;background:#243a57;border-color:#48617c;opacity:.78}
+.lab-assistant-result{margin:10px 0 0;padding:10px 11px;border-left:3px solid #5d83b9;background:#1d3451;display:flex;flex-direction:column;gap:4px;font-size:.73rem;line-height:1.55;color:#dce9fc}
+.lab-assistant-result.prepared{border-color:#8dbdff;background:#294979}
+.lab-assistant-result.blocked{border-color:#dcb57a;background:#40384a;color:#f6dfb5}
+.lab-assistant-result small{font:.66rem DM Mono,monospace;color:#c7d8ee;line-height:1.4}
+.lab-project-grid{align-items:start}
+@media(max-width:650px){.lab-assistant-actions button{min-height:44px}}
