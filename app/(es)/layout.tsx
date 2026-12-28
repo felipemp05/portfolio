@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import "../globals.css";
 export const metadata: Metadata = {
-  metadataBase: new URL("https://fmportfolio.vercel.app"),
+  metadataBase: new URL("https://www.felipemp.dev"),
   icons: { icon: "/icon.svg" },
   openGraph: { type:"website", siteName:"Felipe Muñoz", title:"Felipe Muñoz · Software developer", images:["/perfil.webp"] },
 };
