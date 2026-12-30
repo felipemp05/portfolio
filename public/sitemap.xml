@@ -24,4 +24,136 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://www.felipemp.dev/en/lab"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.felipemp.dev/lab"/>
   </url>
+  <url>
+    <loc>https://www.felipemp.dev/lab/blog</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.felipemp.dev/lab/blog"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.felipemp.dev/en/lab/blog"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.felipemp.dev/lab/blog"/>
+  </url>
+  <url>
+    <loc>https://www.felipemp.dev/en/lab/blog</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.felipemp.dev/lab/blog"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.felipemp.dev/en/lab/blog"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.felipemp.dev/lab/blog"/>
+  </url>
+  <url>
+    <loc>https://www.felipemp.dev/lab/blog/cuentas-seguras-y-phishing</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.felipemp.dev/lab/blog/cuentas-seguras-y-phishing"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.felipemp.dev/en/lab/blog/cuentas-seguras-y-phishing"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.felipemp.dev/lab/blog/cuentas-seguras-y-phishing"/>
+  </url>
+  <url>
+    <loc>https://www.felipemp.dev/en/lab/blog/cuentas-seguras-y-phishing</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.felipemp.dev/lab/blog/cuentas-seguras-y-phishing"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.felipemp.dev/en/lab/blog/cuentas-seguras-y-phishing"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.felipemp.dev/lab/blog/cuentas-seguras-y-phishing"/>
+  </url>
+  <url>
+    <loc>https://www.felipemp.dev/lab/blog/copias-y-recuperacion</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.felipemp.dev/lab/blog/copias-y-recuperacion"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.felipemp.dev/en/lab/blog/copias-y-recuperacion"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.felipemp.dev/lab/blog/copias-y-recuperacion"/>
+  </url>
+  <url>
+    <loc>https://www.felipemp.dev/en/lab/blog/copias-y-recuperacion</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.felipemp.dev/lab/blog/copias-y-recuperacion"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.felipemp.dev/en/lab/blog/copias-y-recuperacion"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.felipemp.dev/lab/blog/copias-y-recuperacion"/>
+  </url>
+  <url>
+    <loc>https://www.felipemp.dev/lab/blog/automatizar-antes-de-mover</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.felipemp.dev/lab/blog/automatizar-antes-de-mover"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.felipemp.dev/en/lab/blog/automatizar-antes-de-mover"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.felipemp.dev/lab/blog/automatizar-antes-de-mover"/>
+  </url>
+  <url>
+    <loc>https://www.felipemp.dev/en/lab/blog/automatizar-antes-de-mover</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.felipemp.dev/lab/blog/automatizar-antes-de-mover"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.felipemp.dev/en/lab/blog/automatizar-antes-de-mover"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.felipemp.dev/lab/blog/automatizar-antes-de-mover"/>
+  </url>
+  <url>
+    <loc>https://www.felipemp.dev/lab/blog/automatizacion-datos-confiables</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.felipemp.dev/lab/blog/automatizacion-datos-confiables"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.felipemp.dev/en/lab/blog/automatizacion-datos-confiables"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.felipemp.dev/lab/blog/automatizacion-datos-confiables"/>
+  </url>
+  <url>
+    <loc>https://www.felipemp.dev/en/lab/blog/automatizacion-datos-confiables</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.felipemp.dev/lab/blog/automatizacion-datos-confiables"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.felipemp.dev/en/lab/blog/automatizacion-datos-confiables"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.felipemp.dev/lab/blog/automatizacion-datos-confiables"/>
+  </url>
+  <url>
+    <loc>https://www.felipemp.dev/lab/blog/primeros-datos-tablas-csv</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.felipemp.dev/lab/blog/primeros-datos-tablas-csv"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.felipemp.dev/en/lab/blog/primeros-datos-tablas-csv"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.felipemp.dev/lab/blog/primeros-datos-tablas-csv"/>
+  </url>
+  <url>
+    <loc>https://www.felipemp.dev/en/lab/blog/primeros-datos-tablas-csv</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.felipemp.dev/lab/blog/primeros-datos-tablas-csv"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.felipemp.dev/en/lab/blog/primeros-datos-tablas-csv"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.felipemp.dev/lab/blog/primeros-datos-tablas-csv"/>
+  </url>
+  <url>
+    <loc>https://www.felipemp.dev/lab/blog/metricas-graficas-y-conclusiones</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.felipemp.dev/lab/blog/metricas-graficas-y-conclusiones"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.felipemp.dev/en/lab/blog/metricas-graficas-y-conclusiones"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.felipemp.dev/lab/blog/metricas-graficas-y-conclusiones"/>
+  </url>
+  <url>
+    <loc>https://www.felipemp.dev/en/lab/blog/metricas-graficas-y-conclusiones</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.felipemp.dev/lab/blog/metricas-graficas-y-conclusiones"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.felipemp.dev/en/lab/blog/metricas-graficas-y-conclusiones"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.felipemp.dev/lab/blog/metricas-graficas-y-conclusiones"/>
+  </url>
+  <url>
+    <loc>https://www.felipemp.dev/lab/blog/prompts-claros-en-cinco-pasos</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.felipemp.dev/lab/blog/prompts-claros-en-cinco-pasos"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.felipemp.dev/en/lab/blog/prompts-claros-en-cinco-pasos"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.felipemp.dev/lab/blog/prompts-claros-en-cinco-pasos"/>
+  </url>
+  <url>
+    <loc>https://www.felipemp.dev/en/lab/blog/prompts-claros-en-cinco-pasos</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.felipemp.dev/lab/blog/prompts-claros-en-cinco-pasos"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.felipemp.dev/en/lab/blog/prompts-claros-en-cinco-pasos"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.felipemp.dev/lab/blog/prompts-claros-en-cinco-pasos"/>
+  </url>
+  <url>
+    <loc>https://www.felipemp.dev/lab/blog/evaluar-y-mejorar-prompts</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.felipemp.dev/lab/blog/evaluar-y-mejorar-prompts"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.felipemp.dev/en/lab/blog/evaluar-y-mejorar-prompts"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.felipemp.dev/lab/blog/evaluar-y-mejorar-prompts"/>
+  </url>
+  <url>
+    <loc>https://www.felipemp.dev/en/lab/blog/evaluar-y-mejorar-prompts</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.felipemp.dev/lab/blog/evaluar-y-mejorar-prompts"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.felipemp.dev/en/lab/blog/evaluar-y-mejorar-prompts"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.felipemp.dev/lab/blog/evaluar-y-mejorar-prompts"/>
+  </url>
+  <url>
+    <loc>https://www.felipemp.dev/lab/blog/ia-como-companera-de-depuracion</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.felipemp.dev/lab/blog/ia-como-companera-de-depuracion"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.felipemp.dev/en/lab/blog/ia-como-companera-de-depuracion"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.felipemp.dev/lab/blog/ia-como-companera-de-depuracion"/>
+  </url>
+  <url>
+    <loc>https://www.felipemp.dev/en/lab/blog/ia-como-companera-de-depuracion</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.felipemp.dev/lab/blog/ia-como-companera-de-depuracion"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.felipemp.dev/en/lab/blog/ia-como-companera-de-depuracion"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.felipemp.dev/lab/blog/ia-como-companera-de-depuracion"/>
+  </url>
+  <url>
+    <loc>https://www.felipemp.dev/lab/blog/ia-para-escribir-pruebas-unitarias</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.felipemp.dev/lab/blog/ia-para-escribir-pruebas-unitarias"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.felipemp.dev/en/lab/blog/ia-para-escribir-pruebas-unitarias"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.felipemp.dev/lab/blog/ia-para-escribir-pruebas-unitarias"/>
+  </url>
+  <url>
+    <loc>https://www.felipemp.dev/en/lab/blog/ia-para-escribir-pruebas-unitarias</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.felipemp.dev/lab/blog/ia-para-escribir-pruebas-unitarias"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.felipemp.dev/en/lab/blog/ia-para-escribir-pruebas-unitarias"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.felipemp.dev/lab/blog/ia-para-escribir-pruebas-unitarias"/>
+  </url>
 </urlset>

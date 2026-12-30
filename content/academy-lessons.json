@@ -1,0 +1,1508 @@
+[
+  {
+    "slug": "cuentas-seguras-y-phishing",
+    "category": "cybersecurity",
+    "minutes": 6,
+    "title": {
+      "es": "Cuentas seguras: dos llaves y un mensaje sospechoso",
+      "en": "Secure accounts: two keys and a suspicious message"
+    },
+    "summary": {
+      "es": "Reconoce intentos de engaño y protege tus cuentas con contraseñas únicas y autenticación multifactor.",
+      "en": "Spot deception and protect your accounts with unique passwords and multi-factor authentication."
+    },
+    "sections": [
+      {
+        "title": {
+          "es": "La puerta de entrada",
+          "en": "The front door"
+        },
+        "body": {
+          "es": [
+            "Piensa en tu cuenta de correo como una casa. Si alguien entra, no solo ve tus mensajes: puede intentar recuperar otras cuentas desde allí. Una contraseña es una llave que permite demostrar que conoces un secreto. Si utilizas la misma en muchas páginas, perder una sola llave pone en riesgo varias puertas.",
+            "Usa contraseñas largas y diferentes por servicio. Un gestor de contraseñas te ayuda a generarlas y guardarlas; protégelo especialmente. Evita anotar credenciales en documentos compartidos o enviarlas por chat. Una contraseña difícil de adivinar reduce un riesgo, pero no detiene a alguien que consigue engañarte para que se la entregues."
+          ],
+          "en": [
+            "Think of your email account as a house. An intruder could not only read your messages but also try to recover other accounts from there. A password is a key that proves you know a secret. Reusing it across websites means losing one key puts several doors at risk.",
+            "Use a long, unique password for each service. A password manager helps you create and store them; protect the manager especially well. Avoid recording credentials in shared documents or sending them in chats. A hard-to-guess password reduces one risk, but it cannot stop someone from tricking you into giving it away."
+          ]
+        }
+      },
+      {
+        "title": {
+          "es": "Una segunda prueba de identidad",
+          "en": "A second proof of identity"
+        },
+        "body": {
+          "es": [
+            "La autenticación multifactor, o MFA, exige pruebas de diferentes tipos para iniciar sesión: algo que sabes, algo que tienes o algo que eres. Dos contraseñas no son dos factores. Combinar una contraseña con una llave de seguridad o una aplicación de autenticación añade otra barrera.",
+            "Las llaves de seguridad compatibles con FIDO y las passkeys ofrecen resistencia al phishing cuando el servicio las admite y se configuran correctamente. Los códigos temporales de una app o SMS mejoran la protección frente a utilizar solo una contraseña, pero pueden seguir siendo robados mediante engaños. No compartas códigos ni apruebes solicitudes de acceso que tú no hayas iniciado. Mantén también tus métodos de recuperación en un lugar seguro."
+          ],
+          "en": [
+            "Multi-factor authentication, or MFA, requires proofs of different types to sign in: something you know, something you have, or something you are. Two passwords are not two factors. Combining a password with a security key or an authenticator app adds another barrier.",
+            "FIDO-compatible security keys and passkeys provide phishing resistance when the service supports them and they are set up correctly. Temporary app or SMS codes improve protection over a password alone, but deception can still lead to their theft. Never share codes or approve sign-in requests you did not initiate. Keep your recovery methods safe as well."
+          ]
+        }
+      },
+      {
+        "title": {
+          "es": "No confíes solo en el aspecto",
+          "en": "Do not trust appearances alone"
+        },
+        "body": {
+          "es": [
+            "El phishing es un engaño para lograr que compartas información, abras un archivo peligroso o entres a un sitio fraudulento. Puede llegar por correo, mensajes, redes sociales o llamadas. La prisa, una petición inesperada de datos y un remitente extraño son pistas, no pruebas por sí solas. Incluso un mensaje bien escrito puede ser falso.",
+            "Ante una duda, detente. Abre por separado la aplicación oficial o la dirección que ya conoces; no sigas el enlace del mensaje. Verifica directamente con la organización. Si parece fraudulento, utiliza la opción de denunciar de tu servicio y sigue el protocolo de soporte de tu empresa si ocurre en el trabajo."
+          ],
+          "en": [
+            "Phishing is deception meant to make you share information, open a harmful file, or visit a fraudulent website. It can arrive by email, messaging, social media, or phone. Urgency, unexpected requests for information, and an unfamiliar sender are clues, not proof on their own. Even a well-written message can be fake.",
+            "When in doubt, stop. Open the official app or the address you already know separately; do not follow the message's link. Check directly with the organization. If it appears fraudulent, use your service's reporting feature and follow your workplace support procedure if it happens at work."
+          ]
+        }
+      },
+      {
+        "title": {
+          "es": "Práctica: tres situaciones ficticias",
+          "en": "Practice: three fictional situations"
+        },
+        "body": {
+          "es": [
+            "Sin abrir enlaces ni usar cuentas reales, escribe en una hoja la acción que tomarías. Situación A: llega un aviso inesperado que solicita un código de inicio de sesión. Situación B: tú acabas de abrir la app oficial y solicitas una verificación que coincide con tu intento. Situación C: una notificación de acceso aparece cuando no estás intentando entrar.",
+            "Comprueba tus decisiones: en A, no entregues el código y verifica por un canal conocido. En B, valida que la solicitud corresponde exactamente al inicio que hiciste antes de completarla. En C, rechaza la solicitud y revisa la seguridad de la cuenta desde la aplicación legítima. Si sospechas que alguien ya accedió, revisa sesiones y recuperación, cambia la contraseña comprometida desde un dispositivo confiable y pide ayuda al soporte correspondiente."
+          ],
+          "en": [
+            "Without opening links or using real accounts, write down what you would do. Situation A: an unexpected notice asks for a login code. Situation B: you just opened the official app and requested verification that matches your attempt. Situation C: an access notification appears when you are not trying to sign in.",
+            "Check your decisions: in A, do not provide the code and verify through a known channel. In B, confirm that the request matches your exact sign-in attempt before completing it. In C, reject the request and review account security from the legitimate app. If you suspect someone already gained access, review sessions and recovery options, change the compromised password on a trusted device, and seek appropriate support."
+          ]
+        }
+      }
+    ],
+    "glossary": [
+      {
+        "term": {
+          "es": "Autenticación",
+          "en": "Authentication"
+        },
+        "definition": {
+          "es": "Comprobar la identidad de quien quiere acceder a un sistema.",
+          "en": "Verifying the identity of someone trying to access a system."
+        }
+      },
+      {
+        "term": {
+          "es": "MFA",
+          "en": "MFA"
+        },
+        "definition": {
+          "es": "Autenticación con más de un tipo de prueba de identidad.",
+          "en": "Authentication using more than one type of identity proof."
+        }
+      },
+      {
+        "term": {
+          "es": "Phishing",
+          "en": "Phishing"
+        },
+        "definition": {
+          "es": "Engaño que intenta conseguir información o provocar una acción insegura.",
+          "en": "Deception intended to obtain information or trigger an unsafe action."
+        }
+      },
+      {
+        "term": {
+          "es": "Passkey",
+          "en": "Passkey"
+        },
+        "definition": {
+          "es": "Credencial criptográfica que permite autenticarse sin compartir una contraseña con el sitio.",
+          "en": "A cryptographic credential that enables sign-in without sharing a password with the site."
+        }
+      }
+    ],
+    "exercise": {
+      "question": {
+        "es": "Usas una contraseña diferente en cada servicio y recibes un código inesperado. ¿Debes compartirlo con alguien que afirma ser de soporte? ¿Qué harías?",
+        "en": "You use a different password for every service and receive an unexpected code. Should you share it with someone claiming to work for support? What would you do?"
+      },
+      "answer": {
+        "es": "No. No compartas el código; comprueba la cuenta mediante un canal oficial que tú hayas abierto y rechaza accesos que no iniciaste. La contraseña única ayuda, pero el código sigue siendo una credencial.",
+        "en": "No. Do not share the code; check the account through an official channel you opened yourself and reject sign-ins you did not initiate. A unique password helps, but the code is still a credential."
+      }
+    },
+    "sources": [
+      {
+        "title": "FTC — How to recognize and avoid phishing scams",
+        "url": "https://consumer.ftc.gov/articles/how-recognize-avoid-phishing-scams",
+        "accessed": "2026-12-30"
+      },
+      {
+        "title": "NIST — Digital Identity Guidelines: Authenticators",
+        "url": "https://pages.nist.gov/800-63-4/sp800-63b/authenticators/",
+        "accessed": "2026-12-30"
+      },
+      {
+        "title": "Microsoft Support — Protect yourself from online scams and attacks",
+        "url": "https://support.microsoft.com/en-us/support/protect-yourself-from-online-scams-and-attacks",
+        "accessed": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "slug": "copias-y-recuperacion",
+    "category": "cybersecurity",
+    "minutes": 6,
+    "title": {
+      "es": "Copias de seguridad: aprender a recuperar, no solo a guardar",
+      "en": "Backups: learning to recover, not just to save"
+    },
+    "summary": {
+      "es": "Comprende la diferencia entre copia, sincronización y restauración con una práctica sin riesgo sobre archivos ficticios.",
+      "en": "Understand the difference between backup, synchronization and recovery using a risk-free exercise with fictional files."
+    },
+    "sections": [
+      {
+        "title": {
+          "es": "Una copia no es una promesa",
+          "en": "A copy is not a promise"
+        },
+        "body": {
+          "es": [
+            "Imagina que llevas un cuaderno único con todas tus tareas. Si se moja, pierdes el trabajo. Una fotografía de algunas páginas ayuda, pero ¿podrías volver a leerlas completas? En informática, una copia de seguridad o backup es una copia que conservas para recuperar información si el original se pierde, se daña o cambia por error.",
+            "La seguridad no solo consiste en impedir que alguien vea tus documentos. También importa que la información siga siendo correcta y esté disponible cuando la necesitas. Los fallos de almacenamiento, una eliminación accidental o un programa malicioso pueden dejar tus archivos inaccesibles."
+          ],
+          "en": [
+            "Imagine carrying your only notebook with all your homework. If it gets wet, you lose your work. A photo of a few pages helps, but could you read them all again? In computing, a backup is a copy you retain so that you can recover information if the original is lost, damaged, or accidentally changed.",
+            "Security is not just about preventing someone from seeing your documents. Information also needs to stay correct and available when you need it. Storage failures, accidental deletion, or malicious software can make your files inaccessible."
+          ]
+        }
+      },
+      {
+        "title": {
+          "es": "Sincronizar no siempre significa respaldar",
+          "en": "Syncing is not always backing up"
+        },
+        "body": {
+          "es": [
+            "La sincronización mantiene archivos alineados entre dispositivos. Si modificas un documento en un equipo, puede actualizarse en otro. Eso es cómodo, pero un cambio perjudicial también puede propagarse. Algunos servicios tienen historial de versiones o papelera: comprueba sus condiciones de recuperación, no des por hecho que conservarán todo para siempre.",
+            "Una copia que permanece aislada del equipo principal reduce la exposición a un mismo fallo. Una forma de planear consiste en mantener tres copias de los datos contando el original, en al menos dos medios de almacenamiento distintos, con al menos una copia fuera de la ubicación principal. Para información sensible, combina aislamiento, cifrado y control de acceso. La guía de CISA recomienda mantener copias críticas desconectadas y probar su recuperación periódicamente."
+          ],
+          "en": [
+            "Synchronization keeps files aligned across devices. Edit a document on one computer and the other may receive the change. That is handy, but a harmful change can propagate too. Some services have version history or a recovery bin: check their recovery conditions rather than assuming they keep everything forever.",
+            "A copy isolated from the main computer reduces exposure to the same failure. One way to plan is to keep three copies of the data including the original, across at least two different storage media, with at least one copy away from the main location. For sensitive information, combine isolation, encryption and access control. CISA's guidance recommends keeping critical backups offline and testing recovery regularly."
+          ]
+        }
+      },
+      {
+        "title": {
+          "es": "Práctica guiada: restaurar sin borrar nada",
+          "en": "Guided practice: restore without deleting anything"
+        },
+        "body": {
+          "es": [
+            "Usa únicamente una carpeta de prueba propia. Crea tres subcarpetas llamadas original, copia y restaurado. En original, crea una nota ficticia de texto llamada tareas.txt con dos líneas: 'Leer unidad 1' y 'Practicar 10 minutos'. Usa el explorador de archivos para copiarla (no moverla) a copia. Anota la fecha de la copia.",
+            "Ahora añade una tercera línea a la nota de original: 'Leer unidad 2'. Conserva ambos archivos. Copia tareas.txt desde copia hacia restaurado y abre la nota recuperada. Debes encontrar las dos primeras líneas, no la tercera. Has comprobado que recuperaste el estado de la fecha anterior sin sobrescribir el original actual.",
+            "Las tres carpetas están en el mismo equipo: esto enseña el proceso, pero no es todavía un respaldo resistente a la pérdida del disco. En una situación real protege y separa la copia, define cuánto trabajo reciente puedes permitirte perder y cuánto tiempo admite el servicio sin funcionar. Añade pruebas periódicas y no concedas a toda aplicación acceso de administrador a tus respaldos; concede solo lo necesario para su tarea."
+          ],
+          "en": [
+            "Use only a test folder of your own. Create three subfolders named original, copia and restaurado. In original, create a fictional text note called tareas.txt with two lines: 'Read unit 1' and 'Practice 10 minutes'. Use your file manager to copy it (not move it) to copia. Note the backup date.",
+            "Now add a third line to the note in original: 'Read unit 2'. Keep both files. Copy tareas.txt from copia to restaurado and open the recovered note. You should find the first two lines, not the third. You have confirmed that you recovered the earlier state without overwriting the current original.",
+            "All three folders are on the same computer: that teaches the process but is not yet a backup resilient to drive loss. In a real situation, protect and separate the copy, decide how much recent work you can afford to lose and how long the service may be unavailable. Add periodic tests; do not give every app administrator access to backups, only the access necessary for its task."
+          ]
+        }
+      },
+      {
+        "title": {
+          "es": "Qué hacer después",
+          "en": "What to do next"
+        },
+        "body": {
+          "es": [
+            "Empieza identificando qué datos son importantes y quién necesita acceder a ellos. Haz una copia de prueba y recupera un archivo antes de confiar en tu procedimiento. Asegúrate de que nadie pueda modificar las copias aisladas sin autorización. Para un servidor o empresa, documenta responsables, frecuencia, tiempos y lugar de recuperación; este ejercicio es solo el primer paso."
+          ],
+          "en": [
+            "Start by identifying important data and who needs access. Create a test backup and recover one file before trusting the procedure. Ensure nobody can change isolated copies without authorization. For a server or business, document who is responsible, the frequency, timing, and recovery location; this exercise is only the first step."
+          ]
+        }
+      }
+    ],
+    "glossary": [
+      {
+        "term": {
+          "es": "Backup",
+          "en": "Backup"
+        },
+        "definition": {
+          "es": "Copia de información destinada a recuperarla después de una pérdida o cambio.",
+          "en": "A copy of information retained to recover it after loss or change."
+        }
+      },
+      {
+        "term": {
+          "es": "Restauración",
+          "en": "Restore"
+        },
+        "definition": {
+          "es": "Recuperar información desde una copia y comprobar que funciona.",
+          "en": "Recovering information from a copy and checking that it works."
+        }
+      },
+      {
+        "term": {
+          "es": "Sincronización",
+          "en": "Synchronization"
+        },
+        "definition": {
+          "es": "Mantener versiones de información alineadas entre ubicaciones.",
+          "en": "Keeping versions of information aligned across locations."
+        }
+      },
+      {
+        "term": {
+          "es": "Mínimo privilegio",
+          "en": "Least privilege"
+        },
+        "definition": {
+          "es": "Conceder únicamente los accesos necesarios para una tarea autorizada.",
+          "en": "Granting only the access necessary for an authorized task."
+        }
+      }
+    ],
+    "exercise": {
+      "question": {
+        "es": "Tienes original y copia en el mismo disco. Si ese disco deja de funcionar, ¿qué recuperarías? ¿Qué mejora propones sin borrar tus archivos actuales?",
+        "en": "You have an original and its copy on the same drive. If that drive fails, what could you recover? What improvement would you propose without deleting your current files?"
+      },
+      "answer": {
+        "es": "No puedes asegurar recuperar ninguno si las dos copias dependen del disco averiado. Añade una copia protegida en otro medio, preferentemente una fuera de la ubicación principal o desconectada según el riesgo, y verifica que puedes restaurar desde ella. Conserva los originales.",
+        "en": "You cannot be sure of recovering either if both copies depend on the failed drive. Add a protected backup on separate media, ideally one off-site or disconnected depending on the risk, and verify that you can restore from it. Keep the originals."
+      }
+    },
+    "sources": [
+      {
+        "title": "CISA — #StopRansomware Guide, capítulo de preparación",
+        "url": "https://www.cisa.gov/sites/default/files/2025-03/StopRansomware-Guide%20508.pdf#page=5",
+        "accessed": "2026-12-30"
+      },
+      {
+        "title": "NIST — Least privilege glossary",
+        "url": "https://csrc.nist.gov/glossary/term/least_privilege",
+        "accessed": "2026-12-30"
+      },
+      {
+        "title": "CISA — Data Backup Options (3-2-1 rule)",
+        "url": "https://www.cisa.gov/sites/default/files/publications/data_backup_options.pdf#page=1",
+        "accessed": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "slug": "automatizar-antes-de-mover",
+    "category": "automation",
+    "minutes": 6,
+    "title": {
+      "es": "Automatizar tareas: primero prueba, después actúa",
+      "en": "Task automation: test first, then act"
+    },
+    "summary": {
+      "es": "Crea tu primer plan automático para clasificar archivos de ejemplo, sin tocar tu disco ni mover documentos.",
+      "en": "Create your first automated plan for classifying fictional files without touching your drive or moving documents."
+    },
+    "sections": [
+      {
+        "title": {
+          "es": "Una receta repetible",
+          "en": "A repeatable recipe"
+        },
+        "body": {
+          "es": [
+            "Imagina que cada tarde debes clasificar cincuenta hojas en carpetas. Siempre sigues la misma regla: los dibujos en una caja, las tablas en otra. La automatización es transformar una tarea repetitiva en instrucciones que una máquina pueda ejecutar, de modo que no tengas que repetir manualmente cada paso.",
+            "Para diseñarla, responde cuatro preguntas: ¿qué información entra?, ¿qué reglas aplicamos?, ¿qué resultado esperamos? y ¿qué hacemos cuando algo no encaja? El conjunto ordenado de instrucciones se llama algoritmo. Un programa puede aplicarlo con rapidez, pero no comprende por sí solo si las instrucciones eran adecuadas. Un error repetido cien veces sigue siendo un error."
+          ],
+          "en": [
+            "Imagine sorting fifty sheets into folders every afternoon. You follow the same rule each time: drawings in one box, tables in another. Automation turns a repetitive task into instructions a machine can follow so you do not need to repeat each step by hand.",
+            "To design it, answer four questions: What information comes in? What rules apply? What result do we expect? What happens when something does not fit? An ordered set of instructions is an algorithm. A program can apply one quickly, but it does not know on its own whether those instructions are appropriate. An error repeated a hundred times is still an error."
+          ]
+        }
+      },
+      {
+        "title": {
+          "es": "De la regla al plan",
+          "en": "From rule to plan"
+        },
+        "body": {
+          "es": [
+            "En este ejemplo imaginamos una pequeña carpeta con cinco nombres de archivo. La extensión es la parte final, como .pdf o .png. Nos servirá para proponer una categoría. Si no conocemos una extensión, enviamos su propuesta a revisión, en vez de decidir a ciegas. La extensión no garantiza que el contenido sea seguro ni que tenga el tipo indicado: para este ejercicio solo la usamos como etiqueta de clasificación.",
+            "Trabajaremos con Python 3 y sus herramientas incorporadas. No necesitas instalar paquetes ni acceder al disco. PurePath analiza un nombre de ruta sin abrir, crear ni modificar archivos. La lista names representa nuestros archivos ficticios; folders es un diccionario, una tabla de reglas que relaciona extensiones con carpetas. Un bucle for recorre cada nombre. lower convierte la extensión a minúsculas para que .PNG también coincida con .png."
+          ],
+          "en": [
+            "In this example, imagine a small folder with five filenames. An extension is the final portion, such as .pdf or .png. It will help us suggest a category. If we do not know an extension, we suggest review instead of making a blind decision. An extension does not guarantee the content is safe or has the indicated type: for this exercise we only use it as a classification label.",
+            "We will use Python 3 and its built-in tools. There is no need to install packages or access the drive. PurePath examines the text of a path without opening, creating, or changing files. The names list represents fictional files; folders is a dictionary, a table of rules relating extensions to folders. A for loop goes through each name. lower converts the extension to lowercase so .PNG matches .png too."
+          ]
+        }
+      },
+      {
+        "title": {
+          "es": "Práctica: ejecución de prueba",
+          "en": "Practice: a dry run"
+        },
+        "body": {
+          "es": [
+            "Copia el código en un archivo propio llamado practica.py y ejecútalo en tu equipo con Python 3 (por ejemplo, python practica.py o python3 practica.py, según tu instalación). También puedes leerlo y calcular el resultado a mano si aún no tienes Python. No le des acceso a tus documentos: los nombres ya están escritos en el ejemplo.",
+            "Observa que el programa solo muestra un plan. Este enfoque se conoce como simulación previa o dry run. No hay instrucciones para mover, borrar ni abrir los archivos."
+          ],
+          "en": [
+            "Copy the code into your own file named practica.py and run it locally with Python 3 (for instance, python practica.py or python3 practica.py, depending on your installation). You can also read it and work out the result by hand if you do not have Python yet. Do not give it access to your documents: the sample names are already in the example.",
+            "Notice that the program only displays a plan. This approach is called a dry run. There are no instructions to move, delete, or open files."
+          ]
+        },
+        "code": {
+          "language": "python",
+          "text": "from pathlib import PurePath\n\nnames = [\"plan.pdf\", \"photo.PNG\", \"inventory.csv\", \"notes\", \"list.txt\"]\nfolders = {\".pdf\": \"documents\", \".txt\": \"documents\",\n           \".png\": \"images\", \".jpg\": \"images\",\n           \".csv\": \"data\"}\n\nfor name in names:\n    extension = PurePath(name).suffix.lower()\n    target = folders.get(extension, \"review\")\n    print(f\"{name} -> {target}/\")",
+          "expected": {
+            "es": "plan.pdf -> documents/\nphoto.PNG -> images/\ninventory.csv -> data/\nnotes -> review/\nlist.txt -> documents/",
+            "en": "plan.pdf -> documents/\nphoto.PNG -> images/\ninventory.csv -> data/\nnotes -> review/\nlist.txt -> documents/"
+          }
+        }
+      },
+      {
+        "title": {
+          "es": "Automatizar bien también es saber detenerse",
+          "en": "Good automation also knows when to stop"
+        },
+        "body": {
+          "es": [
+            "Antes de ejecutar una automatización que cambie información real, prueba casos normales y excepciones. Por ejemplo, un nombre sin extensión, otro en mayúsculas y dos archivos con el mismo nombre de destino. Revisa la vista previa y confirma los cambios, conserva una copia y trabaja en una carpeta de prueba. Nunca sobrescribas por defecto ni des acceso a toda la computadora para resolver una tarea pequeña.",
+            "Esta es una primera etapa del flujo real de soporte TI. Cuando domines la clasificación, puedes aprender a leer una carpeta previamente autorizada y generar un informe, sin cambiarla. Más adelante podrás incorporar confirmación y reglas de recuperación. El objetivo de hoy es entender y comprobar el plan."
+          ],
+          "en": [
+            "Before running an automation that changes real information, test normal cases and exceptions. Examples include a filename without an extension, an uppercase extension, and two files with the same destination name. Review the preview and confirm changes, keep a backup, and work in a test folder. Do not overwrite by default or grant access to the whole computer to solve a small task.",
+            "This is the first stage of a real IT support workflow. Once you understand classification, you can learn to read a previously authorized folder and generate a report without changing it. Later you can add confirmation and recovery rules. Today's goal is to understand and verify the plan."
+          ]
+        }
+      }
+    ],
+    "glossary": [
+      {
+        "term": {
+          "es": "Algoritmo",
+          "en": "Algorithm"
+        },
+        "definition": {
+          "es": "Secuencia de instrucciones para resolver un problema.",
+          "en": "A sequence of instructions for solving a problem."
+        }
+      },
+      {
+        "term": {
+          "es": "Script",
+          "en": "Script"
+        },
+        "definition": {
+          "es": "Programa que ejecuta una tarea o serie de instrucciones, normalmente especializada.",
+          "en": "A program that runs a task or series of instructions, usually for a specific purpose."
+        }
+      },
+      {
+        "term": {
+          "es": "Bucle",
+          "en": "Loop"
+        },
+        "definition": {
+          "es": "Instrucción que repite un bloque de acciones sobre varios elementos.",
+          "en": "An instruction that repeats a block of actions over multiple items."
+        }
+      },
+      {
+        "term": {
+          "es": "Dry run",
+          "en": "Dry run"
+        },
+        "definition": {
+          "es": "Simulación que muestra lo previsto sin aplicar cambios reales.",
+          "en": "A simulation showing what is planned without applying real changes."
+        }
+      }
+    ],
+    "exercise": {
+      "question": {
+        "es": "Añade 'poster.JPG' y 'backup.zip' a names. ¿Qué carpetas sugerirá el programa? ¿Qué archivos moverá?",
+        "en": "Add 'poster.JPG' and 'backup.zip' to names. Which folders will the program suggest? Which files will it move?"
+      },
+      "answer": {
+        "es": "poster.JPG → images/ porque lower normaliza .JPG; backup.zip → review/ porque no hay regla para .zip. No moverá ninguno: print solo muestra el resultado del plan.",
+        "en": "poster.JPG → images/ because lower normalizes .JPG; backup.zip → review/ because there is no rule for .zip. It will move neither: print only displays the planned result."
+      }
+    },
+    "sources": [
+      {
+        "title": "Python Docs — pathlib: Pure paths",
+        "url": "https://docs.python.org/3/library/pathlib.html#pure-paths",
+        "accessed": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "slug": "automatizacion-datos-confiables",
+    "category": "automation",
+    "minutes": 7,
+    "title": {
+      "es": "Una automatización confiable: validar y dejar un registro",
+      "en": "A reliable automation: validate and keep a record"
+    },
+    "summary": {
+      "es": "Aprende a procesar una tabla ficticia sin duplicados ni valores inválidos y a dejar evidencia del resultado.",
+      "en": "Learn to process a fictional table without duplicates or invalid values, leaving evidence of the result."
+    },
+    "sections": [
+      {
+        "title": {
+          "es": "El filtro antes de la caja registradora",
+          "en": "The filter before the checkout"
+        },
+        "body": {
+          "es": [
+            "Imagina una caja de supermercado que suma todo lo que pasa por ella. Si escaneas accidentalmente el mismo artículo dos veces, contarás de más. Si alguien ingresa una cantidad incorrecta, el total también estará mal aunque la suma matemática sea perfecta. Una automatización confiable debe comprobar sus entradas antes de producir un resultado.",
+            "Vamos a simular un reporte de minutos registrados en tickets de soporte. El ticket es una solicitud identificada con un código. Queremos sumar solo tickets únicos, con un tiempo entero y no negativo. La regla del ejercicio es aceptar el primer registro válido de cada identificador; una tarea real puede necesitar reconciliación manual si los duplicados contienen información diferente."
+          ],
+          "en": [
+            "Imagine a supermarket checkout that adds everything passing through it. Accidentally scan the same item twice and you will overcount. If someone enters an incorrect quantity, the total will also be wrong even when the arithmetic is perfect. Reliable automation must check its inputs before producing a result.",
+            "We will simulate a report of minutes recorded for support tickets. A ticket is a request identified by a code. We want to sum only unique tickets with a non-negative integer time. The exercise's rule is to accept the first valid record for each identifier; a real workflow may need manual reconciliation if duplicates contain different information."
+          ]
+        }
+      },
+      {
+        "title": {
+          "es": "Tres piezas del flujo",
+          "en": "Three parts of the workflow"
+        },
+        "body": {
+          "es": [
+            "Primero leemos la información. Un CSV es texto organizado en filas y campos; aquí usamos comas para separar columnas, la primera línea contiene sus nombres y los restantes registros son ficticios. csv.DictReader permite referirse a cada campo por su nombre. StringIO nos deja tratar ese texto como un archivo en memoria sin tocar una base de datos o un disco.",
+            "Después validamos la estructura y los valores: esperamos las columnas ticket y minutes; un dato vacío, negativo o no numérico se descarta. El conjunto seen recuerda los identificadores ya aceptados y permite excluir duplicados. Un error que reconocemos y gestionamos se convierte en una decisión clara en lugar de una suma equivocada.",
+            "Por último, dejamos un registro de ejecución, conocido como log. La biblioteca logging diferencia avisos (WARNING) de información normal (INFO). Los avisos explicarán las filas omitidas y el mensaje final dará el total de prueba. Los registros reales no deberían guardar contraseñas, tokens, datos de clientes ni otros detalles innecesarios."
+          ],
+          "en": [
+            "First we read the information. CSV is text arranged in rows and fields; here commas separate columns, the first line contains their names, and the remaining records are fictional. csv.DictReader lets us access each field by name. StringIO lets us treat the text like an in-memory file without touching a database or disk.",
+            "Then we validate the structure and values: we expect ticket and minutes; an empty identifier, negative time, or nonnumeric value is rejected. The seen set remembers identifiers already accepted and excludes duplicates. An error we identify and handle becomes a clear decision instead of an incorrect total.",
+            "Finally, we keep an execution record, known as a log. The logging library distinguishes warnings (WARNING) from routine information (INFO). Warnings explain skipped rows and the final message gives the test total. Real logs should not store passwords, tokens, customer data, or unnecessary details."
+          ]
+        }
+      },
+      {
+        "title": {
+          "es": "Práctica: genera un reporte de prueba",
+          "en": "Practice: generate a test report"
+        },
+        "body": {
+          "es": [
+            "Ejecuta este programa en un archivo propio con Python 3, o sigue cada fila con papel y lápiz. No instala bibliotecas externas, no contacta servidores y no actualiza ningún ticket. Trabaja exclusivamente con el texto de ejemplo. Observa que int intenta convertir minutes en un número entero; try y except permiten manejar valores que no cumplen la regla.",
+            "La salida esperada incluye tres avisos: T02 no contiene un número válido, T01 está repetido después de su primera fila aceptada y T04 tiene un valor negativo. El resultado son dos tickets válidos con 20 minutos en total."
+          ],
+          "en": [
+            "Run this program from your own file with Python 3, or follow each row with pen and paper. It installs no external packages, contacts no servers, and updates no tickets. It works only with the sample text. Notice that int tries to convert minutes to an integer; try and except handle values that do not meet the rule.",
+            "The expected output includes three warnings: T02 does not contain a valid number, T01 appears again after its first accepted row, and T04 contains a negative value. The result is two valid tickets totaling 20 minutes."
+          ]
+        },
+        "code": {
+          "language": "python",
+          "text": "import csv\nimport logging\nfrom io import StringIO\n\nlogging.basicConfig(level=logging.INFO,\n                    format=\"%(levelname)s: %(message)s\")\nsample = \"\"\"ticket,minutes\nT01,12\nT02,unknown\nT03,8\nT01,12\nT04,-5\n\"\"\"\nreader = csv.DictReader(StringIO(sample))\nif reader.fieldnames != [\"ticket\", \"minutes\"]:\n    raise ValueError(\"Unexpected columns\")\n\nseen = set()\ntotal = 0\n\nfor row in reader:\n    ticket = (row.get(\"ticket\") or \"\").strip()\n    try:\n        minutes = int(row[\"minutes\"])\n        if not ticket or minutes < 0 or None in row:\n            raise ValueError\n    except (ValueError, TypeError):\n        logging.warning(\"Skipped invalid ticket: %s\", ticket)\n        continue\n    if ticket in seen:\n        logging.warning(\"Skipped duplicate: %s\", ticket)\n        continue\n    seen.add(ticket)\n    total += minutes\n\nlogging.info(\"Preview: %s ticket(s), %s minutes\", len(seen), total)",
+          "expected": {
+            "es": "WARNING: Skipped invalid ticket: T02\nWARNING: Skipped duplicate: T01\nWARNING: Skipped invalid ticket: T04\nINFO: Preview: 2 ticket(s), 20 minutes",
+            "en": "WARNING: Skipped invalid ticket: T02\nWARNING: Skipped duplicate: T01\nWARNING: Skipped invalid ticket: T04\nINFO: Preview: 2 ticket(s), 20 minutes"
+          }
+        }
+      },
+      {
+        "title": {
+          "es": "De una prueba local a un flujo real",
+          "en": "From a local test to a real workflow"
+        },
+        "body": {
+          "es": [
+            "En esta prueba, repetir la ejecución con la misma entrada produce el mismo informe sin acumular resultados ni crear cambios externos. Los procesos reales deben verificar también quién autorizó la entrada, cómo se protegen los datos, qué ocurre tras una interrupción y cuándo una persona debe revisar una excepción. Antes de programar una tarea automática diaria, utiliza una ejecución manual de prueba y comprueba su informe. Así podrás corregir la regla sin multiplicar el error."
+          ],
+          "en": [
+            "In this test, repeating the run with the same input produces the same report without accumulating results or making external changes. Real workflows must also check who authorized the input, how data is protected, what happens after an interruption, and when an exception needs human review. Before scheduling a daily task, use a manual test run and examine its report. That way you can correct a rule without multiplying the error."
+          ]
+        }
+      }
+    ],
+    "glossary": [
+      {
+        "term": {
+          "es": "CSV",
+          "en": "CSV"
+        },
+        "definition": {
+          "es": "Formato de texto para intercambiar datos tabulares; habitualmente usa comas como separadores.",
+          "en": "A text format for exchanging tabular data, commonly using commas as separators."
+        }
+      },
+      {
+        "term": {
+          "es": "Validación",
+          "en": "Validation"
+        },
+        "definition": {
+          "es": "Comprobación de que los datos cumplen reglas antes de utilizarlos.",
+          "en": "Checking that data meets rules before using it."
+        }
+      },
+      {
+        "term": {
+          "es": "Duplicado",
+          "en": "Duplicate"
+        },
+        "definition": {
+          "es": "Registro repetido que puede inflar o confundir un resultado.",
+          "en": "A repeated record that may inflate or confuse a result."
+        }
+      },
+      {
+        "term": {
+          "es": "Log",
+          "en": "Log"
+        },
+        "definition": {
+          "es": "Registro de acontecimientos y errores de un programa.",
+          "en": "A record of a program's events and errors."
+        }
+      }
+    ],
+    "exercise": {
+      "question": {
+        "es": "Cambia la muestra agregando una línea T05,7 al final, sin cambiar las reglas. ¿Cuál debe ser el nuevo total? ¿Cambiará alguna cuenta real?",
+        "en": "Add a T05,7 line to the end of the sample without changing the rules. What should the new total be? Will any real account change?"
+      },
+      "answer": {
+        "es": "Tres tickets válidos, 27 minutos (12 + 8 + 7). Los tres avisos anteriores se mantienen. No se modifica ninguna cuenta ni sistema real porque el procesamiento es local y las filas están en memoria.",
+        "en": "Three valid tickets, 27 minutes (12 + 8 + 7). The previous three warnings remain. No real account or system changes because processing is local and the rows are in memory."
+      }
+    },
+    "sources": [
+      {
+        "title": "Python Docs — csv: CSV file reading and writing",
+        "url": "https://docs.python.org/3/library/csv.html",
+        "accessed": "2026-12-30"
+      },
+      {
+        "title": "Python Docs — io: StringIO",
+        "url": "https://docs.python.org/3/library/io.html#io.StringIO",
+        "accessed": "2026-12-30"
+      },
+      {
+        "title": "Python Docs — Logging guide",
+        "url": "https://docs.python.org/3/howto/logging.html",
+        "accessed": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "slug": "primeros-datos-tablas-csv",
+    "category": "data",
+    "minutes": 6,
+    "title": {
+      "es": "Tus primeros datos: de una tabla a un análisis",
+      "en": "Your first data: from a table to an analysis"
+    },
+    "summary": {
+      "es": "Aprende a leer una tabla CSV, detectar errores y calcular una respuesta confiable sin necesitar grandes herramientas.",
+      "en": "Learn to read a CSV table, spot errors, and calculate a reliable answer without needing elaborate tools."
+    },
+    "sections": [
+      {
+        "title": {
+          "es": "1. Una tabla cuenta una historia",
+          "en": "1. A table tells a story"
+        },
+        "body": {
+          "es": [
+            "Imagina una libreta de soporte técnico. Cada vez que alguien pide ayuda, registras un número de solicitud, una categoría y cuántos minutos tardaste. Esos registros son datos: pequeñas observaciones que puedes organizar y estudiar para responder una pregunta.",
+            "Una tabla tiene filas y columnas. Cada fila representa una observación (una solicitud); cada columna guarda una característica (identificador, categoría, tiempo). La primera fila suele indicar sus nombres. CSV significa valores separados por comas: es un formato de texto que permite guardar tablas y abrirlas en muchas herramientas.",
+            "No necesitas una hoja de cálculo enorme para empezar: bastan unas pocas filas de práctica y una pregunta específica. Así puedes verificar cada resultado a mano."
+          ],
+          "en": [
+            "Imagine an IT support notebook. Every time someone asks for help, you record a ticket number, a category, and how many minutes the work took. These records are data: small observations you can organize and study to answer a question.",
+            "A table has rows and columns. Each row represents one observation (a ticket); each column holds a characteristic (identifier, category, time). The first line often names the columns. CSV stands for comma-separated values: a text format that stores tables and works with many tools.",
+            "You do not need a huge spreadsheet to get started: a few practice rows and a specific question are enough. That way, you can check each result by hand."
+          ]
+        }
+      },
+      {
+        "title": {
+          "es": "2. Antes de contar, revisa",
+          "en": "2. Check before counting"
+        },
+        "body": {
+          "es": [
+            "Una computadora puede sumar muy rápido, pero no sabe automáticamente cuál fila es verdadera. Si una solicitud aparece dos veces, puede contarla dos veces. Si falta el tiempo, poner cero inventaría información; y una duración negativa no tiene sentido en este ejemplo.",
+            "Vamos a definir reglas: cada identificador debe ser único, la duración debe ser un número entero no negativo y cualquier dato rechazado debe quedar señalado con su motivo. No elimines un registro real sin investigarlo. En un trabajo profesional conservarías una copia original y documentarías el criterio de limpieza."
+          ],
+          "en": [
+            "A computer can add very quickly, but it does not automatically know which row is true. If a ticket appears twice, it may count it twice. Replacing a missing duration with zero invents information, and a negative duration is meaningless in this example.",
+            "We will define rules: each identifier must be unique, duration must be a nonnegative integer, and any rejected record must be flagged with its reason. Do not discard a real record without investigating it. In professional work, keep an original copy and document your cleaning rules."
+          ]
+        }
+      },
+      {
+        "title": {
+          "es": "3. Práctica: limpia seis filas",
+          "en": "3. Practice: clean six rows"
+        },
+        "body": {
+          "es": [
+            "Con Python 3 puedes probar este código sin instalar paquetes ni descargar archivos. Guarda el texto en un archivo local llamado datos.py y ejecuta python datos.py (o python3 datos.py). La tabla es ficticia y está dentro del programa.",
+            "DictReader transforma cada fila en un conjunto de pares nombre–valor. El conjunto seen recuerda los identificadores aceptados, valid guarda las duraciones válidas y sum(valid) calcula su total. El programa conserva la primera fila válida si hay duplicados, una política elegida solo para este ejercicio."
+          ],
+          "en": [
+            "With Python 3, you can try this code without installing packages or downloading files. Save it in a local file named datos.py and run python datos.py (or python3 datos.py). The fictional table is embedded in the program.",
+            "DictReader turns each row into named values. The set seen remembers accepted identifiers, valid holds valid durations, and sum(valid) calculates their total. The program keeps the first valid row when duplicates occur, a policy chosen just for this exercise."
+          ]
+        },
+        "code": {
+          "language": "python",
+          "text": "import csv\nfrom io import StringIO\n\ndata = \"\"\"id,category,minutes\nT01,network,10\nT02,software,20\nT02,software,20\nT03,network,\nT04,hardware,-5\nT05,hardware,30\n\"\"\"\nseen = set()\nvalid = []\nfor row in csv.DictReader(StringIO(data)):\n    ticket = row[\"id\"]\n    if ticket in seen:\n        print(ticket, \"duplicate\")\n        continue\n    try:\n        minutes = int(row[\"minutes\"])\n    except ValueError:\n        print(ticket, \"missing/invalid\")\n        continue\n    if minutes < 0:\n        print(ticket, \"negative\")\n        continue\n    seen.add(ticket)\n    valid.append(minutes)\n\nprint(\"Valid:\", len(valid))\nprint(\"Total:\", sum(valid), \"min\")",
+          "expected": {
+            "es": "T02: duplicate; T03: missing/invalid; T04: negative. Valid: 3. Total: 60 min.",
+            "en": "T02: duplicate; T03: missing/invalid; T04: negative. Valid: 3. Total: 60 min."
+          }
+        }
+      },
+      {
+        "title": {
+          "es": "4. Una respuesta con límites",
+          "en": "4. An answer with limits"
+        },
+        "body": {
+          "es": [
+            "Los resultados son tres solicitudes válidas y sesenta minutos registrados. No significa que el equipo trabajó exactamente sesenta minutos en total: tres filas necesitan revisión y podrían corresponder a trabajo adicional. Por eso siempre acompaña el número con su unidad, el tamaño del conjunto y las exclusiones.",
+            "Este pequeño flujo, leer, validar, calcular y explicar, es una base del análisis de datos. Cambia una fila y vuelve a ejecutarlo. Antes de hacer gráficos, pregúntate qué pregunta responde cada cifra y si los datos disponibles son suficientes."
+          ],
+          "en": [
+            "The results are three valid tickets and sixty recorded minutes. That does not mean the team worked exactly sixty minutes in total: three rows need review and could represent additional work. Always report the unit, the dataset size, and exclusions alongside a number.",
+            "This small workflow—read, validate, calculate, explain—is a foundation of data analysis. Change one row and run the program again. Before making charts, ask which question each number answers and whether the available data is sufficient."
+          ]
+        }
+      }
+    ],
+    "glossary": [
+      {
+        "term": {
+          "es": "CSV",
+          "en": "CSV"
+        },
+        "definition": {
+          "es": "Archivo de texto para representar datos tabulares.",
+          "en": "A text file format for tabular data."
+        }
+      },
+      {
+        "term": {
+          "es": "Registro",
+          "en": "Record"
+        },
+        "definition": {
+          "es": "Una observación individual de la tabla.",
+          "en": "One individual observation in a table."
+        }
+      },
+      {
+        "term": {
+          "es": "Dato faltante",
+          "en": "Missing value"
+        },
+        "definition": {
+          "es": "Un valor que no fue registrado o no está disponible.",
+          "en": "A value that was not recorded or is unavailable."
+        }
+      },
+      {
+        "term": {
+          "es": "Limpieza de datos",
+          "en": "Data cleaning"
+        },
+        "definition": {
+          "es": "Identificar y tratar problemas con reglas documentadas.",
+          "en": "Identifying and handling data problems with documented rules."
+        }
+      }
+    ],
+    "exercise": {
+      "question": {
+        "es": "Agrega una fila T06,network,15. ¿Cuántos registros válidos y minutos tendrás? ¿Por qué no convertirías T03 en cero?",
+        "en": "Add a row T06,network,15. How many valid rows and minutes will you have? Why would you not replace T03 with zero?"
+      },
+      "answer": {
+        "es": "Cuatro registros y 75 minutos. T03 es desconocido; cero sería una duración medida, no un valor faltante.",
+        "en": "Four rows and 75 minutes. T03 is unknown; zero would mean a measured duration, not a missing value."
+      }
+    },
+    "sources": [
+      {
+        "title": "Python documentation: csv — CSV file reading and writing",
+        "url": "https://docs.python.org/3/library/csv.html",
+        "accessed": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "slug": "metricas-graficas-y-conclusiones",
+    "category": "data",
+    "minutes": 6,
+    "title": {
+      "es": "Métricas y gráficas: aprende a leer los números",
+      "en": "Metrics and charts: learn to read the numbers"
+    },
+    "summary": {
+      "es": "Compara promedio y mediana, crea un gráfico de barras simple y aprende a no confundir asociación con causa.",
+      "en": "Compare mean and median, make a simple bar chart, and learn why association is not causation."
+    },
+    "sections": [
+      {
+        "title": {
+          "es": "1. Un número puede esconder una historia",
+          "en": "1. A number can hide a story"
+        },
+        "body": {
+          "es": [
+            "Supón que tienes cinco solicitudes de soporte, resueltas en 10, 10, 15, 15 y 100 minutos. Una sola solicitud difícil tarda bastante más. ¿Qué duración dirías que es habitual? Si sumas las cinco duraciones y divides entre cinco, obtienes 30 minutos: la media aritmética.",
+            "Si ordenas las duraciones y tomas la del centro, obtienes 15 minutos: la mediana. Cuando hay un número par de observaciones, se calcula la media de las dos centrales. Aquí la mediana describe mejor una solicitud típica, pero la media sigue siendo útil para calcular recursos totales. Ninguna métrica es siempre superior; depende de la pregunta."
+          ],
+          "en": [
+            "Suppose you have five support tickets resolved in 10, 10, 15, 15, and 100 minutes. One difficult ticket takes much longer. What duration would you call typical? Add all five times and divide by five to get 30 minutes: the arithmetic mean.",
+            "Order the durations and select the middle value to get 15 minutes: the median. With an even number of observations, use the mean of the middle two. Here the median describes a typical ticket better, while the mean remains useful for estimating total resources. Neither metric is always superior; it depends on the question."
+          ]
+        }
+      },
+      {
+        "title": {
+          "es": "2. Las gráficas son herramientas",
+          "en": "2. Charts are tools"
+        },
+        "body": {
+          "es": [
+            "Un gráfico de barras representa cantidades mediante longitudes. Por ejemplo, cinco consultas de red, tres de software y dos de hardware. Es mejor etiquetar cada categoría y su unidad. Si la longitud representa frecuencia, empezar desde cero permite comparar las barras sin exagerar diferencias.",
+            "Para observar cambios a través del tiempo, una gráfica de líneas puede resultar más clara. Para examinar si dos variables numéricas parecen relacionadas, usa un diagrama de dispersión, en el que cada observación es un punto. La forma de la gráfica debe corresponder a tu pregunta, no únicamente a una preferencia estética."
+          ],
+          "en": [
+            "A bar chart represents quantities through lengths. For example, five network tickets, three software tickets, and two hardware tickets. Label every category and its unit. If length represents frequency, starting at zero lets readers compare bars without exaggerating differences.",
+            "A line chart may be clearer when showing change through time. To explore whether two numerical variables seem related, use a scatter plot, in which each observation is a dot. The chart type should match your question rather than merely your aesthetic preference."
+          ]
+        }
+      },
+      {
+        "title": {
+          "es": "3. Práctica: dos métricas y barras",
+          "en": "3. Practice: two metrics and bars"
+        },
+        "body": {
+          "es": [
+            "El siguiente ejemplo utiliza la biblioteca statistics incluida con Python. No necesita instalar nada. Ejecuta el código y observa cómo una duración de cien minutos aumenta la media.",
+            "Cada carácter # equivale a una solicitud. Las frecuencias de la segunda lista son ficticias e independientes de las cinco duraciones: no las combines como si fueran los mismos registros. La salida muestra los resultados numéricos y un gráfico pequeño que puedes leer incluso en una terminal."
+          ],
+          "en": [
+            "The example uses Python's built-in statistics library. There is nothing extra to install. Run the code and see how a hundred-minute duration raises the mean.",
+            "Each # character represents one ticket. The frequency counts in the second dataset are fictional and independent of the five durations; do not combine them as if they were the same records. The output displays numerical results and a tiny chart you can read even in a terminal."
+          ]
+        },
+        "code": {
+          "language": "python",
+          "text": "from statistics import mean, median\n\ndurations = [10, 10, 15, 15, 100]\nprint(\"Mean:\", mean(durations))\nprint(\"Median:\", median(durations))\n\ncounts = {\"Network\": 5, \"Software\": 3, \"Hardware\": 2}\nfor category, count in counts.items():\n    print(f\"{category:10} | {'#' * count} ({count})\")",
+          "expected": {
+            "es": "Media 30, mediana 15. Network ##### (5); Software ### (3); Hardware ## (2).",
+            "en": "Mean 30, median 15. Network ##### (5); Software ### (3); Hardware ## (2)."
+          }
+        }
+      },
+      {
+        "title": {
+          "es": "4. Que coincidan no implica que una cosa cause la otra",
+          "en": "4. A relationship is not necessarily a cause"
+        },
+        "body": {
+          "es": [
+            "Imagina que los días de lluvia observas más llamadas por problemas de conexión. Es una hipótesis interesante, no una prueba de que la lluvia causa cada fallo. Quizá más personas trabajan desde casa esos días; quizá hubo un corte del proveedor.",
+            "Dos variables pueden estar relacionadas por casualidad o por un tercer factor. Para investigar una causa necesitarías más evidencia y un método de comparación apropiado. Evita decir «demuestra» cuando solo observaste una asociación. Anota el período, la muestra y aquello que todavía no sabes."
+          ],
+          "en": [
+            "Imagine that on rainy days you see more calls about connectivity issues. It is an interesting hypothesis, not proof that rain causes every outage. Perhaps more people work from home on those days; perhaps an internet provider had an outage.",
+            "Two variables may be related by chance or through a third factor. Investigating a cause requires more evidence and a suitable comparison method. Avoid saying something is 'proven' when you have only observed an association. Record the time period, sample, and remaining unknowns."
+          ]
+        }
+      }
+    ],
+    "glossary": [
+      {
+        "term": {
+          "es": "Media",
+          "en": "Mean"
+        },
+        "definition": {
+          "es": "Suma de valores dividida por su cantidad.",
+          "en": "Sum of values divided by the count."
+        }
+      },
+      {
+        "term": {
+          "es": "Mediana",
+          "en": "Median"
+        },
+        "definition": {
+          "es": "Valor central de los datos ordenados, o media de los dos centrales.",
+          "en": "Middle sorted value, or mean of the middle two."
+        }
+      },
+      {
+        "term": {
+          "es": "Valor atípico",
+          "en": "Outlier"
+        },
+        "definition": {
+          "es": "Observación notablemente distinta de las demás.",
+          "en": "An observation that is notably different from others."
+        }
+      },
+      {
+        "term": {
+          "es": "Correlación",
+          "en": "Correlation"
+        },
+        "definition": {
+          "es": "Medida de asociación entre variables; no basta para establecer una causa.",
+          "en": "A measure of association between variables; not enough to establish causation."
+        }
+      }
+    ],
+    "exercise": {
+      "question": {
+        "es": "Cambia 100 por 20. Calcula la media y mediana. ¿Qué cambia menos?",
+        "en": "Replace 100 with 20. Calculate the mean and median. Which changes less?"
+      },
+      "answer": {
+        "es": "Media 14 minutos, mediana 15. La mediana permanece igual; la media disminuye de 30 a 14.",
+        "en": "Mean 14 minutes, median 15. The median stays the same; the mean decreases from 30 to 14."
+      }
+    },
+    "sources": [
+      {
+        "title": "Python documentation: statistics",
+        "url": "https://docs.python.org/3/library/statistics.html",
+        "accessed": "2026-12-30"
+      },
+      {
+        "title": "NIST/SEMATECH e-Handbook of Statistical Methods: Scatter Plot",
+        "url": "https://www.itl.nist.gov/div898/handbook/eda/section3/scatterp.htm",
+        "accessed": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "slug": "prompts-claros-en-cinco-pasos",
+    "category": "prompts",
+    "minutes": 6,
+    "title": {
+      "es": "Escribir prompts claros en cinco pasos",
+      "en": "Write clear prompts in five steps"
+    },
+    "summary": {
+      "es": "Convierte una petición vaga en una instrucción útil, con límites y un resultado fácil de revisar.",
+      "en": "Turn a vague request into a useful instruction, with boundaries and a result you can review."
+    },
+    "sections": [
+      {
+        "title": {
+          "es": "1. Dar una instrucción no es adivinar",
+          "en": "1. Instructions are not mind reading"
+        },
+        "body": {
+          "es": [
+            "Si le dices a alguien «hazme un informe», probablemente tendrá varias preguntas. ¿Para quién es? ¿Qué información incluye? ¿En cuánto espacio? Un modelo de lenguaje enfrenta la misma ambigüedad. Llamamos prompt a la instrucción y la información que le proporcionamos para orientar una respuesta.",
+            "La generación de prompts consiste en diseñar esas instrucciones de forma clara y probarlas. No hay palabras mágicas que vuelvan infalible a la IA. Un buen prompt reduce ambigüedades y facilita revisar el resultado. A veces una pregunta corta funciona bien; si la tarea exige precisión, añade detalles relevantes."
+          ],
+          "en": [
+            "If you tell someone, 'Make me a report,' they will probably have questions. Who is it for? What information goes into it? How long should it be? A language model faces the same ambiguity. A prompt is the instruction and information you provide to guide its response.",
+            "Prompt design means writing clear instructions and testing them. No magical words make AI infallible. A good prompt reduces ambiguity and makes the output easier to check. Sometimes a short question works; when accuracy matters, add relevant details."
+          ]
+        }
+      },
+      {
+        "title": {
+          "es": "2. Las cinco piezas del encargo",
+          "en": "2. The five pieces of an assignment"
+        },
+        "body": {
+          "es": [
+            "Primero, define el objetivo: la acción concreta, por ejemplo resumir tres solicitudes. Segundo, identifica la audiencia: una persona nueva en soporte técnico. Tercero, entrega el contexto necesario, como los datos de esas solicitudes. Separa los datos de las instrucciones para poder distinguirlos.",
+            "Cuarto, escribe restricciones comprobables: utiliza exclusivamente estos datos, no inventes tiempos y marca información ausente. Quinto, pide un formato de salida: una lista de tres líneas o una tabla con columnas concretas. Un ejemplo de resultado también puede aclarar el formato."
+          ],
+          "en": [
+            "First, define the goal: a concrete action, such as summarizing three tickets. Second, identify the audience: someone new to tech support. Third, provide the required context, such as the ticket records. Separate the data from instructions so they are easy to distinguish.",
+            "Fourth, give verifiable constraints: use only these records, do not invent durations, and flag missing information. Fifth, specify the output format: a three-line list or a table with particular columns. An example output may also clarify that format."
+          ]
+        }
+      },
+      {
+        "title": {
+          "es": "3. Práctica: del encargo vago al claro",
+          "en": "3. Practice: from vague to clear"
+        },
+        "body": {
+          "es": [
+            "En cualquier asistente de IA que puedas usar, compara la petición «resume estos tickets» con esta versión estructurada. Los datos son ficticios; no pegues información personal, contraseñas, llaves API, archivos de clientes o código privado sin autorización. Este texto no ejecuta ninguna acción sobre equipos ni cuentas.",
+            "Antes de enviarlo, anticipa el resultado correcto. Hay tres solicitudes; una tiene un tiempo desconocido. Si eliges pedir un total, aclara que debe contar solo las duraciones registradas. La versión de abajo pide reportar los tres registros en su orden original."
+          ],
+          "en": [
+            "In any AI assistant available to you, compare 'summarize these tickets' with this structured version. The data is fictional; do not paste personal details, passwords, API keys, customer files, or private code without authorization. This text does not perform any action on computers or accounts.",
+            "Before sending it, predict the correct output. There are three tickets, one with an unknown duration. If you decide to request a total, clarify that only recorded durations should count. The version below asks for the three records in their original order.",
+            "English version of the structured prompt: Summarize the three support tickets for an IT beginner. Use only the data and do not invent durations; mark a missing duration as unknown. Output one line per ticket, in its original order: ID | category | duration. Fictional data: T01 | network | 10 min; T02 | software | [blank]; T03 | printer | 20 min."
+          ]
+        },
+        "code": {
+          "language": "text",
+          "text": "Objetivo: resumir los 3 tickets de soporte.\nAudiencia: una persona que empieza en TI.\nRestricciones: usa solo los datos; no inventes tiempos.\nSi falta la duración, escribe \"desconocida\".\nFormato: una línea por ticket, en el orden original:\nID | categoría | duración\n\nDatos ficticios:\nT01 | red | 10 min\nT02 | software |\nT03 | impresora | 20 min",
+          "expected": {
+            "es": "Resultado de referencia: T01 | red | 10 min; T02 | software | desconocida; T03 | impresora | 20 min. No es una salida garantizada de un modelo.",
+            "en": "Reference result: T01 | network | 10 min; T02 | software | unknown; T03 | printer | 20 min. This is not guaranteed model output."
+          },
+          "localizedText": {
+            "es": "Objetivo: resumir los 3 tickets de soporte.\nAudiencia: una persona que empieza en TI.\nRestricciones: usa solo los datos; no inventes tiempos.\nSi falta la duración, escribe \"desconocida\".\nFormato: una línea por ticket, en el orden original:\nID | categoría | duración\n\nDatos ficticios:\nT01 | red | 10 min\nT02 | software |\nT03 | impresora | 20 min",
+            "en": "Goal: summarize the 3 support tickets.\nAudience: someone starting in IT.\nConstraints: use only the data; do not invent durations.\nIf duration is missing, write \"unknown\".\nFormat: one line per ticket, in original order:\nID | category | duration\n\nFictional data:\nT01 | network | 10 min\nT02 | software |\nT03 | printer | 20 min"
+          }
+        }
+      },
+      {
+        "title": {
+          "es": "4. Comprueba y ajusta",
+          "en": "4. Check and adjust"
+        },
+        "body": {
+          "es": [
+            "Lee las respuestas como revisarías el trabajo de otra persona. ¿Aparecen las tres solicitudes? ¿Se respetó el orden? ¿Se conservó el dato faltante? ¿El formato es fácil de leer? Si responde algo distinto, explica cuál requisito incumplió y prueba otra vez.",
+            "Cuando un modelo presenta información con seguridad, puede estar equivocado. Verifica hechos importantes con sus fuentes originales y cálculos independientes. El prompt ayuda a comunicar tu intención, pero no sustituye tu criterio. Conserva una versión de la instrucción y las condiciones de la prueba para poder mejorarla después."
+          ],
+          "en": [
+            "Read the answers as you would review someone else's work. Are all three tickets present? Is the order correct? Was the missing value preserved? Is the format easy to read? If the answer differs, identify the requirement it missed and try again.",
+            "A model may present incorrect information confidently. Verify important facts against original sources and independent calculations. A prompt helps communicate intent, but it does not replace your judgment. Keep a version of the instruction and its test conditions so you can improve it later."
+          ]
+        }
+      }
+    ],
+    "glossary": [
+      {
+        "term": {
+          "es": "Prompt",
+          "en": "Prompt"
+        },
+        "definition": {
+          "es": "Instrucción e información que orientan una respuesta de IA.",
+          "en": "Instructions and information that guide an AI response."
+        }
+      },
+      {
+        "term": {
+          "es": "Contexto",
+          "en": "Context"
+        },
+        "definition": {
+          "es": "Datos relevantes para comprender el encargo.",
+          "en": "Relevant information needed to understand an assignment."
+        }
+      },
+      {
+        "term": {
+          "es": "Restricción",
+          "en": "Constraint"
+        },
+        "definition": {
+          "es": "Regla concreta que debe cumplir la respuesta.",
+          "en": "A specific rule the answer should follow."
+        }
+      },
+      {
+        "term": {
+          "es": "Formato",
+          "en": "Format"
+        },
+        "definition": {
+          "es": "Estructura que debe tener la salida.",
+          "en": "The structure the output should follow."
+        }
+      }
+    ],
+    "exercise": {
+      "question": {
+        "es": "Mejora «explícame este error» para una persona principiante. Incluye objetivo, audiencia, contexto, restricciones y formato.",
+        "en": "Improve 'explain this error' for a beginner. Include a goal, audience, context, constraints, and format."
+      },
+      "answer": {
+        "es": "Ejemplo: explica el error ficticio «ValueError al convertir texto a entero» para alguien que inicia Python. Usa solo el ejemplo int('abc'); no inventes otras causas. Devuelve tres partes: significado, causa posible y una comprobación local segura.",
+        "en": "Example: explain the fictional error 'ValueError while converting text to an integer' to someone starting Python. Use only int('abc'); do not invent other causes. Return three parts: meaning, possible cause, and a safe local check."
+      }
+    },
+    "sources": [
+      {
+        "title": "OpenAI Help: Best practices for prompt engineering with the OpenAI API",
+        "url": "https://help.openai.com/en/articles/6654000-best-practices-for-prompt-engineering-with-the-openai-api",
+        "accessed": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "slug": "evaluar-y-mejorar-prompts",
+    "category": "prompts",
+    "minutes": 6,
+    "title": {
+      "es": "Mejorar prompts sin depender de la suerte",
+      "en": "Improve prompts without depending on luck"
+    },
+    "summary": {
+      "es": "Aprende a diseñar pruebas pequeñas, comparar versiones y reconocer cuándo una respuesta no es suficiente.",
+      "en": "Learn to design small tests, compare versions, and recognize when an answer falls short."
+    },
+    "sections": [
+      {
+        "title": {
+          "es": "1. Una buena primera respuesta no es garantía",
+          "en": "1. A good first answer is no guarantee"
+        },
+        "body": {
+          "es": [
+            "Supón que diseñaste un prompt para categorizar solicitudes de soporte. Lo ejecutas una vez y acierta. ¿Eso significa que siempre funcionará? No. Los modelos generativos pueden responder de manera diferente incluso ante instrucciones idénticas, y una entrada nueva puede revelar un fallo.",
+            "Por eso conviene usar evaluaciones, o evals: pruebas preparadas para medir la calidad de las respuestas. Antes de mirar lo que genera la IA, decides qué respuesta esperas y cómo reconocerás un acierto. Es parecido a revisar un examen con una clave que ya habías escrito."
+          ],
+          "en": [
+            "Suppose you designed a prompt to categorize support tickets. You run it once and it gets the answer right. Will it always work? No. Generative models can respond differently even to identical instructions, and new inputs may reveal failures.",
+            "That is why evaluations, or evals, are useful: prepared tests to measure output quality. Before reading what AI produces, decide which answer you expect and how you will recognize success. It is like grading a test against an answer key you wrote in advance."
+          ]
+        }
+      },
+      {
+        "title": {
+          "es": "2. Define casos y una regla de evaluación",
+          "en": "2. Define cases and a scoring rule"
+        },
+        "body": {
+          "es": [
+            "Imagina que hay tres categorías permitidas: red, software y hardware. Si una descripción no da suficiente información, debe decir «indeterminado». Construye ejemplos normales y ambiguos: «no conecta al Wi-Fi», «el programa no abre», «teclado roto» y «no funciona». Esperas red, software, hardware e indeterminado.",
+            "Para empezar, puntúa un punto si la etiqueta coincide exactamente con la esperada y cero si no. Es una regla simple para un ejercicio con pocas etiquetas, no una evaluación completa de un sistema real. En tareas abiertas tendrías que revisar también exactitud factual, utilidad, seguridad y estructura."
+          ],
+          "en": [
+            "Imagine three allowed categories: network, software, and hardware. If a description does not provide enough information, the output must say 'undetermined'. Build common and ambiguous examples: 'cannot connect to Wi-Fi', 'the program will not open', 'broken keyboard', and 'does not work'. Expect network, software, hardware, and undetermined.",
+            "Start by awarding one point if the label exactly matches the expected result and zero otherwise. It is a simple rule for an exercise with few labels, not a comprehensive evaluation of a real system. For open-ended tasks, you would also evaluate factual accuracy, usefulness, safety, and structure."
+          ]
+        }
+      },
+      {
+        "title": {
+          "es": "3. Práctica: compara dos versiones",
+          "en": "3. Practice: compare two versions"
+        },
+        "body": {
+          "es": [
+            "Usa los mismos cuatro ejemplos ficticios para probar las dos instrucciones siguientes. Haz una petición por caso, sin confundir el contexto de conversaciones previas. Conserva las respuestas textuales y compáralas con la clave de referencia.",
+            "Para practicar a mano, imagina dos salidas: una versión A clasifica bien tres casos y atribuye «no funciona» a software; una versión B coincide en los cuatro. A obtendría 3/4 (75 %) y B 4/4 (100 %). Son resultados ilustrativos, no mediciones de un modelo real."
+          ],
+          "en": [
+            "Use the same four fictional examples to test both instructions below. Make one request per case without mixing in earlier conversation context. Keep the exact responses and compare them against the reference key.",
+            "To practice by hand, imagine two outputs: version A categorizes three cases correctly and labels 'does not work' as software; version B matches all four. A would score 3/4 (75%) and B 4/4 (100%). These are illustrative results, not measurements of an actual model.",
+            "English version: A: Categorize this support ticket: {text}. B: Choose exactly one label: network, software, hardware, undetermined. If the description is insufficient to choose reliably, return undetermined. Do not invent details. Return only the label. Ticket: {text}. Translate the four cases and reference labels from section 2 consistently when scoring."
+          ]
+        },
+        "code": {
+          "language": "text",
+          "text": "Versión A: Clasifica esta solicitud de soporte: {texto}\n\nVersión B: Elige exactamente una etiqueta:\nred, software, hardware, indeterminado.\nSi la descripción no basta para escoger con fundamento,\nresponde indeterminado. No inventes detalles.\nDevuelve únicamente la etiqueta.\nSolicitud: {texto}\n\nCasos y clave (no pegar las respuestas en el prompt):\nno conecta al Wi-Fi → red\nel programa no abre → software\nteclado roto → hardware\nno funciona → indeterminado",
+          "expected": {
+            "es": "Calcula aciertos/4 para cada versión. Las etiquetas esperadas son red, software, hardware, indeterminado; los resultados reales dependerán del modelo.",
+            "en": "Calculate correct answers/4 for each version. Expected labels: network, software, hardware, undetermined. Actual results will depend on the model."
+          },
+          "localizedText": {
+            "es": "Versión A: Clasifica esta solicitud de soporte: {texto}\n\nVersión B: Elige exactamente una etiqueta:\nred, software, hardware, indeterminado.\nSi la descripción no basta para escoger con fundamento,\nresponde indeterminado. No inventes detalles.\nDevuelve únicamente la etiqueta.\nSolicitud: {texto}\n\nCasos y clave (no pegar las respuestas en el prompt):\nno conecta al Wi-Fi → red\nel programa no abre → software\nteclado roto → hardware\nno funciona → indeterminado",
+            "en": "Version A: Classify this support request: {text}\n\nVersion B: Choose exactly one label:\nnetwork, software, hardware, undetermined.\nIf the description is insufficient to choose a label,\nreturn undetermined. Do not invent details.\nReturn only the label.\nRequest: {text}\n\nExamples and answer key (do not paste answers into prompt):\nCannot connect to Wi-Fi → network\nProgram won't open → software\nBroken keyboard → hardware\nDoesn't work → undetermined"
+          }
+        }
+      },
+      {
+        "title": {
+          "es": "4. Resiste la tentación del resultado perfecto",
+          "en": "4. Resist the perfect-score temptation"
+        },
+        "body": {
+          "es": [
+            "Cuatro ejemplos no representan todos los problemas que pueden aparecer en el futuro. Si adaptas un prompt continuamente a esos ejemplos, quizá aprenda a resolver justo esa pequeña lista sin mejorar casos nuevos. Reserva ejemplos distintos que solo revises al final.",
+            "Anota la versión del prompt, fecha, modelo si lo conoces y resultados. Repite algunas pruebas para observar variaciones. Cuando un asistente vaya a generar una acción importante, agrega revisión humana y no lo dejes actuar automáticamente solo porque consiguió una puntuación alta. El objetivo es aprendizaje medible, no prometer infalibilidad."
+          ],
+          "en": [
+            "Four examples do not represent every problem that might arise in the future. If you continually adjust a prompt to match those examples, it may improve on that small list without improving on new cases. Reserve different cases that you evaluate only at the end.",
+            "Record the prompt version, date, model if known, and results. Repeat some tests to observe variation. When an assistant will generate an important action, add human review and do not let it act automatically just because it scored well. Aim for measurable learning, not a promise of infallibility."
+          ]
+        }
+      }
+    ],
+    "glossary": [
+      {
+        "term": {
+          "es": "Evaluación",
+          "en": "Evaluation"
+        },
+        "definition": {
+          "es": "Prueba estructurada que mide el desempeño según criterios.",
+          "en": "A structured test that measures performance against criteria."
+        }
+      },
+      {
+        "term": {
+          "es": "Clave de referencia",
+          "en": "Reference answer"
+        },
+        "definition": {
+          "es": "Resultado esperado definido antes de evaluar.",
+          "en": "Expected result defined before evaluation."
+        }
+      },
+      {
+        "term": {
+          "es": "Iteración",
+          "en": "Iteration"
+        },
+        "definition": {
+          "es": "Repetir un proceso con un ajuste y comparar.",
+          "en": "Repeating a process with an adjustment and comparing."
+        }
+      },
+      {
+        "term": {
+          "es": "Caso reservado",
+          "en": "Holdout case"
+        },
+        "definition": {
+          "es": "Ejemplo separado que se usa para comprobar generalización al final.",
+          "en": "A separate example used to check generalization at the end."
+        }
+      }
+    ],
+    "exercise": {
+      "question": {
+        "es": "Un prompt logra 6 aciertos de 8. Otro logra 7 de 8 en los mismos casos. ¿Qué porcentajes tienen y qué harías después?",
+        "en": "One prompt gets 6 of 8 right. Another gets 7 of 8 on the same cases. What percentages do they have, and what would you do next?"
+      },
+      "answer": {
+        "es": "75 % y 87,5 %. Revisaría los errores, probaría casos reservados y repetiría. Un punto más en ocho casos no es garantía de mejora general.",
+        "en": "75% and 87.5%. Review the errors, test holdout cases, and repeat. One extra correct answer on eight cases does not guarantee general improvement."
+      }
+    },
+    "sources": [
+      {
+        "title": "OpenAI API: Evaluation best practices",
+        "url": "https://developers.openai.com/api/docs/guides/evaluation-best-practices",
+        "accessed": "2026-12-30"
+      },
+      {
+        "title": "OpenAI Help: Best practices for prompt engineering",
+        "url": "https://help.openai.com/en/articles/6654000-best-practices-for-prompt-engineering-with-the-openai-api",
+        "accessed": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "slug": "ia-como-companera-de-depuracion",
+    "category": "applied-ai",
+    "minutes": 6,
+    "title": {
+      "es": "La IA como compañera para entender y depurar código",
+      "en": "AI as a partner for understanding and debugging code"
+    },
+    "summary": {
+      "es": "Encuentra la causa de un error pequeño, pide ayuda con criterio y comprueba la solución en tu propio equipo.",
+      "en": "Find the cause of a small error, ask for useful help, and verify the solution on your own computer."
+    },
+    "sections": [
+      {
+        "title": {
+          "es": "1. El asistente propone; tú compruebas",
+          "en": "1. The assistant proposes; you verify"
+        },
+        "body": {
+          "es": [
+            "Imagina que estás armando un aparato y una pieza no encaja. Una persona puede sugerir una explicación, pero tienes que mirar el aparato y comprobar que la pieza corresponde. Un asistente de programación con IA puede leer un fragmento de código, explicar sus posibles fallos y proponer cambios.",
+            "Depurar significa investigar por qué un programa se comporta de forma distinta a lo esperado y corregirlo. La IA puede acelerar ese proceso, pero también interpretar mal el requisito, inventar funciones o sugerir un cambio que rompe otra parte. No confundas una explicación convincente con una solución comprobada."
+          ],
+          "en": [
+            "Imagine assembling a device when one part does not fit. Someone may suggest an explanation, but you still have to inspect the device and check that the part is correct. An AI coding assistant can read a snippet, explain possible problems, and suggest changes.",
+            "Debugging means investigating why software behaves differently from what you expected and correcting it. AI can speed that up, but it may misunderstand the requirement, invent functions, or suggest a change that breaks something else. Do not confuse a convincing explanation with a verified fix."
+          ]
+        }
+      },
+      {
+        "title": {
+          "es": "2. Describe el comportamiento y el error",
+          "en": "2. Describe the expected behavior and the error"
+        },
+        "body": {
+          "es": [
+            "El programa ficticio debe calcular el promedio de una lista. Con [10, 20] esperamos 15; con [0] esperamos 0; con [] queremos indicar que no existe promedio. La función sum(values) / len(values) funciona en algunos casos, pero con una lista vacía intenta dividir entre cero.",
+            "En vez de pedir solamente «arregla mi código», explica el comportamiento deseado, muestra un ejemplo mínimo y pide a la IA que identifique la causa antes de proponer cambios. Usa datos de prueba y elimina cualquier clave, token, contraseña o información sensible antes de compartir un fragmento. No necesitas entregar un repositorio completo para entender este error."
+          ],
+          "en": [
+            "The fictional program must calculate the average of a list. For [10, 20], we expect 15; for [0], we expect 0; for [], we want to indicate that no average exists. The function sum(values) / len(values) works in some cases, but an empty list makes it divide by zero.",
+            "Instead of only asking 'fix my code', describe the expected behavior, show a minimal example, and ask AI to identify the cause before suggesting changes. Use test data and remove any key, token, password, or sensitive information before sharing a snippet. You do not need to send a complete repository to understand this error."
+          ]
+        }
+      },
+      {
+        "title": {
+          "es": "3. Práctica: verifica la hipótesis",
+          "en": "3. Practice: verify the hypothesis"
+        },
+        "body": {
+          "es": [
+            "Puedes hacer la siguiente pregunta a un asistente: «Explica por qué sum(values) / len(values) falla si values está vacío. Necesito devolver None para listas vacías, conservar cero como promedio válido y evitar dependencias externas. Propón un cambio pequeño y tres comprobaciones». No uses una respuesta de IA como código aprobado automáticamente.",
+            "Esta es una posible solución que puedes comprobar en Python local. None representa ausencia de valor, distinto de cero. La instrucción if not values detecta una lista vacía. Los ejemplos de abajo evidencian las tres condiciones que nos interesan."
+          ],
+          "en": [
+            "You can ask an assistant: 'Explain why sum(values) / len(values) fails when values is empty. I need to return None for empty lists, preserve zero as a valid average, and avoid external dependencies. Suggest a small change and three checks.' Do not treat AI output as automatically approved code.",
+            "This is one possible solution you can verify locally in Python. None represents the absence of a value, distinct from zero. The condition if not values detects an empty list. The examples below demonstrate the three conditions we care about."
+          ]
+        },
+        "code": {
+          "language": "python",
+          "text": "def average(values):\n    if not values:\n        return None\n    return sum(values) / len(values)\n\nprint(average([10, 20]))\nprint(average([]))\nprint(average([0]))\n\nassert average([10, 20]) == 15\nassert average([]) is None\nassert average([0]) == 0",
+          "expected": {
+            "es": "15.0, None y 0.0; las tres comprobaciones assert pasan.",
+            "en": "15.0, None, and 0.0; all three assert statements pass."
+          }
+        }
+      },
+      {
+        "title": {
+          "es": "4. Comprende qué no cubre la solución",
+          "en": "4. Understand what the fix does not cover"
+        },
+        "body": {
+          "es": [
+            "Esta función fue escrita para listas de números. No valida texto, tipos mezclados ni datos especiales. En una aplicación real definirías esas condiciones y decidirías cómo tratarlas en lugar de ocultar todos los errores. Debes revisar los tipos de entrada y qué esperan las partes que llaman esta función.",
+            "Cuando una IA sugiera instalar una biblioteca o ejecutar un comando, revisa primero para qué sirve, consulta su documentación oficial y utiliza un entorno de prueba. No pegues comandos que no entiendes ni permitas que un asistente cambie datos reales sin control. La meta es que tú puedas explicar la solución y defender por qué funciona."
+          ],
+          "en": [
+            "This function is designed for lists of numbers. It does not validate text, mixed types, or special data. In a real application, define those conditions and decide how to handle them rather than hiding every error. Review input types and what the callers of this function expect.",
+            "When AI suggests installing a library or running a command, first review its purpose, consult official documentation, and use a test environment. Do not paste commands you do not understand or let an assistant change real data without oversight. The goal is to explain the fix yourself and justify why it works."
+          ]
+        }
+      }
+    ],
+    "glossary": [
+      {
+        "term": {
+          "es": "Depuración",
+          "en": "Debugging"
+        },
+        "definition": {
+          "es": "Proceso de encontrar y corregir un comportamiento erróneo.",
+          "en": "Finding and correcting faulty behavior."
+        }
+      },
+      {
+        "term": {
+          "es": "Reproducción mínima",
+          "en": "Minimal reproduction"
+        },
+        "definition": {
+          "es": "Ejemplo pequeño que deja observar el mismo problema.",
+          "en": "A small example that reproduces the same problem."
+        }
+      },
+      {
+        "term": {
+          "es": "Excepción",
+          "en": "Exception"
+        },
+        "definition": {
+          "es": "Evento que interrumpe el flujo normal del programa por una condición específica.",
+          "en": "An event that interrupts normal program flow due to a specific condition."
+        }
+      },
+      {
+        "term": {
+          "es": "None",
+          "en": "None"
+        },
+        "definition": {
+          "es": "Valor de Python que indica ausencia de un valor.",
+          "en": "A Python value representing the absence of a value."
+        }
+      }
+    ],
+    "exercise": {
+      "question": {
+        "es": "Si average([0]) devuelve None, ¿qué requisito se rompió? ¿Cómo lo comprobarías?",
+        "en": "If average([0]) returns None, which requirement broke? How would you check?"
+      },
+      "answer": {
+        "es": "Se confundió el promedio válido de cero con una lista vacía. Añadiría assert average([0]) == 0 y assert average([]) is None; ambas deben pasar.",
+        "en": "A valid zero average was confused with an empty list. Add assert average([0]) == 0 and assert average([]) is None; both should pass."
+      }
+    },
+    "sources": [
+      {
+        "title": "GitHub Docs: Application card — GitHub Copilot Chat",
+        "url": "https://docs.github.com/en/copilot/responsible-use/chat",
+        "accessed": "2026-12-30"
+      },
+      {
+        "title": "Python tutorial: Errors and Exceptions",
+        "url": "https://docs.python.org/3/tutorial/errors.html",
+        "accessed": "2026-12-30"
+      }
+    ]
+  },
+  {
+    "slug": "ia-para-escribir-pruebas-unitarias",
+    "category": "applied-ai",
+    "minutes": 7,
+    "title": {
+      "es": "Usar IA para escribir pruebas, no para saltártelas",
+      "en": "Use AI to write tests, not to skip them"
+    },
+    "summary": {
+      "es": "Aprende a definir casos límite, ejecutar pruebas unitarias y detectar una corrección que en realidad rompe el programa.",
+      "en": "Learn to define edge cases, run unit tests, and catch a change that actually breaks your program."
+    },
+    "sections": [
+      {
+        "title": {
+          "es": "1. La prueba comprueba un contrato",
+          "en": "1. A test checks a contract"
+        },
+        "body": {
+          "es": [
+            "Una prueba unitaria revisa una pequeña parte del programa con entradas y salidas esperadas. Imagina una máquina que cobra el envío de una tienda. La regla ficticia dice: el envío cuesta 5.000 pesos si la compra es menor a 50.000, es gratis desde 50.000 y no admite totales negativos.",
+            "Eso es un contrato de comportamiento: describe qué hace el código, independientemente de cómo esté escrito. Un asistente de IA puede sugerir pruebas para esa regla, pero tú debes validar que los resultados esperados coincidan con la regla real. Una prueba que repite el mismo error que la función no protege de ese error."
+          ],
+          "en": [
+            "A unit test checks a small piece of a program using expected inputs and outputs. Imagine a machine that calculates delivery fees for a store. The fictional rule says shipping costs 5,000 pesos for purchases under 50,000, is free from 50,000 onward, and does not accept negative totals.",
+            "That is a behavior contract: what the code should do, regardless of its implementation. An AI assistant can propose tests for the rule, but you must verify that expected results match the actual rule. A test that repeats the same mistake as the function will not protect you from it."
+          ]
+        }
+      },
+      {
+        "title": {
+          "es": "2. Prueba donde cambian las reglas",
+          "en": "2. Test where the rules change"
+        },
+        "body": {
+          "es": [
+            "Para este caso, escoger solo 10.000 y 100.000 no es suficiente. Precisamente en 50.000 cambia el cobro. Prueba un peso por debajo, el límite exacto y un peso por encima. Revisa también cero y una entrada negativa. Esos son casos límite: valores donde resulta fácil equivocarse con una comparación.",
+            "Un buen prompt sería: «A partir de esta regla de envío, propón pruebas unitarias con Python unittest. Incluye 49.999, 50.000, 50.001, cero y total negativo. Antes de escribir el código, justifica el resultado esperado en cada caso». Contrasta las expectativas antes de incorporar las pruebas."
+          ],
+          "en": [
+            "Testing only 10,000 and 100,000 is not enough here. The fee changes exactly at 50,000. Test one peso below the threshold, the threshold itself, and one peso above it. Also check zero and a negative input. These are edge cases: values where comparison mistakes are easy to make.",
+            "A useful prompt would be: 'Based on this shipping rule, propose unit tests with Python unittest. Include 49,999, 50,000, 50,001, zero, and a negative total. Before writing code, justify the expected result for each case.' Check those expectations before adding tests."
+          ]
+        }
+      },
+      {
+        "title": {
+          "es": "3. Práctica: ejecuta cinco pruebas",
+          "en": "3. Practice: run five tests"
+        },
+        "body": {
+          "es": [
+            "Guarda todo este ejemplo en pruebas_envio.py y ejecuta python pruebas_envio.py o python3 pruebas_envio.py. unittest viene incluido en Python. Cada método cuyo nombre comienza por test_ comprueba una condición. assertEqual compara el resultado con lo esperado y assertRaises verifica que una entrada negativa provoque ValueError.",
+            "El ejemplo utiliza enteros de pesos colombianos, sin cargos reales ni conexiones a una tienda. La función presupone cantidades enteras; otros tipos requieren reglas adicionales. Estas pruebas son pequeñas y repetibles porque no dependen de servicios externos."
+          ],
+          "en": [
+            "Save this entire example in pruebas_envio.py and run python pruebas_envio.py or python3 pruebas_envio.py. unittest comes with Python. Each method starting with test_ checks one condition. assertEqual compares the result to an expectation and assertRaises verifies that a negative input causes ValueError.",
+            "This example uses integer Colombian peso amounts, without real transactions or store connections. The function assumes integer amounts; other types need additional rules. These small tests are repeatable because they do not depend on external services."
+          ]
+        },
+        "code": {
+          "language": "python",
+          "text": "import unittest\n\ndef shipping_fee(total):\n    if total < 0:\n        raise ValueError(\"Negative total\")\n    return 0 if total >= 50_000 else 5_000\n\nclass ShippingTests(unittest.TestCase):\n    def test_below(self):\n        self.assertEqual(shipping_fee(49_999), 5_000)\n    def test_at_threshold(self):\n        self.assertEqual(shipping_fee(50_000), 0)\n    def test_above(self):\n        self.assertEqual(shipping_fee(50_001), 0)\n    def test_zero(self):\n        self.assertEqual(shipping_fee(0), 5_000)\n    def test_negative(self):\n        with self.assertRaises(ValueError):\n            shipping_fee(-1)\n\nif __name__ == \"__main__\":\n    unittest.main()",
+          "expected": {
+            "es": "El resumen muestra Ran 5 tests y OK; la duración puede variar.",
+            "en": "The summary shows Ran 5 tests and OK; duration may vary."
+          }
+        }
+      },
+      {
+        "title": {
+          "es": "4. Demuestra que la prueba sí detecta el error",
+          "en": "4. Show that the test catches a mistake"
+        },
+        "body": {
+          "es": [
+            "Ahora cambia temporalmente >= por > dentro de shipping_fee y vuelve a ejecutar. La compra por 50.000 cobraría 5.000 en vez de cero. La prueba test_at_threshold debe fallar, mostrando que sirve para detectar ese error. Después restaura el operador correcto y confirma que todo pasa otra vez.",
+            "Cinco pruebas no cubren todos los tipos de entrada ni toda una aplicación. Si una IA revisa tu código, conserva las pruebas previas, agrega casos derivados de cada requisito y no aceptes un cambio únicamente porque el asistente dice que lo probó. Ejecuta tú el conjunto de pruebas, revisa los cambios y considera pruebas de integración cuando distintas partes del sistema colaboren."
+          ],
+          "en": [
+            "Now temporarily change >= to > inside shipping_fee and run again. A purchase of 50,000 would charge 5,000 instead of zero. test_at_threshold should fail, proving it can detect this mistake. Restore the proper operator afterward and confirm that everything passes again.",
+            "Five tests do not cover every input type or an entire application. When AI reviews code, keep existing tests, add cases derived from each requirement, and do not accept a change solely because the assistant says it tested it. Run the test suite yourself, review the changes, and consider integration tests when parts of a system interact."
+          ]
+        }
+      }
+    ],
+    "glossary": [
+      {
+        "term": {
+          "es": "Prueba unitaria",
+          "en": "Unit test"
+        },
+        "definition": {
+          "es": "Comprobación automatizada de una unidad pequeña del programa.",
+          "en": "An automated check of a small unit of a program."
+        }
+      },
+      {
+        "term": {
+          "es": "Caso límite",
+          "en": "Edge case"
+        },
+        "definition": {
+          "es": "Entrada en un extremo o en un punto de cambio de comportamiento.",
+          "en": "An input at an extreme or behavior boundary."
+        }
+      },
+      {
+        "term": {
+          "es": "Aserción",
+          "en": "Assertion"
+        },
+        "definition": {
+          "es": "Comprobación de que una condición esperada se cumple.",
+          "en": "A check that an expected condition holds."
+        }
+      },
+      {
+        "term": {
+          "es": "Regresión",
+          "en": "Regression"
+        },
+        "definition": {
+          "es": "Fallo nuevo provocado en un comportamiento que funcionaba antes.",
+          "en": "A new failure in behavior that previously worked."
+        }
+      }
+    ],
+    "exercise": {
+      "question": {
+        "es": "El negocio cambia su política ficticia: envío gratis solo para compras superiores a 50.000. ¿Qué prueba y código cambiarían?",
+        "en": "The fictional business changes its policy: free shipping only for purchases above 50,000. Which test and code would change?"
+      },
+      "answer": {
+        "es": "Primero confirma la nueva regla: para 50.000 se esperan 5.000, mientras que 50.001 sigue siendo gratis. Cambia la expectativa en test_at_threshold a 5_000 y el operador >= a >; ejecuta las cinco pruebas de nuevo.",
+        "en": "First confirm the new rule: 50,000 should cost 5,000, while 50,001 remains free. Change test_at_threshold to expect 5_000 and the operator from >= to >; rerun all five tests."
+      }
+    },
+    "sources": [
+      {
+        "title": "Python documentation: unittest — Unit testing framework",
+        "url": "https://docs.python.org/3/library/unittest.html",
+        "accessed": "2026-12-30"
+      },
+      {
+        "title": "GitHub Docs: Application card — GitHub Copilot Chat",
+        "url": "https://docs.github.com/en/copilot/responsible-use/chat",
+        "accessed": "2026-12-30"
+      }
+    ]
+  }
+]

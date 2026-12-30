@@ -1,0 +1,36 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import {readFileSync} from 'node:fs'
+const read=(file)=>readFileSync(new URL('../'+file,import.meta.url),'utf8')
+const lessons=JSON.parse(read('content/academy-lessons.json'))
+const news=JSON.parse(read('content/academy-news.json'))
+const categories=['cybersecurity','automation','data','prompts','applied-ai']
+const locales=['es','en']
+const bilingual=(field)=>{for(const locale of locales)assert.ok(typeof field[locale]==='string'&&field[locale].trim().length>0)}
+test('initial edition has 10 complete lessons and two per topic',()=>{
+ assert.equal(lessons.length,10)
+ assert.equal(new Set(lessons.map(l=>l.slug)).size,10)
+ for(const category of categories)assert.equal(lessons.filter(l=>l.category===category).length,2)
+ for(const lesson of lessons){
+  assert.match(lesson.slug,/^[a-z0-9]+(?:-[a-z0-9]+)*$/);assert.ok(lesson.minutes>=5);bilingual(lesson.title);bilingual(lesson.summary)
+  assert.ok(lesson.sections.length>=4)
+  for(const section of lesson.sections){
+   bilingual(section.title);for(const lang of locales){assert.ok(section.body[lang].length>=1);for(const paragraph of section.body[lang])assert.ok(paragraph.trim().length>20)}
+   if(section.code){assert.ok(['python','text'].includes(section.code.language));assert.ok(section.code.text.length>30);bilingual(section.code.expected);if(section.code.localizedText)bilingual(section.code.localizedText)}
+  }
+  assert.ok(lesson.glossary.length>=3);for(const term of lesson.glossary){bilingual(term.term);bilingual(term.definition)}
+  bilingual(lesson.exercise.question);bilingual(lesson.exercise.answer)
+  assert.ok(lesson.sources.length);for(const source of lesson.sources){assert.equal(new URL(source.url).protocol,'https:');assert.ok(source.title);assert.equal(source.accessed,'2026-12-30')}
+ }
+})
+test('each lesson has accessible interactive practice and a distinct quiz',()=>{
+ const practice=read('components/academy/practice.tsx')
+ for(const lesson of lessons)assert.ok(practice.includes('"'+lesson.slug+'":{question:'),lesson.slug)
+ for(const widget of ['Cyber','Automation','DataLab','Prompts','AppliedAI'])assert.ok(practice.includes('function '+widget+'('))
+ assert.match(practice,/role="status"/);assert.match(practice,/aria-pressed/);assert.doesNotMatch(practice,/fetch\(|localStorage|eval\(|new Function/)
+})
+test('dated curated bulletin has six unique sourced items and all four categories',()=>{
+ assert.equal(news.length,6);assert.equal(new Set(news.map(n=>n.id)).size,6)
+ for(const category of ['ai','cybersecurity','technology','opensource'])assert.ok(news.some(n=>n.category===category))
+ for(const item of news){assert.match(item.date,/^2026-12-\d{2}$/);assert.ok(item.date<='2026-12-30');bilingual(item.title);bilingual(item.summary);bilingual(item.why);assert.equal(new URL(item.source.url).protocol,'https:');assert.ok(item.source.title)}
+})
