@@ -1,0 +1,26 @@
+{
+  "id": "/demobioruta/index.html",
+  "name": "Bioruta Demo",
+  "short_name": "Bioruta",
+  "lang": "es-CO",
+  "start_url": "/demobioruta/index.html",
+  "scope": "/demobioruta/",
+  "display": "standalone",
+  "background_color": "#f8f9f3",
+  "theme_color": "#143d2c",
+  "icons": [
+    {
+      "src": "/demobioruta/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/demobioruta/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ],
+  "description": "Demostración temporal con datos ficticios."
+}
