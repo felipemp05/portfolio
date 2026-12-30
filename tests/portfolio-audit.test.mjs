@@ -2,12 +2,15 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 const read=(p)=>readFileSync(new URL('../'+p,import.meta.url),'utf8');
-test('canonical sitemap has both locales and only the four intended portfolio routes',()=>{
+test('canonical sitemap includes both locales for portfolio and academy, not temporary demos',()=>{
  const sitemap=read('public/sitemap.xml');
- assert.deepEqual([...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>m[1]),['https://www.felipemp.dev/','https://www.felipemp.dev/en','https://www.felipemp.dev/lab','https://www.felipemp.dev/en/lab']);
- assert.equal((sitemap.match(/hreflang="es"/g)||[]).length,4);
- assert.equal((sitemap.match(/hreflang="en"/g)||[]).length,4);
- assert.equal((sitemap.match(/hreflang="x-default"/g)||[]).length,4);
+ const lessons=JSON.parse(read('content/academy-lessons.json'));
+ const base='https://www.felipemp.dev';
+ const expected=['/','/en','/lab','/en/lab','/lab/blog','/en/lab/blog',...lessons.flatMap(l=>['/lab/blog/'+l.slug,'/en/lab/blog/'+l.slug])].map(url=>base+url);
+ assert.deepEqual([...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>m[1]),expected);
+ assert.equal((sitemap.match(/hreflang="es"/g)||[]).length,expected.length);
+ assert.equal((sitemap.match(/hreflang="en"/g)||[]).length,expected.length);
+ assert.equal((sitemap.match(/hreflang="x-default"/g)||[]).length,expected.length);
  assert.ok(read('public/robots.txt').includes('Sitemap: https://www.felipemp.dev/sitemap.xml'));
  assert.ok(!sitemap.includes('demobioruta'));
  assert.ok(!read('public/robots.txt').includes('demobioruta')); // the demo noindex response must be crawlable
