@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://www.felipemp.dev/sitemap.xml

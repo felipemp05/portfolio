@@ -114,3 +114,8 @@
 .pf-contact-panel{grid-column:1/-1;min-width:0}
 .pf-nav a{display:inline-flex;align-items:center;min-height:30px}
 .pf-professional main:focus{outline:none}
+
+/* Comfortable navigation and a direct, optional example of support judgment. */
+.pf-case-lab-link{display:inline-flex!important;align-items:center;gap:6px;margin-top:12px;min-height:44px}
+@media(max-width:720px){.pf-nav a{min-height:44px}.pf-language,.pf-download-small{min-height:44px}.pf-contact-download{min-height:44px}.pf-lab .pf-link{min-height:44px}.pf-footer a{min-height:44px;display:inline-flex;align-items:center}}
+@media(max-width:340px){.pf-nav{flex-wrap:wrap;justify-content:space-between;gap:4px 10px}.pf-nav a{font-size:.76rem}.pf-head-actions{gap:6px}.pf-download-small{padding-inline:7px}}
