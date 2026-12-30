@@ -4,8 +4,9 @@ import { useState } from "react"
 import type { ChangeEvent, KeyboardEvent } from "react"
 import IncidentDesk from "./incident-desk"
 import WebGallery from "./web-gallery"
+import TechHeader from "@/components/navigation/tech-header"
 import Link from "next/link"
-import { Activity, ArrowDown, ArrowDownToLine, ArrowLeft, ArrowRight, ArrowUp, ArrowUpRight, BookOpen, Box, Check, CircleDot, Cpu, Database, FileCode, HardDrive, Headphones, LockKeyhole, MemoryStick, RotateCcw, ShieldCheck, Workflow } from "lucide-react"
+import { Activity, ArrowDown, ArrowDownToLine, ArrowLeft, ArrowRight, ArrowUp, ArrowUpRight, Box, Check, CircleDot, Cpu, Database, FileCode, HardDrive, Headphones, LockKeyhole, MemoryStick, RotateCcw, ShieldCheck, Workflow } from "lucide-react"
 import { advanceRequest, assistantFlow, healthStatus, moveJourney, parseHealthReport, SAMPLE_REPORTS, START, TERRAIN, WORKFLOW_START } from "@/lib/lab-r02.mjs"
 import type { HealthReport } from "@/lib/lab-r02.mjs"
 import "./laboratory.css"
@@ -14,7 +15,7 @@ type Lang = "es" | "en"
 
 const copy = {
   es: {
-    back:"Perfil profesional", language:"English", nav:"Laboratorio", cv:"Ver CV", eyebrow:"PROYECTOS · HERRAMIENTAS · EXPERIMENTOS",
+    back:"Perfil profesional", language:"English", nav:"Laboratorio", cv:"Ver CV", eyebrow:"LABORATORIO · PROYECTOS Y DEMOS",
     titleA:"No solo escribo código.",titleB:"Construyo cosas.", intro:"Me gusta resolver problemas que se pueden probar. Este es mi taller de software: herramientas de soporte, juegos y experimentos de automatización que puedes explorar sin conocer mi código.",
     try:"Resolver una incidencia", explore:"Explorar proyectos", note:"01 / PROYECTO DESTACADO", installed:"Sin instalación de agente", local:"Sin conexión externa",
     monitor:{title:"PC Health", tagline:"En un vistazo, descubre qué está ocupando los recursos de tu equipo.", desc:"Una utilidad de diagnóstico de solo lectura, basada en las tareas de soporte TI que realizo. Toma una muestra de CPU, memoria y disco, muestra el informe y termina.",
@@ -32,7 +33,7 @@ const copy = {
     footer:"Las ideas se entienden mejor cuando puedes probarlas.", footerDesc:"Explora mi experiencia, formación y tecnologías en el perfil profesional.",
   },
   en: {
-    back:"Professional profile", language:"Español", nav:"Laboratory", cv:"View résumé", eyebrow:"PROJECTS · TOOLS · EXPERIMENTS",
+    back:"Professional profile", language:"Español", nav:"Laboratory", cv:"View résumé", eyebrow:"LABORATORY · PROJECTS AND DEMOS",
     titleA:"More than writing code.",titleB:"I build things.", intro:"I enjoy solving problems you can test. This is my software workshop: IT support tools, games, and automation experiments you can explore without reading my code.",
     try:"Resolve an incident", explore:"Explore projects", note:"01 / FEATURED PROJECT", installed:"No agent installation", local:"No external connection",
     monitor:{title:"PC Health", tagline:"See at a glance what is using your computer’s resources.", desc:"A read-only diagnostic utility inspired by my IT support work. It takes one CPU, memory, and disk sample, displays the report, and exits.",
@@ -155,16 +156,16 @@ function Office({lang}:{lang:Lang}) {
 }
 
 export default function Laboratory({lang}:{lang:Lang}) {
-  const t=copy[lang], home=lang==="es"?"/":"/en", academy=lang==="es"?"/lab/blog":"/en/lab/blog"
+  const t=copy[lang], home=lang==="es"?"/":"/en"
   return <main className="lab-r02" lang={lang}><div className="lab-shell">
     <a className="lab-skip" href="#lab-content">{lang==="es"?"Ir al contenido":"Skip to content"}</a>
-    <nav className="lab-nav" aria-label={t.nav}><Link href={home} className="lab-brand"><span>FM<i>.</i></span><span>Felipe Muñoz<small>{t.nav}</small></span></Link><div><Link href={home}>{t.back}<ArrowUpRight size={15}/></Link><Link href={lang==="es"?"/en/lab":"/lab"} hrefLang={lang==="es"?"en":"es"} lang={lang==="es"?"en":"es"}>{t.language}</Link></div></nav>
+    <TechHeader lang={lang} active="lab"/>
     <header className="lab-hero" id="lab-content" tabIndex={-1}><div><p className="lab-kicker"><span className="lab-dot"/>{t.eyebrow}</p><h1>{t.titleA}<br/><em>{t.titleB}</em></h1><p>{t.intro}</p><div className="lab-hero-actions"><a className="lab-btn lab-btn-dark" href="#it-support">{t.try}<ArrowDown size={18}/></a><a className="lab-textlink" href="#fl-workbench">{t.explore}<ArrowDown size={15}/></a></div></div>
-      <div className="lab-index"><div className="lab-index-top"><span>FM / FIELD NOTES</span><Box size={23}/></div><div className="lab-index-lines"><a href="#pc-health"><span>01</span><Activity size={20}/><strong>PC Health</strong><ArrowDown size={17}/></a><a href="#it-support"><span>02</span><Headphones size={20}/><strong>{lang==="es"?"Centro de operaciones TI":"IT operations center"}</strong><ArrowDown size={17}/></a><a href="#game"><span>03</span><Box size={20}/><strong>{lang==="es"?"Zona gamer":"Gamer zone"}</strong><ArrowDown size={17}/></a><a href="#assistant"><span>04</span><Workflow size={20}/><strong>{lang==="es"?"Asistente personal":"Personal assistant"}</strong><ArrowDown size={17}/></a><a href="#portal"><span>05</span><Database size={20}/><strong>{lang==="es"?"Sistemas web":"Web systems"}</strong><ArrowDown size={17}/></a><Link href={academy}><span>06</span><BookOpen size={20}/><strong>{lang==="es"?"Blog y academia":"Blog & academy"}</strong><ArrowUpRight size={17}/></Link></div><span className="lab-index-foot">01—06 / SOFTWARE</span></div>
+      <div className="lab-index"><div className="lab-index-top"><span>FM / FIELD NOTES</span><Box size={23}/></div><div className="lab-index-lines"><a href="#pc-health"><span>01</span><Activity size={20}/><strong>PC Health</strong><ArrowDown size={17}/></a><a href="#it-support"><span>02</span><Headphones size={20}/><strong>{lang==="es"?"Centro de operaciones TI":"IT operations center"}</strong><ArrowDown size={17}/></a><a href="#game"><span>03</span><Box size={20}/><strong>{lang==="es"?"Zona gamer":"Gamer zone"}</strong><ArrowDown size={17}/></a><a href="#assistant"><span>04</span><Workflow size={20}/><strong>{lang==="es"?"Asistente personal":"Personal assistant"}</strong><ArrowDown size={17}/></a><a href="#portal"><span>05</span><Database size={20}/><strong>{lang==="es"?"Sistemas web":"Web systems"}</strong><ArrowDown size={17}/></a></div><span className="lab-index-foot">01—05 / SOFTWARE</span></div>
     </header>
     <Monitor lang={lang}/>
     <IncidentDesk lang={lang}/>
-    <section className="lab-academy-callout" aria-labelledby="lab-academy-title"><span className="lab-academy-symbol"><BookOpen size={29} aria-hidden="true"/></span><div><p className="lab-kicker">06 / {lang==="es"?"BLOG Y ACADEMIA":"BLOG & ACADEMY"}</p><h2 id="lab-academy-title">{lang==="es"?"Aprende tecnología paso a paso.":"Learn technology step by step."}</h2><p>{lang==="es"?"Lecciones iniciales con ejemplos, glosario, ejercicios y noticias curadas sobre ciberseguridad, automatización, datos e IA.":"Beginner lessons with examples, glossary, exercises and curated news on cybersecurity, automation, data and AI."}</p></div><Link href={academy} className="lab-btn lab-btn-dark">{lang==="es"?"Entrar a la academia":"Explore the academy"}<ArrowUpRight size={18} aria-hidden="true"/></Link></section>
+
     <section id="fl-workbench" className="lab-workbench"><div className="lab-workbench-head"><p className="lab-kicker"><span className="lab-dot"/>03—05 / {lang==="es"?"PROYECTOS":"PROJECTS"}</p><h2>{t.projects}</h2><p>{t.projectsDesc}</p></div><div className="lab-project-grid"><Game lang={lang}/><Assistant lang={lang}/><Office lang={lang}/></div></section>
     <footer className="lab-footer"><div><h2>{t.footer}</h2><p>{t.footerDesc}</p></div><div><Link className="lab-btn lab-btn-dark" href={home}>{t.back}<ArrowUpRight size={18}/></Link><a href={lang==="es"?"/cv-publico.pdf":"/resume-public.pdf"} download className="lab-textlink">{t.cv}<ArrowDownToLine size={18}/></a><a href="https://github.com/felipemp05" className="lab-textlink" target="_blank" rel="noopener noreferrer">GitHub<ArrowUpRight size={16}/></a></div></footer>
   </div></main>

@@ -37,7 +37,14 @@ export function formatEditorialDate(date:string,lang:Language){return new Intl.D
 export function academyMetadata(lang:Language,lesson?:Lesson):Metadata {
   const brand=lang==="es"?"Academia tecnológica · Felipe Muñoz":"Technology academy · Felipe Muñoz";
   const title=lesson?lesson.title[lang]+" | "+brand:brand;
-  const description=lesson?lesson.summary[lang]:lang==="es"?"Lecciones para principiantes, ejercicios y noticias curadas de ciberseguridad, automatización, datos, prompts e IA aplicada.":"Beginner-friendly lessons, exercises and curated news on cybersecurity, automation, data, prompting and applied AI.";
+  const description=lesson?lesson.summary[lang]:lang==="es"?"Lecciones y prácticas interactivas para principiantes en ciberseguridad, automatización, datos, prompts e IA aplicada.":"Beginner-friendly lessons and interactive practice on cybersecurity, automation, data, prompting and applied AI.";
   const path=academyPath(lang,lesson?.slug);
   return {title,description,alternates:{canonical:path,languages:{es:academyPath("es",lesson?.slug),en:academyPath("en",lesson?.slug),"x-default":academyPath("es",lesson?.slug)}},openGraph:{type:lesson?"article":"website",siteName:"Felipe Muñoz",title,description,url:path,locale:lang==="es"?"es_CO":"en_US",alternateLocale:[lang==="es"?"en_US":"es_CO"],images:[{url:"/perfil.webp",alt:"Felipe Muñoz"}],...(lesson?{publishedTime:EDITION_DATE+"T00:00:00-05:00"}:{})},twitter:{card:"summary",title,description,images:[{url:"/perfil.webp",alt:"Felipe Muñoz"}]}};
+}
+
+export function newsMetadata(lang:Language):Metadata {
+ const path=lang==="es"?"/lab/blog/noticias":"/en/lab/blog/news"
+ const title=lang==="es"?"Noticias de tecnología · Felipe Muñoz":"Technology news · Felipe Muñoz"
+ const description=lang==="es"?"Boletín editorial de inteligencia artificial, ciberseguridad, tecnología y repositorios de código abierto, con fechas y fuentes originales.":"Curated bulletin covering artificial intelligence, cybersecurity, technology and open-source repositories, with dates and original sources."
+ return {title,description,alternates:{canonical:path,languages:{es:"/lab/blog/noticias",en:"/en/lab/blog/news","x-default":"/lab/blog/noticias"}},openGraph:{type:"website",siteName:"Felipe Muñoz",title,description,url:path,locale:lang==="es"?"es_CO":"en_US",alternateLocale:[lang==="es"?"en_US":"es_CO"],images:[{url:"/perfil.webp",alt:"Felipe Muñoz"}]},twitter:{card:"summary",title,description,images:[{url:"/perfil.webp",alt:"Felipe Muñoz"}]}}
 }

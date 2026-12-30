@@ -6,7 +6,7 @@ for(const lesson of lessons){
  if(!slugPattern.test(lesson.slug)||seen.has(lesson.slug))throw new Error('Invalid or duplicate lesson slug');
  seen.add(lesson.slug);
 }
-const pairs=[['/','/en'],['/lab','/en/lab'],['/lab/blog','/en/lab/blog'],...lessons.map(lesson=>['/lab/blog/'+lesson.slug,'/en/lab/blog/'+lesson.slug])];
+const pairs=[['/','/en'],['/lab','/en/lab'],['/lab/blog','/en/lab/blog'],['/lab/blog/noticias','/en/lab/blog/news'],...lessons.map(lesson=>['/lab/blog/'+lesson.slug,'/en/lab/blog/'+lesson.slug])];
 const site='https://www.felipemp.dev';
 const entry=(url,es,en)=>`  <url>
     <loc>${site+url}</loc>

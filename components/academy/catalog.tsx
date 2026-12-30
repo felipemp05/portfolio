@@ -2,41 +2,46 @@
 
 import {useState} from "react"
 import Link from "next/link"
-import {ArrowRight, BookOpen, Bot, ChartNoAxesCombined, Search, ShieldCheck, Terminal, Workflow} from "lucide-react"
+import {ArrowRight,Bot,ChartNoAxesCombined,ChevronDown,Search,ShieldCheck,Terminal,Workflow,X} from "lucide-react"
 import type {Language,LessonCard,LessonCategory} from "@/lib/academy"
 
 const icons={cybersecurity:ShieldCheck,automation:Workflow,data:ChartNoAxesCombined,prompts:Terminal,"applied-ai":Bot}
 type CategoryOption={id:LessonCategory;label:string;description:string}
-type Filter="all"|LessonCategory
 const copy={
- es:{topics:"Temas",all:"Todos los temas",search:"Buscar en las lecciones",placeholder:"Ej. datos, permisos, prompts…",shown:"lecciones encontradas",none:"No encontramos lecciones con ese filtro.",reset:"Restablecer filtros",read:"Leer lección",beginner:"Inicial",min:"min",label:"Filtrar lecciones",total:"Lecciones",clear:"Borrar búsqueda"},
- en:{topics:"Topics",all:"All topics",search:"Search the lessons",placeholder:"E.g. data, permissions, prompts…",shown:"lessons found",none:"No lessons match this filter.",reset:"Reset filters",read:"Read lesson",beginner:"Beginner",min:"min",label:"Filter lessons",total:"Lessons",clear:"Clear search"}
-} as const;
+ es:{search:"Buscar una lección",placeholder:"Ej. contraseñas, datos, prompts…",shown:"lecciones encontradas",none:"No encontramos lecciones con esa búsqueda.",clear:"Borrar búsqueda",lessons:"lecciones",practice:"práctica"},
+ en:{search:"Find a lesson",placeholder:"E.g. passwords, data, prompts…",shown:"lessons found",none:"No lessons match that search.",clear:"Clear search",lessons:"lessons",practice:"practice"}
+} as const
 function normalize(value:string){return value.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().trim()}
 export default function Catalog({lang,items,categories,base}:{lang:Language;items:LessonCard[];categories:CategoryOption[];base:string}){
  const t=copy[lang]
- const [category,setCategory]=useState<Filter>("all")
+ const [category,setCategory]=useState<LessonCategory|null>(null)
  const [query,setQuery]=useState("")
+ const [searchCollapsed,setSearchCollapsed]=useState<LessonCategory[]>([])
+ const updateQuery=(value:string)=>{setQuery(value);setSearchCollapsed([])}
  const words=normalize(query).split(/\s+/).filter(Boolean)
- const visible=items.filter(item=>(category==="all"||item.category===category)&&words.every(word=>normalize(item.title+" "+item.summary+" "+(categories.find(c=>c.id===item.category)?.label||"")).includes(word)))
- const reset=()=>{setCategory("all");setQuery("")}
+ const searching=words.length>0
+ const matches=(item:LessonCard)=>words.every(word=>normalize(item.title+" "+item.summary+" "+(categories.find(c=>c.id===item.category)?.label||"")).includes(word))
+ const visible=items.filter(matches)
  return <div className="academy-catalog">
-   <div className="academy-topic-filters" role="group" aria-label={t.label}>
-     <button type="button" aria-pressed={category==="all"} onClick={()=>setCategory("all")}><BookOpen size={17} aria-hidden="true"/>{t.all}<small>{items.length}</small></button>
-     {categories.map(c=>{const Icon=icons[c.id];return <button type="button" key={c.id} aria-pressed={category===c.id} onClick={()=>setCategory(c.id)}><Icon size={17} aria-hidden="true"/>{c.label}<small>{items.filter(i=>i.category===c.id).length}</small></button>})}
-   </div>
-   <div className="academy-catalog-tools">
-     <label className="academy-search"><span>{t.search}</span><span><Search size={17} aria-hidden="true"/><input type="search" value={query} onChange={e=>setQuery(e.target.value)} placeholder={t.placeholder} maxLength={100}/></span></label>
-     <p role="status" aria-live="polite" className="academy-count">{visible.length} {t.shown}</p>
-   </div>
-   {category!=="all"&&<p className="academy-category-intro">{categories.find(c=>c.id===category)?.description}</p>}
-   <div className="academy-card-grid">
-     {visible.map(item=>{const categoryInfo=categories.find(c=>c.id===item.category)!;const Icon=icons[item.category];return <article className={"academy-lesson-card academy-theme-"+item.category} key={item.slug}>
-       <div className="academy-card-top"><span className="academy-card-icon"><Icon size={22} aria-hidden="true"/></span><span className="academy-kicker">{categoryInfo.label}</span><span className="academy-card-number">{String(item.order).padStart(2,"0")}</span></div>
-       <h3><Link href={base+"/"+item.slug}>{item.title}</Link></h3><p>{item.summary}</p>
-       <div className="academy-card-meta"><span>{t.beginner} · {item.minutes} {t.min}</span><Link href={base+"/"+item.slug} aria-label={t.read+": "+item.title}>{t.read}<ArrowRight size={16} aria-hidden="true"/></Link></div>
-     </article>})}
-   </div>
-   {visible.length===0&&<div className="academy-empty"><p>{t.none}</p><button type="button" className="academy-button" onClick={reset}>{t.reset}</button></div>}
+  <div className="academy-catalog-tools academy-catalog-search">
+   <label className="academy-search"><span>{t.search}</span><span><Search size={17} aria-hidden="true"/><input type="search" value={query} onChange={e=>updateQuery(e.target.value)} placeholder={t.placeholder} maxLength={100}/></span></label>
+   {query&&<button type="button" aria-label={t.clear} onClick={()=>updateQuery("")} className="academy-clear-search"><X size={18} aria-hidden="true"/></button>}
+  </div>
+  {searching&&<p role="status" className="academy-search-count">{visible.length} {t.shown}</p>}
+  <div className="academy-path-list">
+   {categories.map((c,i)=>{
+    const Icon=icons[c.id],all=items.filter(item=>item.category===c.id),filtered=all.filter(matches)
+    const expanded=searching?filtered.length>0&&!searchCollapsed.includes(c.id):category===c.id
+    const panelId="academy-path-"+c.id
+    return <section key={c.id} className={"academy-path academy-theme-"+c.id} hidden={searching&&!filtered.length} aria-labelledby={panelId+"-heading"}>
+     <h3 id={panelId+"-heading"} className="academy-path-heading"><button type="button" aria-expanded={expanded} aria-controls={panelId} aria-label={c.label+", "+(searching?filtered.length:all.length)+" "+t.lessons+". "+c.description} onClick={()=>{if(searching)setSearchCollapsed(prev=>prev.includes(c.id)?prev.filter(id=>id!==c.id):[...prev,c.id]);else setCategory(prev=>prev===c.id?null:c.id)}}><span className="academy-path-icon"><Icon size={22} aria-hidden="true"/></span><span className="academy-path-text"><strong>{c.label}</strong><span>{c.description}</span></span><span className="academy-path-count">{searching?filtered.length:all.length}<span> {t.lessons}</span></span><ChevronDown size={18} className="academy-path-chevron" aria-hidden="true"/></button></h3>
+     <div id={panelId} className="academy-path-panel" hidden={!expanded}>
+      <p className="academy-path-description">{c.description}</p>
+      {all.map(item=><article key={item.slug} className="academy-path-lesson" hidden={searching&&!matches(item)}><Link href={base+"/"+item.slug}><span className="academy-path-order">{String(i+1).padStart(2,"0")}.{all.indexOf(item)+1}</span><span className="academy-path-lesson-body"><strong>{item.title}</strong><span>{item.summary}</span><small>{item.minutes} min · {t.practice}</small></span><ArrowRight size={19} aria-hidden="true"/></Link></article>)}
+     </div>
+    </section>
+   })}
+  </div>
+  {searching&&visible.length===0&&<div className="academy-empty"><p>{t.none}</p><button type="button" className="academy-button" onClick={()=>updateQuery("")}>{t.clear}</button></div>}
  </div>
 }

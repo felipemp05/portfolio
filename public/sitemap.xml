@@ -37,6 +37,18 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.felipemp.dev/lab/blog"/>
   </url>
   <url>
+    <loc>https://www.felipemp.dev/lab/blog/noticias</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.felipemp.dev/lab/blog/noticias"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.felipemp.dev/en/lab/blog/news"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.felipemp.dev/lab/blog/noticias"/>
+  </url>
+  <url>
+    <loc>https://www.felipemp.dev/en/lab/blog/news</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.felipemp.dev/lab/blog/noticias"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.felipemp.dev/en/lab/blog/news"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.felipemp.dev/lab/blog/noticias"/>
+  </url>
+  <url>
     <loc>https://www.felipemp.dev/lab/blog/cuentas-seguras-y-phishing</loc>
     <xhtml:link rel="alternate" hreflang="es" href="https://www.felipemp.dev/lab/blog/cuentas-seguras-y-phishing"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.felipemp.dev/en/lab/blog/cuentas-seguras-y-phishing"/>

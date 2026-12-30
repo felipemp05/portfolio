@@ -177,3 +177,122 @@
 .academy-microlab .academy-lab-hint{display:flex;align-items:flex-start;gap:6px;color:#c4dbf5!important;font-size:.79rem!important;line-height:1.45!important;margin:11px 0 0!important}
 .academy-lab-hint svg{flex:none;margin-top:2px}
 @media(max-width:400px){.academy-lab-inner,.academy-quiz{padding:11px}.academy-metrics>div{padding:6px}.academy-bars>div{grid-template-columns:28px minmax(0,1fr) 49px;gap:5px}}
+
+/* Mobile-first learning and news hierarchy. All lesson links remain in static HTML
+   within their accessible accordion panels. News is a separate page. */
+.academy-learning-hero,.academy-news-hero{padding:clamp(23px,4vw,48px) 0 24px;border-bottom:1px solid #405a7b}
+.academy-learning-hero h1,.academy-news-hero h1{font-family:var(--font-serif);font-size:clamp(2.3rem,4.5vw,4.25rem);font-weight:400;letter-spacing:-.04em;line-height:1.1;color:#edf5ff;margin:8px 0 11px!important;overflow-wrap:anywhere}
+.academy-learning-hero .academy-lede,.academy-news-hero .academy-lede{max-width:650px;font-size:1rem;line-height:1.6}
+.academy-learning-meta{color:#a9c9f3!important;font-size:.84rem!important;font-weight:650;margin:10px 0 0!important}
+.academy-how{margin-top:10px;max-width:620px}
+.academy-how summary{cursor:pointer;display:flex;align-items:center;gap:7px;color:#c7e0ff;min-height:44px;font-size:.85rem;font-weight:700;list-style:none}
+.academy-how summary::after{content:"+";font-size:1.15rem;font-weight:400;color:#c5dfff}
+.academy-how[open] summary::after{content:"−"}
+.academy-how summary::-webkit-details-marker{display:none}
+.academy-how p{color:#cadcee;font-size:.88rem;padding:0 0 8px;line-height:1.55}
+.academy-learning-catalog{padding:24px 0 30px;scroll-margin-top:12px}
+.academy-learning-catalog h2{font-family:var(--font-serif);font-size:clamp(1.65rem,2.8vw,2.2rem);line-height:1.25;font-weight:400;letter-spacing:-.03em;margin-bottom:5px!important}
+.academy-learning-catalog .academy-section-desc{margin-bottom:16px!important;font-size:.91rem}
+.academy-catalog-search{display:flex;align-items:end;flex-direction:row;justify-content:flex-start;gap:8px;margin:0 0 14px}
+.academy-catalog-search .academy-search{max-width:540px;flex:1;min-width:0}
+.academy-catalog-search .academy-search input{font-size:.9rem}
+.academy-catalog-search .academy-search>span:first-child{font-size:.77rem}
+.academy-clear-search{min-height:44px;min-width:44px;display:grid;place-items:center;border:1px solid #728db4;border-radius:6px;color:#e5f0ff;background:#223957;cursor:pointer}
+.academy-search-count{color:#bfd5ef;font-size:.82rem;margin-bottom:10px!important}
+.academy-path-list{display:grid;gap:11px;max-width:925px}
+.academy-path[hidden],.academy-path-panel[hidden],.academy-path-lesson[hidden]{display:none!important}
+.academy-path{min-width:0;border:1px solid #527092;background:#172b46;border-radius:8px;overflow:hidden;--cat:#a9ccfa}
+.academy-path.academy-theme-automation{--cat:#f4ca8a}.academy-path.academy-theme-data{--cat:#b8bcff}.academy-path.academy-theme-prompts{--cat:#dbc2f7}.academy-path.academy-theme-cybersecurity{--cat:#9bd6e4}.academy-path.academy-theme-applied-ai{--cat:#a9e2d1}
+.academy-path-heading{font-weight:inherit!important}
+.academy-path-heading button{width:100%;display:grid;grid-template-columns:42px minmax(0,1fr) auto 20px;align-items:center;gap:12px;min-height:76px;padding:14px 16px;border:0;background:none;color:#eef5ff;text-align:left;cursor:pointer;font:inherit}
+.academy-path-heading button:hover,.academy-path-heading button[aria-expanded=true]{background:#233e60}
+.academy-path-heading button:focus-visible{outline-offset:-4px}
+.academy-path-icon{width:42px;height:42px;display:grid;place-items:center;border:1px solid color-mix(in srgb,var(--cat),transparent 35%);border-radius:8px;color:var(--cat);background:#213e5a}
+.academy-path-text{display:grid;gap:4px;min-width:0}
+.academy-path-text>strong{font-size:1.05rem;line-height:1.3;overflow-wrap:anywhere}
+.academy-path-text>span{color:#bdcfe6;font-size:.83rem;line-height:1.38}
+.academy-path-count{color:#bccde4;font-size:.78rem;font-weight:600;white-space:nowrap}
+.academy-path-chevron{color:#b7d3f3}
+.academy-path-heading button[aria-expanded=true] .academy-path-chevron{transform:rotate(180deg)}
+.academy-path-panel{border-top:1px solid #537297;padding:3px 14px 5px;background:#13233b}
+.academy-path-lesson{border-bottom:1px solid #344f72}
+.academy-path-lesson:last-child{border-bottom:none}
+.academy-path-lesson>a{display:grid;grid-template-columns:34px minmax(0,1fr) 20px;gap:11px;align-items:start;padding:14px 5px;min-height:65px;color:#edf5ff}
+.academy-path-lesson>a:hover .academy-path-lesson-body strong{text-decoration:underline;text-underline-offset:4px}
+.academy-path-lesson>a:focus-visible{outline-offset:0}
+.academy-path-order{font:.72rem var(--font-mono);color:#aed1fa;padding-top:5px}
+.academy-path-lesson-body{display:grid;gap:5px;min-width:0}
+.academy-path-lesson-body strong{font-size:.98rem;line-height:1.45;overflow-wrap:anywhere}
+.academy-path-lesson-body>span{font-size:.83rem;color:#c3d3ea;line-height:1.5}
+.academy-path-lesson-body small{font-size:.75rem;color:#a9c9f1}
+.academy-path-lesson>a>svg{margin-top:5px;color:#a9c9f1}
+.academy-related{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:17px 0 23px;border-top:1px solid #405a7b;color:#cedff1}
+.academy-related>div{display:flex;align-items:center;gap:11px;min-width:0}
+.academy-related>div>svg{flex:none;color:#a8ccfa}
+.academy-related strong{font-size:.9rem;color:#e5f0ff}.academy-related p{font-size:.79rem;line-height:1.45;color:#bfd3e9}
+.academy-related-link{display:inline-flex;align-items:center;gap:5px;min-height:44px;color:#c1deff!important;font-size:.82rem;font-weight:700;flex:none}
+.academy-related-link:hover{text-decoration:underline;text-underline-offset:3px}
+/* The news area has separate editorial hierarchy, not a second learning catalog. */
+.academy-news-page{background:radial-gradient(ellipse at 82% 0,#253a57 0,transparent 30%),#101a2c}
+.academy-news-note{font-size:.81rem!important;color:#c1d1e6!important;margin-top:5px!important}
+.academy-bulletin{padding:23px 0 30px}
+.academy-bulletin .academy-news-grid{gap:14px}
+.academy-bulletin .academy-news-card{padding:18px 20px;background:#182940;border:1px solid #425e80;border-radius:8px}
+.academy-bulletin .academy-news-meta{font:.75rem var(--font-mono);gap:5px;margin-bottom:9px}
+.academy-bulletin .academy-news-meta>span{padding:0;border:0;border-radius:0;background:transparent;color:#bbd6f7;font-weight:700}
+.academy-bulletin .academy-news-card h2{font-size:1.16rem;font-weight:750;line-height:1.35;margin:0 0 8px!important}
+.academy-bulletin .academy-news-card>p{font-size:.91rem;line-height:1.65}
+.academy-news-details{margin:11px 0 8px;border-top:1px solid #415b77;border-bottom:1px solid #415b77;padding:0}
+.academy-news-details summary{cursor:pointer;min-height:44px;padding:11px 4px;color:#c9e2ff;font-weight:700;font-size:.83rem}
+.academy-news-details p{padding:0 4px 12px;color:#c6d7ec;font-size:.85rem;line-height:1.6}
+.academy-bulletin .academy-source-link{font-size:.79rem;margin-top:auto;line-height:1.45}
+@media(max-width:710px){
+ .academy-learning-hero,.academy-news-hero{padding:23px 0 16px}
+ .academy-learning-hero h1,.academy-news-hero h1{font-size:clamp(2rem,7vw,2.75rem);margin:6px 0 8px!important}
+ .academy-learning-hero .academy-lede,.academy-news-hero .academy-lede{font-size:.93rem;line-height:1.45}
+ .academy-learning-meta{font-size:.8rem!important;margin:9px 0 0!important}
+ .academy-how{margin-top:2px}
+ .academy-learning-catalog{padding:18px 0 23px}
+ .academy-learning-catalog .academy-section-desc{margin-bottom:12px!important}
+ .academy-catalog-search{margin-bottom:11px}
+ .academy-path-list{gap:8px}
+ .academy-path-heading button{grid-template-columns:36px minmax(0,1fr) 14px 17px;gap:10px;min-height:64px;padding:11px 10px}
+ .academy-path-icon{width:36px;height:36px}.academy-path-icon svg{width:19px;height:19px}
+ .academy-path-text>strong{font-size:.95rem}.academy-path-text>span{font-size:.75rem;line-height:1.35}
+ .academy-path-count{font-size:.78rem;text-align:center}.academy-path-count>span{display:none}
+ .academy-path-chevron{width:17px;height:17px}
+ .academy-path-panel{padding:2px 10px}
+ .academy-path-lesson>a{grid-template-columns:23px minmax(0,1fr) 15px;gap:7px;padding:12px 2px}
+ .academy-path-order{font-size:.66rem}.academy-path-lesson-body strong{font-size:.91rem}.academy-path-lesson-body>span{font-size:.79rem}
+ .academy-path-lesson>a>svg{width:15px}
+ .academy-related{align-items:flex-start;flex-wrap:wrap;padding:15px 0 19px;gap:4px}
+ .academy-related-link{margin-left:31px}
+ .academy-bulletin{padding:17px 0 23px}
+ .academy-bulletin .academy-news-grid{gap:11px}
+ .academy-bulletin .academy-news-card{padding:15px 14px}
+ .academy-bulletin .academy-news-card h2{font-size:1.08rem}
+ .academy-bulletin .academy-news-card>p{font-size:.88rem;line-height:1.55}
+}
+/* Avoid presenting a full table of contents before the first lesson paragraph. */
+.academy-toc-details summary{min-height:44px;cursor:pointer;padding:10px 1px;font-size:.88rem;font-weight:750;color:#e2edff}
+.academy-toc-details nav{border-top:1px solid #3d5879;padding-top:5px}
+.academy-toc-fast{display:flex!important;align-items:center;gap:6px;min-height:44px;border-top:1px solid #3b5578;font-weight:700;color:#bedbff!important}
+.academy-toc-fast svg{flex:none}
+@media(max-width:710px){
+ .academy-toc{padding:7px 12px;margin-bottom:18px}
+ .academy-article-hero h1{font-size:clamp(1.9rem,7vw,2.65rem)}
+ .academy-article-hero{padding:15px 0 18px}
+ .academy-article-hero .academy-back{margin-bottom:3px}
+ .academy-article-hero .academy-edition{font-size:.75rem;gap:5px 8px}
+ .academy-reading{padding-top:15px}
+}
+.academy-path-description{display:none}
+.academy-learning-catalog .academy-how{margin-top:13px}
+@media(max-width:710px){
+ .academy-learning-hero .academy-kicker{display:none}
+ .academy-learning-hero{padding:21px 0 17px}
+ .academy-path-heading button{min-height:58px;padding:10px}
+ .academy-path-text>span{display:none}
+ .academy-path-description{display:block;color:#b9d0ea;font-size:.79rem;padding:10px 3px 0}
+ .academy-path-list{gap:7px}
+}
