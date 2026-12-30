@@ -6,7 +6,7 @@ test('canonical sitemap includes both locales for portfolio and academy, not tem
  const sitemap=read('public/sitemap.xml');
  const lessons=JSON.parse(read('content/academy-lessons.json'));
  const base='https://www.felipemp.dev';
- const expected=['/','/en','/lab','/en/lab','/lab/blog','/en/lab/blog',...lessons.flatMap(l=>['/lab/blog/'+l.slug,'/en/lab/blog/'+l.slug])].map(url=>base+url);
+ const expected=['/','/en','/lab','/en/lab','/lab/blog','/en/lab/blog','/lab/blog/noticias','/en/lab/blog/news',...lessons.flatMap(l=>['/lab/blog/'+l.slug,'/en/lab/blog/'+l.slug])].map(url=>base+url);
  assert.deepEqual([...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>m[1]),expected);
  assert.equal((sitemap.match(/hreflang="es"/g)||[]).length,expected.length);
  assert.equal((sitemap.match(/hreflang="en"/g)||[]).length,expected.length);

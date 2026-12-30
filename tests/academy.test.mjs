@@ -34,3 +34,21 @@ test('dated curated bulletin has six unique sourced items and all four categorie
  for(const category of ['ai','cybersecurity','technology','opensource'])assert.ok(news.some(n=>n.category===category))
  for(const item of news){assert.match(item.date,/^2026-12-\d{2}$/);assert.ok(item.date<='2026-12-30');bilingual(item.title);bilingual(item.summary);bilingual(item.why);assert.equal(new URL(item.source.url).protocol,'https:');assert.ok(item.source.title)}
 })
+
+test('learning, projects and news have distinct route navigation and static lesson links',()=>{
+ const nav=read('components/navigation/tech-header.tsx')
+ assert.ok(nav.includes('sectionPath(lang,item.key)'));assert.ok(nav.includes('aria-current='))
+ for(const route of ['app/(es)/lab/blog/noticias/page.tsx','app/(en)/en/lab/blog/news/page.tsx'])assert.match(read(route),/newsMetadata/)
+ const index=read('components/academy/index.tsx')
+ assert.doesNotMatch(index,/NEWS\.map|academy-news-card/)
+ assert.match(index,/id="boletin"/);assert.match(index,/id="noticias"/)
+ const catalog=read('components/academy/catalog.tsx')
+ assert.match(catalog,/useState<LessonCategory\|null>\(null\)/)
+ assert.match(catalog,/aria-expanded=\{expanded\}/)
+ assert.match(catalog,/aria-controls=\{panelId\}/)
+ assert.match(catalog,/hidden=\{!expanded\}/)
+ assert.match(catalog,/all\.map\(item=>/)
+ const lab=read('components/portfolio/laboratory.tsx')
+ assert.match(lab,/<TechHeader lang=\{lang\} active="lab"\/>/)
+ assert.doesNotMatch(lab,/Blog y academia|lab-academy-callout/)
+})

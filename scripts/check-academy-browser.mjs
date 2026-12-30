@@ -12,7 +12,7 @@ const page=await ctx.newPage()
 page.on('pageerror',error=>results.errors.push(String(error)))
 const external=[]
 page.on('request',req=>{if(!req.url().startsWith(base)&&!req.url().startsWith('data:')&&!req.url().startsWith('blob:'))external.push(req.url())})
-const routeList=['/','/en','/lab','/en/lab','/lab/blog','/en/lab/blog',...lessons.flatMap(l=>['/lab/blog/'+l.slug,'/en/lab/blog/'+l.slug])]
+const routeList=['/','/en','/lab','/en/lab','/lab/blog','/en/lab/blog','/lab/blog/noticias','/en/lab/blog/news',...lessons.flatMap(l=>['/lab/blog/'+l.slug,'/en/lab/blog/'+l.slug])]
 for(const route of routeList){
  const response=await ctx.request.get(base+route);ok(response.status()===200,'200 '+route)
  const html=await response.text();ok(html.includes('rel="canonical"'),'canonical '+route);ok(html.includes('https://www.felipemp.dev'+(route==='/'?'':route)),'canonical destination '+route)
@@ -21,32 +21,110 @@ for(const route of routeList){
 for(const route of ['/demobioruta/index.html','/demobioruta-web/index.html']){
  const response=await ctx.request.get(base+route);ok(response.status()===200,route);ok(response.headers()['x-robots-tag']?.includes('noindex'),route+' noindex');ok(response.headers()['content-security-policy']?.includes("connect-src 'none'"),route+' privacy')
 }
-const sm=await(await ctx.request.get(base+'/sitemap.xml')).text();ok((sm.match(/<loc>/g)||[]).length===26,'sitemap 26');ok(!sm.includes('demobioruta'),'demos excluded');const contact=await ctx.request.get(base+'/api/contact');ok(contact.status()===200&&typeof (await contact.json()).available==='boolean','contact GET health unchanged')
+const sm=await(await ctx.request.get(base+'/sitemap.xml')).text();ok((sm.match(/<loc>/g)||[]).length===28,'sitemap 28');ok(!sm.includes('demobioruta'),'demos excluded');const contact=await ctx.request.get(base+'/api/contact');ok(contact.status()===200&&typeof (await contact.json()).available==='boolean','contact GET health unchanged')
 ok((await ctx.request.get(base+'/lab/blog/not-a-lesson')).status()===404,'unknown ES slug');ok((await ctx.request.get(base+'/en/lab/blog/not-a-lesson')).status()===404,'unknown EN slug')
 async function overflow(label){const dim=await page.evaluate(()=>({c:document.documentElement.clientWidth,s:document.documentElement.scrollWidth}));ok(dim.s<=dim.c+1,'no horizontal overflow '+label+' '+JSON.stringify(dim))}
+// Optional baseline: run the previous verified build on a second local port.
+const before=process.env.ACADEMY_BEFORE_URL
+if(before){
+ await page.setViewportSize({width:390,height:844})
+ await page.goto(before+'/lab/blog')
+ await page.waitForSelector('.academy-lesson-card')
+ results.before={height:await page.evaluate(()=>document.documentElement.scrollHeight),visibleLessons:await page.locator('.academy-lesson-card:visible').count(),visibleNews:await page.locator('.academy-news-card:visible').count()}
+ if(screenshotDir)await page.screenshot({path:screenshotDir+'/academy-before-390.png'})
+ external.splice(0) // baseline uses its own explicitly selected local server
+}
 for(const lang of ['es','en']){
- const root=lang==='es'?'/lab':'/en/lab',path=root+'/blog'
- for(const w of [320,390,768,1440]){
+ const root=lang==='es'?'/lab':'/en/lab',path=root+'/blog',news=path+(lang==='es'?'/noticias':'/news'),otherRoot=lang==='es'?'/en/lab':'/lab',otherNews=otherRoot+'/blog'+(lang==='es'?'/news':'/noticias')
+ for(const w of [320,375,390,768,1440]){
   await page.setViewportSize({width:w,height:w<500?844:960})
-  await page.goto(base+path)
-  await page.waitForSelector('.academy-lesson-card')
-  ok(await page.locator('.academy-lesson-card').count()===10,lang+' 10 cards')
-  ok(await page.locator('.academy-news-card').count()===6,lang+' 6 news')
-  await overflow(lang+' index '+w)
-  await page.locator('.academy-topic-filters button').nth(1).click()
-  ok(await page.locator('.academy-lesson-card').count()===2,lang+' category '+w)
-  for(let i=2;i<=5;i++){await page.locator('.academy-topic-filters button').nth(i).click();ok(await page.locator('.academy-lesson-card').count()===2,lang+' topic '+i+' '+w)}
-  await page.locator('.academy-topic-filters button').first().click()
+  await page.goto(base+root)
+  await page.waitForSelector('.tech-section-nav')
+  ok(await page.locator('.tech-section-nav a').count()===3,'three sections in lab '+lang)
+  ok(await page.locator('.tech-section-nav a[aria-current=page]').getAttribute('href')===root,'lab active '+lang)
+  ok(await page.locator('.tech-language').getAttribute('href')===otherRoot,'lab locale')
+  ok(await page.locator('.lab-index-lines a').count()===5,'five project entries')
+  ok(await page.locator('#it-support').count()===1,'incident desk intact')
+  await overflow(lang+' lab '+w)
+  if(screenshotDir&&lang==='es'&&w===390){await page.screenshot({path:screenshotDir+'/lab-after-390.png'});results.screenshots.push('lab-after-390.png')}
+  await page.locator('.tech-section-nav a').nth(1).click()
+  await page.waitForURL('**'+path)
+  ok(await page.locator('.tech-section-nav a[aria-current=page]').getAttribute('href')===path,'academy active '+lang)
+  ok(await page.locator('.tech-language').getAttribute('href')===otherRoot+'/blog','academy locale')
+  ok(await page.locator('.academy-path').count()===5,'five topic paths')
+  ok(await page.locator('.academy-path-lesson').count()===10,'all 10 lesson links in DOM')
+  ok(await page.locator('.academy-path-lesson:visible').count()===0,'initially collapsed paths')
+  ok(await page.locator('.academy-news-card').count()===0,'no news duplication in academy')
+  ok(await page.locator('#boletin').count()===1&&await page.locator('#noticias').count()===1,'legacy anchor retained')
+  if(lang==='es'&&w===390){
+   results.after={height:await page.evaluate(()=>document.documentElement.scrollHeight),visibleLessons:0,visibleNews:0,topicsAboveFold:await page.locator('.academy-path-heading button').evaluateAll(nodes=>nodes.filter(n=>n.getBoundingClientRect().bottom<=window.innerHeight).length)};ok(results.after.topicsAboveFold===5,'all 5 topics visible on 390px first screen')
+   if(screenshotDir){await page.screenshot({path:screenshotDir+'/academy-after-390.png'});results.screenshots.push('academy-after-390.png')}
+  }
+  await overflow(lang+' academy '+w)
+  const targets=await page.locator('.tech-section-nav a,.academy-path-heading button,.tech-language').evaluateAll(nodes=>nodes.every(n=>n.getBoundingClientRect().height>=44))
+  ok(targets,'44px min controls')
+  const buttons=page.locator('.academy-path-heading button')
+  await buttons.nth(0).focus();await page.keyboard.press('Enter')
+  ok(await page.locator('.academy-path-lesson:visible').count()===2,'keyboard opens 2 lessons')
+  ok(await buttons.nth(0).getAttribute('aria-expanded')==='true','first expanded')
+  for(let j=1;j<5;j++){
+   await buttons.nth(j).click()
+   ok(await page.locator('.academy-path-lesson:visible').count()===2,'only chosen category shows '+j)
+   ok(await buttons.nth(j-1).getAttribute('aria-expanded')==='false','other category closes')
+  }
+  await buttons.nth(4).click()
+  ok(await page.locator('.academy-path-lesson:visible').count()===0,'collapse works')
+  if(screenshotDir&&lang==='es'&&w===390){await buttons.nth(0).click();await page.screenshot({path:screenshotDir+'/academy-path-after-390.png',fullPage:true});results.screenshots.push('academy-path-after-390.png');await buttons.nth(0).click()}
   const query=page.locator('input[type=search]')
-  await query.fill(lang==='es'?'prompts':'prompt');ok((await page.locator('.academy-lesson-card').count())>=2,'search '+lang)
-  await query.fill('xqz-not-a-match');ok(await page.locator('.academy-lesson-card').count()===0,'empty search')
-  await page.locator('.academy-empty button').click();ok(await page.locator('.academy-lesson-card').count()===10,'reset filters')
-  const short=await page.locator('.academy-topic-filters button').evaluateAll(nodes=>nodes.filter(n=>n.getBoundingClientRect().height<43).length);ok(short===0,'44px targets')
-  if(screenshotDir&&lang==='es'&&[390,1440].includes(w)){await page.screenshot({path:screenshotDir+'/academy-index-'+w+'.png',fullPage:true});results.screenshots.push('academy-index-'+w+'.png')}
+  await query.fill(lang==='es'?'prompts':'prompt')
+  ok(await page.locator('.academy-path-lesson:visible').count()>=2,'search across all paths')
+  const hit=page.locator('.academy-path-heading button:visible').first()
+  await hit.click()
+  ok(await hit.getAttribute('aria-expanded')==='false','search group collapses')
+  await hit.click()
+  ok(await hit.getAttribute('aria-expanded')==='true','search group reopens')
+  await query.fill('xqz-not-a-match')
+  ok(await page.locator('.academy-path-lesson:visible').count()===0,'empty search')
+  await page.locator('.academy-empty button').click()
+  ok(await page.locator('.academy-path-heading button:visible').count()===5,'reset restores all paths')
+  ok(await page.locator('.academy-path-lesson:visible').count()===0,'reset restores collapsed default')
+  await page.locator('.tech-section-nav a').nth(2).click()
+  await page.waitForURL('**'+news)
+  ok(await page.locator('.tech-section-nav a[aria-current=page]').getAttribute('href')===news,'news active')
+  ok(await page.locator('.tech-language').getAttribute('href')===otherNews,'news locale')
+  ok(await page.locator('link[rel=alternate][hreflang='+(lang==='es'?'en':'es')+']').getAttribute('href')==='https://www.felipemp.dev'+otherNews,'news hreflang')
+  ok(await page.locator('.academy-news-card').count()===6,'six news on own page')
+  ok(await page.locator('.academy-path').count()===0,'no lesson duplication in news')
+  ok(await page.locator('.academy-source-link').count()===6,'six original sources')
+  ok(await page.locator('.academy-news-details[open]').count()===0,'details collapsed')
+  const detail=page.locator('.academy-news-details summary').first()
+  await detail.focus();await page.keyboard.press('Enter')
+  ok(await page.locator('.academy-news-details[open]').count()===1,'news detail keyboard')
+  await page.keyboard.press('Enter')
+  ok(await page.locator('.academy-news-details[open]').count()===0,'news detail closes')
+  await overflow(lang+' news '+w)
+  if(screenshotDir&&lang==='es'&&(w===390||w===1440)){await page.evaluate(()=>{if(document.activeElement instanceof HTMLElement)document.activeElement.blur();window.scrollTo(0,0)});await page.screenshot({path:screenshotDir+'/news-after-'+w+'.png',fullPage:w===1440});results.screenshots.push('news-after-'+w+'.png')}
+  await page.locator('.tech-section-nav a').first().click()
+  await page.waitForURL('**'+root)
+  ok(await page.locator('.tech-section-nav a[aria-current=page]').getAttribute('href')===root,'return to lab')
  }
  await page.setViewportSize({width:390,height:844})
- await page.goto(base+root);ok(await page.locator('a[href="'+path+'"]').count()>=2,'lab entry '+lang)
- await page.locator('.lab-academy-callout a').click();await page.waitForURL('**'+path);ok(await page.locator('.academy-lesson-card').count()===10,'entry from real lab '+lang)
+ await page.goto(base+path)
+ await page.locator('.tech-language').click()
+ await page.waitForURL('**'+otherRoot+'/blog')
+ ok(await page.locator('h1').count()===1,'switch locale works')
+ await page.goto(base+path+'#noticias')
+ await page.locator('.academy-related-link').click()
+ await page.waitForURL('**'+news)
+ ok(await page.locator('.academy-news-card').count()===6,'legacy news anchor link works')
+ await page.locator('.tech-language').click()
+ await page.waitForURL('**'+otherNews)
+ ok(await page.locator('.academy-news-card').count()===6,'news locale actual navigation')
+ await page.goto(base+path)
+ await page.locator('.academy-path-heading button').first().click()
+ await page.locator('.academy-path-lesson:visible a').first().click()
+ await page.waitForURL('**'+path+'/'+lessons[0].slug)
+ ok(await page.locator('#microlab').count()===1,'lesson entry via topic path')
  const correct=[1,2,0,1,2,0,1,2,0,1]
  for(let i=0;i<lessons.length;i++){
   const l=lessons[i],route=path+'/'+l.slug
@@ -56,7 +134,10 @@ for(const lang of ['es','en']){
   ok(await page.locator('.academy-reading-section').count()>=7,'reading sections')
   ok(await page.locator('.academy-sources a').count()===l.sources.length,'source count')
   ok(await page.locator('.academy-sources a').evaluateAll(nodes=>nodes.every(n=>n.rel.includes('noopener')&&n.target==='_blank')),'safe source links')
-  ok(await page.locator('.academy-nav a[href="'+(lang==='es'?'/en/lab/blog':'/lab/blog')+'/'+l.slug+'"]').count()===1,'translated counterpart')
+  ok(await page.locator('.tech-language').getAttribute('href')===otherRoot+'/blog/'+l.slug,'translated counterpart')
+  ok(await page.locator('.tech-section-nav a[aria-current=location]').getAttribute('href')===path,'academy article active')
+  ok(await page.locator('.academy-toc-details[open]').count()===0,'article contents compact')
+  await page.locator('.academy-toc-details summary').focus();await page.keyboard.press('Enter');ok(await page.locator('.academy-toc-details[open]').count()===1,'toc keyboard opens');await page.keyboard.press('Enter');ok(await page.locator('.academy-toc-details[open]').count()===0,'toc closes')
   await overflow(lang+' article '+i)
   const quiz=page.locator('.academy-quiz-choices button')
   ok(await quiz.count()===3,'three choices')
