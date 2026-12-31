@@ -199,6 +199,7 @@
 .academy-catalog-search .academy-search>span:first-child{font-size:.77rem}
 .academy-clear-search{min-height:44px;min-width:44px;display:grid;place-items:center;border:1px solid #728db4;border-radius:6px;color:#e5f0ff;background:#223957;cursor:pointer}
 .academy-search-count{color:#bfd5ef;font-size:.82rem;margin-bottom:10px!important}
+.academy-search-count:empty{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;margin:0!important}
 .academy-path-list{display:grid;gap:11px;max-width:925px}
 .academy-path[hidden],.academy-path-panel[hidden],.academy-path-lesson[hidden]{display:none!important}
 .academy-path{min-width:0;border:1px solid #527092;background:#172b46;border-radius:8px;overflow:hidden;--cat:#a9ccfa}
