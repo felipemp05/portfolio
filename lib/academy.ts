@@ -8,14 +8,14 @@ export type Localized<T=string> = {es:T,en:T}
 export type LessonCategory="cybersecurity"|"automation"|"data"|"prompts"|"applied-ai"
 export type NewsCategory="ai"|"cybersecurity"|"technology"|"opensource"
 export interface Lesson {
-  slug:string;category:LessonCategory;minutes:number;title:Localized;summary:Localized;
+  slug:string;category:LessonCategory;minutes:number;level?:"applied";title:Localized;summary:Localized;
   sections:{title:Localized;body:Localized<string[]>;code?:{language:string;text:string;localizedText?:Localized;expected?:Localized}}[];
   glossary:{term:Localized;definition:Localized}[];
   exercise:{question:Localized;answer:Localized};
   sources:{title:string;url:string;accessed:string}[];
 }
 export interface NewsItem {id:string;category:NewsCategory;date:string;title:Localized;summary:Localized;why:Localized;source:{title:string;url:string}}
-export interface LessonCard {slug:string;category:LessonCategory;minutes:number;title:string;summary:string;order:number;searchTerms:string[]}
+export interface LessonCard {slug:string;category:LessonCategory;minutes:number;title:string;summary:string;order:number;level?:"applied";searchTerms:string[]}
 export const EDITION_DATE="2026-12-30"
 export const CATEGORY_IDS:readonly LessonCategory[]=["cybersecurity","automation","data","prompts","applied-ai"]
 export const CATEGORIES:Record<LessonCategory,{label:Localized;description:Localized}> = {
@@ -33,14 +33,14 @@ export const NEWS=(newsData as NewsItem[]).slice().sort((a,b)=>b.date.localeComp
 export function academyPath(lang:Language,slug?:string) {const base=lang==="es"?"/lab/blog":"/en/lab/blog";return slug?base+"/"+slug:base}
 export function labPath(lang:Language){return lang==="es"?"/lab":"/en/lab"}
 export function getLesson(slug:string){return LESSONS.find(lesson=>lesson.slug===slug)}
-export function cardsFor(lang:Language):LessonCard[]{return LESSONS.map((lesson,index)=>({slug:lesson.slug,category:lesson.category,minutes:lesson.minutes,title:lesson.title[lang],summary:lesson.summary[lang],order:index+1,searchTerms:lessonSearchTerms(lesson,lang)}))}
+export function cardsFor(lang:Language):LessonCard[]{return LESSONS.map((lesson,index)=>({slug:lesson.slug,category:lesson.category,minutes:lesson.minutes,title:lesson.title[lang],summary:lesson.summary[lang],order:index+1,level:lesson.level,searchTerms:lessonSearchTerms(lesson,lang)}))}
 export function formatEditorialDate(date:string,lang:Language){return new Intl.DateTimeFormat(lang==="es"?"es-CO":"en-US",{dateStyle:"medium",timeZone:"UTC"}).format(new Date(date+"T00:00:00Z"))}
 export function academyMetadata(lang:Language,lesson?:Lesson):Metadata {
   const brand=lang==="es"?"Academia tecnológica · Felipe Muñoz":"Technology academy · Felipe Muñoz";
   const title=lesson?lesson.title[lang]+" | "+brand:brand;
-  const description=lesson?lesson.summary[lang]:lang==="es"?"Lecciones y prácticas interactivas para principiantes en ciberseguridad, automatización, datos, prompts e IA aplicada.":"Beginner-friendly lessons and interactive practice on cybersecurity, automation, data, prompting and applied AI.";
+  const description=lesson?lesson.summary[lang]:lang==="es"?"Lecciones y prácticas interactivas de nivel inicial a técnico aplicado en ciberseguridad, automatización, datos, prompts e IA aplicada.":"Beginner to applied technical lessons and interactive practice on cybersecurity, automation, data, prompting and applied AI.";
   const path=academyPath(lang,lesson?.slug);
-  return {title,description,alternates:{canonical:path,languages:{es:academyPath("es",lesson?.slug),en:academyPath("en",lesson?.slug),"x-default":academyPath("es",lesson?.slug)}},openGraph:{type:lesson?"article":"website",siteName:"Felipe Muñoz",title,description,url:path,locale:lang==="es"?"es_CO":"en_US",alternateLocale:[lang==="es"?"en_US":"es_CO"],images:[{url:"/perfil.webp",alt:"Felipe Muñoz"}],...(lesson?{publishedTime:EDITION_DATE+"T00:00:00-05:00"}:{})},twitter:{card:"summary",title,description,images:[{url:"/perfil.webp",alt:"Felipe Muñoz"}]}};
+  return {title,description,alternates:{canonical:path,languages:{es:academyPath("es",lesson?.slug),en:academyPath("en",lesson?.slug),"x-default":academyPath("es",lesson?.slug)}},openGraph:{type:lesson?"article":"website",siteName:"Felipe Muñoz",title,description,url:path,locale:lang==="es"?"es_CO":"en_US",alternateLocale:[lang==="es"?"en_US":"es_CO"],images:[{url:"/perfil.webp",alt:"Felipe Muñoz"}],...(lesson?{publishedTime:(lesson.level==="applied"?"2026-12-31":EDITION_DATE)+"T00:00:00-05:00"}:{})},twitter:{card:"summary",title,description,images:[{url:"/perfil.webp",alt:"Felipe Muñoz"}]}};
 }
 
 export function newsMetadata(lang:Language):Metadata {

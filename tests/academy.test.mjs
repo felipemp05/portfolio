@@ -7,10 +7,10 @@ const news=JSON.parse(read('content/academy-news.json'))
 const categories=['cybersecurity','automation','data','prompts','applied-ai']
 const locales=['es','en']
 const bilingual=(field)=>{for(const locale of locales)assert.ok(typeof field[locale]==='string'&&field[locale].trim().length>0)}
-test('initial edition has 10 complete lessons and two per topic',()=>{
- assert.equal(lessons.length,10)
- assert.equal(new Set(lessons.map(l=>l.slug)).size,10)
- for(const category of categories)assert.equal(lessons.filter(l=>l.category===category).length,2)
+test('initial edition has 15 complete lessons and three per topic',()=>{
+ assert.equal(lessons.length,15)
+ assert.equal(new Set(lessons.map(l=>l.slug)).size,15)
+ for(const category of categories)assert.equal(lessons.filter(l=>l.category===category).length,3)
  for(const lesson of lessons){
   assert.match(lesson.slug,/^[a-z0-9]+(?:-[a-z0-9]+)*$/);assert.ok(lesson.minutes>=5);bilingual(lesson.title);bilingual(lesson.summary)
   assert.ok(lesson.sections.length>=4)
@@ -20,12 +20,12 @@ test('initial edition has 10 complete lessons and two per topic',()=>{
   }
   assert.ok(lesson.glossary.length>=3);for(const term of lesson.glossary){bilingual(term.term);bilingual(term.definition)}
   bilingual(lesson.exercise.question);bilingual(lesson.exercise.answer)
-  assert.ok(lesson.sources.length);for(const source of lesson.sources){assert.equal(new URL(source.url).protocol,'https:');assert.ok(source.title);assert.equal(source.accessed,'2026-12-30')}
+  assert.ok(lesson.sources.length);for(const source of lesson.sources){assert.equal(new URL(source.url).protocol,'https:');assert.ok(source.title);assert.equal(source.accessed,lesson.level==='applied'?'2026-12-31':'2026-12-30')}
  }
 })
 test('each lesson has accessible interactive practice and a distinct quiz',()=>{
- const practice=read('components/academy/practice.tsx')
- for(const lesson of lessons)assert.ok(practice.includes('"'+lesson.slug+'":{question:'),lesson.slug)
+ const practice=read('components/academy/practice.tsx')+read('components/academy/technical-lab.tsx')
+ for(const lesson of lessons)assert.ok(practice.includes('"'+lesson.slug+'":{'),lesson.slug)
  for(const widget of ['Cyber','Automation','DataLab','Prompts','AppliedAI'])assert.ok(practice.includes('function '+widget+'('))
  assert.match(practice,/role="status"/);assert.match(practice,/aria-pressed/);assert.doesNotMatch(practice,/fetch\(|localStorage|eval\(|new Function/)
 })

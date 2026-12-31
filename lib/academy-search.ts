@@ -3,6 +3,7 @@ import type {Language,Lesson,LessonCard} from "./academy"
 // Only index the localized glossary terms and a few curated aliases, not the
 // entire lesson body or glossary definitions.
 const aliases:Record<string,Record<Language,readonly string[]>>={
+ "ia-revision-contrato-api":{es:["inteligencia artificial","AI"],en:["artificial intelligence","IA"]},
  "cuentas-seguras-y-phishing":{
   es:["suplantación de identidad","doble factor","2FA"],
   en:["impersonation","two factor authentication","2FA"],

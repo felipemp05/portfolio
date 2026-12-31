@@ -21,7 +21,7 @@ for(const route of routeList){
 for(const route of ['/demobioruta/index.html','/demobioruta-web/index.html']){
  const response=await ctx.request.get(base+route);ok(response.status()===200,route);ok(response.headers()['x-robots-tag']?.includes('noindex'),route+' noindex');ok(response.headers()['content-security-policy']?.includes("connect-src 'none'"),route+' privacy')
 }
-const sm=await(await ctx.request.get(base+'/sitemap.xml')).text();ok((sm.match(/<loc>/g)||[]).length===28,'sitemap 28');ok(!sm.includes('demobioruta'),'demos excluded');const contact=await ctx.request.get(base+'/api/contact');ok(contact.status()===200&&typeof (await contact.json()).available==='boolean','contact GET health unchanged')
+const sm=await(await ctx.request.get(base+'/sitemap.xml')).text();ok((sm.match(/<loc>/g)||[]).length===routeList.length,'sitemap exact routes');ok(!sm.includes('demobioruta'),'demos excluded');const contact=await ctx.request.get(base+'/api/contact');ok(contact.status()===200&&typeof (await contact.json()).available==='boolean','contact GET health unchanged')
 ok((await ctx.request.get(base+'/lab/blog/not-a-lesson')).status()===404,'unknown ES slug');ok((await ctx.request.get(base+'/en/lab/blog/not-a-lesson')).status()===404,'unknown EN slug')
 async function overflow(label){const dim=await page.evaluate(()=>({c:document.documentElement.clientWidth,s:document.documentElement.scrollWidth}));ok(dim.s<=dim.c+1,'no horizontal overflow '+label+' '+JSON.stringify(dim))}
 // Optional baseline: run the previous verified build on a second local port.
@@ -52,7 +52,7 @@ for(const lang of ['es','en']){
   ok(await page.locator('.tech-section-nav a[aria-current=page]').getAttribute('href')===path,'academy active '+lang)
   ok(await page.locator('.tech-language').getAttribute('href')===otherRoot+'/blog','academy locale')
   ok(await page.locator('.academy-path').count()===5,'five topic paths')
-  ok(await page.locator('.academy-path-lesson').count()===10,'all 10 lesson links in DOM')
+  ok(await page.locator('.academy-path-lesson').count()===lessons.length,'all lesson links in DOM')
   ok(await page.locator('.academy-path-lesson:visible').count()===0,'initially collapsed paths')
   ok(await page.locator('.academy-news-card').count()===0,'no news duplication in academy')
   ok(await page.locator('#boletin').count()===1&&await page.locator('#noticias').count()===1,'legacy anchor retained')
@@ -65,11 +65,11 @@ for(const lang of ['es','en']){
   ok(targets,'44px min controls')
   const buttons=page.locator('.academy-path-heading button')
   await buttons.nth(0).focus();await page.keyboard.press('Enter')
-  ok(await page.locator('.academy-path-lesson:visible').count()===2,'keyboard opens 2 lessons')
+  ok(await page.locator('.academy-path-lesson:visible').count()===3,'keyboard opens three lessons')
   ok(await buttons.nth(0).getAttribute('aria-expanded')==='true','first expanded')
   for(let j=1;j<5;j++){
    await buttons.nth(j).click()
-   ok(await page.locator('.academy-path-lesson:visible').count()===2,'only chosen category shows '+j)
+   ok(await page.locator('.academy-path-lesson:visible').count()===3,'only chosen category shows '+j)
    ok(await buttons.nth(j-1).getAttribute('aria-expanded')==='false','other category closes')
   }
   await buttons.nth(4).click()
@@ -93,9 +93,9 @@ for(const lang of ['es','en']){
     ['MFA',['cuentas-seguras-y-phishing']],
     ['phishing',['cuentas-seguras-y-phishing']],
     ['CSV',['automatizacion-datos-confiables','primeros-datos-tablas-csv']],
-    [lang==='es'?'inteligencia artificial':'artificial intelligence',['ia-como-companera-de-depuracion','ia-para-escribir-pruebas-unitarias']],
-    ['IA',['ia-como-companera-de-depuracion','ia-para-escribir-pruebas-unitarias']],
-    ['AI',['ia-como-companera-de-depuracion','ia-para-escribir-pruebas-unitarias']],
+    [lang==='es'?'inteligencia artificial':'artificial intelligence',['ia-como-companera-de-depuracion','ia-para-escribir-pruebas-unitarias','ia-revision-contrato-api']],
+    ['IA',['ia-como-companera-de-depuracion','ia-para-escribir-pruebas-unitarias','ia-revision-contrato-api']],
+    ['AI',['ia-como-companera-de-depuracion','ia-para-escribir-pruebas-unitarias','ia-revision-contrato-api']],
     [lang==='es'?'mediana':'median',['metricas-graficas-y-conclusiones']],
    ]){
     await query.fill(term)
@@ -157,7 +157,7 @@ for(const lang of ['es','en']){
  await page.locator('.academy-path-lesson:visible a').first().click()
  await page.waitForURL('**'+path+'/'+lessons[0].slug)
  ok(await page.locator('#microlab').count()===1,'lesson entry via topic path')
- const correct=[1,2,0,1,2,0,1,2,0,1]
+ const correct=[1,2,0,1,2,0,1,2,0,1,1,0,1,1,2]
  for(let i=0;i<lessons.length;i++){
   const l=lessons[i],route=path+'/'+l.slug
   await page.goto(base+route);await page.waitForSelector('#microlab')
@@ -183,7 +183,8 @@ for(const lang of ['es','en']){
   if(i===5){const slider=lab.locator('input[type=range]');await slider.focus();await page.keyboard.press('Home');ok((await lab.locator('.academy-metrics').textContent()).includes('50 min'),'range live 50');await page.keyboard.press('End');ok((await lab.locator('.academy-metrics').textContent()).includes('170 min'),'range live 170')}
   if(i===6){const checks=lab.locator('input[type=checkbox]');for(let k=0;k<4;k++)await checks.nth(k).check();ok((await lab.locator('.academy-prompt').textContent()).includes('4/4'),'all prompt parts')}
   if(i===7){await lab.locator('.academy-inline-buttons button').nth(0).click();ok((await lab.locator('.academy-preview').textContent()).includes('75%'),'version A');await lab.locator('.academy-inline-buttons button').nth(1).click();ok((await lab.locator('.academy-preview').textContent()).includes('100%'),'version B')}
-  if(i>=8){await lab.locator('.academy-inline-buttons button').nth(0).click();await lab.locator('.academy-action').click();ok((await lab.locator('.academy-preview').textContent()).includes(i===8?'2/3':'4/5'),'bad fix catches test');await lab.locator('.academy-inline-buttons button').nth(1).click();await lab.locator('.academy-action').click();ok((await lab.locator('.academy-preview').textContent()).includes(i===8?'3/3':'5/5'),'right fix passes')}
+  if(i>=8&&i<10){await lab.locator('.academy-inline-buttons button').nth(0).click();await lab.locator('.academy-action').click();ok((await lab.locator('.academy-preview').textContent()).includes(i===8?'2/3':'4/5'),'bad fix catches test');await lab.locator('.academy-inline-buttons button').nth(1).click();await lab.locator('.academy-action').click();ok((await lab.locator('.academy-preview').textContent()).includes(i===8?'3/3':'5/5'),'right fix passes')}
+  if(i>=10){const picks=[[1,0,2],[0,1,2],[1,2,0],[0,1,2],[1,2,0]][i-10],cases=lab.locator('fieldset');ok(await cases.count()===3,'three technical cases');ok(await lab.locator('.academy-action').isDisabled(),'incomplete technical run blocked');for(let j=0;j<3;j++){const radio=cases.nth(j).locator('input').nth((picks[j]+1)%3);await radio.check();ok(await radio.isChecked(),'selected wrong fixture');}await lab.locator('.academy-action').click();ok((await lab.locator('[role=status]').textContent()).includes('0/3'),'wrong technical case feedback '+l.slug);for(let j=0;j<3;j++){const radio=cases.nth(j).locator('input').nth(picks[j]);await radio.check();ok(await radio.isChecked(),'selected correct fixture');}await lab.locator('.academy-action').click();ok((await lab.locator('[role=status]').textContent()).includes('3/3'),'correct technical case feedback '+l.slug);await page.setViewportSize({width:320,height:844});await overflow(lang+' applied technical 320');await page.setViewportSize({width:390,height:844});}
   if(screenshotDir&&lang==='es'&&i===5){await page.locator('#microlab').screenshot({path:screenshotDir+'/academy-interactive-390.png'});results.screenshots.push('academy-interactive-390.png')}
   await page.locator('.academy-reset').click();ok(await quiz.evaluateAll(nodes=>nodes.every(n=>n.getAttribute('aria-pressed')==='false')),'quiz reset')
   ok(await page.locator('.academy-quiz .academy-feedback').textContent()==='','feedback reset')
