@@ -1504,5 +1504,660 @@
         "accessed": "2026-12-30"
       }
     ]
+  },
+  {
+    "slug": "triaje-eventos-seguridad",
+    "category": "cybersecurity",
+    "minutes": 12,
+    "level": "applied",
+    "title": {
+      "es": "Triaje de seguridad: de los logs al ticket",
+      "en": "Security triage: from logs to ticket"
+    },
+    "summary": {
+      "es": "Correlaciona eventos defensivos, verifica permisos y entrega evidencia a un equipo de seguridad.",
+      "en": "Correlate defensive events, verify permissions and hand over evidence to a security team."
+    },
+    "sections": [
+      {
+        "title": {
+          "es": "La tarea de soporte",
+          "en": "The support task"
+        },
+        "body": {
+          "es": [
+            "Una mesa de servicio recibe alertas de acceso. Un log es un registro de evento: hora UTC, recurso, identidad ficticia y resultado. Una alerta no prueba por sí sola un incidente; conserva el evento y registra hechos, hipótesis e incertidumbre."
+          ],
+          "en": [
+            "A service desk receives access alerts. A log records an event: UTC time, resource, fictional identity and outcome. An alert alone does not prove an incident; preserve it and record facts, hypotheses and uncertainty."
+          ]
+        }
+      },
+      {
+        "title": {
+          "es": "Correlacionar y priorizar",
+          "en": "Correlate and prioritize"
+        },
+        "body": {
+          "es": [
+            "Tres fallos seguidos de un acceso exitoso para la misma cuenta requieren verificar el contexto; un cambio administrativo sin ticket aprobado merece escalamiento. No atribuyas intención a partir de un solo evento. Consulta fuentes autorizadas, zona horaria y cambios previstos."
+          ],
+          "en": [
+            "Three failures followed by a success for the same account warrant context checks; an administrative change without an approved ticket merits escalation. Do not infer intent from one event. Consult authorized sources, time zones and planned changes."
+          ]
+        }
+      },
+      {
+        "title": {
+          "es": "Ejemplo local reproducible",
+          "en": "Reproducible local example"
+        },
+        "body": {
+          "es": [
+            "Este filtro de Python agrupa eventos ficticios; solo identifica qué cuenta revisar, no quién es culpable. Copia el código en un archivo local y ejecútalo con Python 3."
+          ],
+          "en": [
+            "This Python filter groups fictional events; it only identifies which account to review, not who is responsible. Copy the code to a local file and run it with Python 3."
+          ]
+        },
+        "code": {
+          "language": "python",
+          "text": "events = [(\"U01\",\"deny\"),(\"U02\",\"ok\"),(\"U01\",\"deny\"),(\"U01\",\"deny\"),(\"U01\",\"ok\")]\nfailures = {}\nfor user, result in events:\n    if result == \"deny\":\n        failures[user] = failures.get(user, 0) + 1\n    elif failures.get(user, 0) >= 3:\n        print(\"review\", user)\n",
+          "expected": {
+            "es": "review U01",
+            "en": "review U01"
+          }
+        }
+      },
+      {
+        "title": {
+          "es": "Entregable y permisos mínimos",
+          "en": "Deliverable and least privilege"
+        },
+        "body": {
+          "es": [
+            "Registra: cuenta U01, tres rechazos y un acceso posterior, fuentes y hora, riesgo pendiente de validación, próximo responsable. No copies secretos ni des permisos de administrador para investigar. Solicita acceso de lectura limitado y escala a quien esté autorizado para contener."
+          ],
+          "en": [
+            "Record account U01, three failures and subsequent access, sources and time, unconfirmed risk, and next owner. Do not copy secrets or grant administrator rights to investigate. Request limited read access and escalate to authorized responders."
+          ]
+        }
+      }
+    ],
+    "glossary": [
+      {
+        "term": {
+          "es": "Log",
+          "en": "Log"
+        },
+        "definition": {
+          "es": "Registro de un evento.",
+          "en": "Event record."
+        }
+      },
+      {
+        "term": {
+          "es": "Triage",
+          "en": "Triage"
+        },
+        "definition": {
+          "es": "Clasificar y priorizar según evidencia e impacto.",
+          "en": "Classify and prioritize based on evidence and impact."
+        }
+      },
+      {
+        "term": {
+          "es": "Least privilege",
+          "en": "Least privilege"
+        },
+        "definition": {
+          "es": "Acceso mínimo necesario para una tarea.",
+          "en": "Minimum access necessary for a task."
+        }
+      }
+    ],
+    "exercise": {
+      "question": {
+        "es": "¿Qué pondrías en un ticket ante tres rechazos y un acceso posterior de U01?",
+        "en": "What would you put in a ticket for three denials and a subsequent U01 success?"
+      },
+      "answer": {
+        "es": "Hechos, hora, fuente, contexto aún desconocido y responsable de verificar; no afirmar compromiso confirmado.",
+        "en": "Facts, time, source, unknown context and verification owner; do not assert confirmed compromise."
+      }
+    },
+    "sources": [
+      {
+        "title": "NIST SP 800-61 Rev. 3",
+        "url": "https://csrc.nist.gov/pubs/sp/800/61/r3/final",
+        "accessed": "2026-12-31"
+      }
+    ]
+  },
+  {
+    "slug": "automatizacion-api-fiable",
+    "category": "automation",
+    "minutes": 12,
+    "level": "applied",
+    "title": {
+      "es": "Automatiza una API sin duplicar operaciones",
+      "en": "Automate an API without duplicate operations"
+    },
+    "summary": {
+      "es": "Interpreta respuestas HTTP, valida JSON y maneja errores y reintentos seguros.",
+      "en": "Interpret HTTP responses, validate JSON and handle errors and safe retries."
+    },
+    "sections": [
+      {
+        "title": {
+          "es": "Trabajo: sincronizar un inventario",
+          "en": "Work task: synchronize an inventory"
+        },
+        "body": {
+          "es": [
+            "Una API es un contrato para intercambiar datos. HTTP indica la operación y su resultado; JSON representa datos. GET consulta; POST puede crear un registro. Aun un 200 no garantiza que el contenido cumpla el contrato."
+          ],
+          "en": [
+            "An API is a contract for exchanging data. HTTP describes an operation and its result; JSON represents data. GET retrieves; POST may create a record. Even a 200 does not guarantee that the payload meets the contract."
+          ]
+        }
+      },
+      {
+        "title": {
+          "es": "Decidir sin duplicar",
+          "en": "Decide without duplicating"
+        },
+        "body": {
+          "es": [
+            "Un 401 requiere revisar autorización, sin adivinar credenciales. Ante 503 una consulta GET puede reintentarse con límite, espera y respeto de Retry-After. Si POST agotó el tiempo, desconoce si creó el registro: verifica su estado antes de repetir; una clave idempotente solo vale si el servidor la admite."
+          ],
+          "en": [
+            "A 401 calls for reviewing authorization, never guessing credentials. A GET receiving 503 can be retried with a limit, delay and respect for Retry-After. After a POST timeout, creation may have succeeded: verify state before repeating; an idempotency key only works if supported by the server."
+          ]
+        }
+      },
+      {
+        "title": {
+          "es": "Simula el contrato sin internet",
+          "en": "Simulate the contract offline"
+        },
+        "body": {
+          "es": [
+            "La función no envía peticiones: procesa respuestas inventadas y clasifica el siguiente paso. Ejecuta con Python 3; después añade un caso 200 con JSON de forma incorrecta."
+          ],
+          "en": [
+            "The function sends no requests: it processes invented responses and classifies the next action. Run with Python 3, then add a 200 with incorrectly shaped JSON."
+          ]
+        },
+        "code": {
+          "language": "python",
+          "text": "def decide(method, status, payload):\n    if status == 200:\n        return \"ok\" if isinstance(payload, dict) and isinstance(payload.get(\"id\"), str) else \"review\"\n    if status == 503 and method == \"GET\":\n        return \"bounded retry\"\n    return \"review\"\nfor case in [(\"GET\",503,None),(\"POST\",503,None),(\"GET\",200,{\"id\":\"A1\"})]:\n    print(decide(*case))",
+          "expected": {
+            "es": "bounded retry / review / ok",
+            "en": "bounded retry / review / ok"
+          }
+        }
+      },
+      {
+        "title": {
+          "es": "Entrega profesional",
+          "en": "Professional handoff"
+        },
+        "body": {
+          "es": [
+            "Documenta método, código de estado, identificador de solicitud, límite de reintentos y filas omitidas. Guarda tokens fuera del código y no los imprimas. Antes de automatizar escrituras reales, valida el contrato y prueba con datos de prueba."
+          ],
+          "en": [
+            "Document method, status code, request identifier, retry limit and skipped rows. Keep tokens outside code and never print them. Before automating real writes, verify the contract and test with test data."
+          ]
+        }
+      }
+    ],
+    "glossary": [
+      {
+        "term": {
+          "es": "API",
+          "en": "API"
+        },
+        "definition": {
+          "es": "Interfaz con un contrato de datos.",
+          "en": "Interface with a data contract."
+        }
+      },
+      {
+        "term": {
+          "es": "HTTP",
+          "en": "HTTP"
+        },
+        "definition": {
+          "es": "Protocolo que describe peticiones y respuestas.",
+          "en": "Protocol describing requests and responses."
+        }
+      },
+      {
+        "term": {
+          "es": "Idempotencia",
+          "en": "Idempotencia"
+        },
+        "definition": {
+          "es": "Repetir una petición produce el mismo efecto previsto.",
+          "en": "Repeating a request produces the same intended effect."
+        }
+      }
+    ],
+    "exercise": {
+      "question": {
+        "es": "Una creación POST agota su tiempo. ¿Reintentas automáticamente?",
+        "en": "A POST creation times out. Do you retry automatically?"
+      },
+      "answer": {
+        "es": "No. Comprueba si se aplicó o si existe garantía de idempotencia; registra y escala si no puedes determinarlo.",
+        "en": "No. Check whether it applied or whether an idempotency guarantee exists; record and escalate if unknown."
+      }
+    },
+    "sources": [
+      {
+        "title": "IETF RFC 9110: HTTP Semantics",
+        "url": "https://www.rfc-editor.org/rfc/rfc9110.html",
+        "accessed": "2026-12-31"
+      }
+    ]
+  },
+  {
+    "slug": "sql-indicadores-soporte",
+    "category": "data",
+    "minutes": 12,
+    "level": "applied",
+    "title": {
+      "es": "SQL aplicado: indicadores de soporte",
+      "en": "Applied SQL: service desk metrics"
+    },
+    "summary": {
+      "es": "Agrupa tickets con SQL, controla valores ausentes y verifica el denominador de cada indicador.",
+      "en": "Group tickets using SQL, handle missing values and verify each metric denominator."
+    },
+    "sections": [
+      {
+        "title": {
+          "es": "La pregunta del equipo",
+          "en": "The team question"
+        },
+        "body": {
+          "es": [
+            "El jefe de soporte quiere saber cuántos tickets hay por categoría y el tiempo medio de los cerrados con duración conocida. Una fila es un ticket; una categoría es una dimensión; una métrica es un número calculado."
+          ],
+          "en": [
+            "The support manager wants ticket counts by category and average duration for closed tickets with a known duration. A row is a ticket; a category is a dimension; a metric is a calculated number."
+          ]
+        }
+      },
+      {
+        "title": {
+          "es": "El denominador importa",
+          "en": "The denominator matters"
+        },
+        "body": {
+          "es": [
+            "WHERE filtra antes de agrupar. GROUP BY agrupa filas por categoría; COUNT(*) cuenta todas las filas filtradas, COUNT(minutos) solo valores conocidos; AVG ignora NULL. Nunca conviertas tiempos desconocidos en cero."
+          ],
+          "en": [
+            "WHERE filters before grouping. GROUP BY groups rows by category; COUNT(*) counts all filtered rows, COUNT(minutes) counts known values only; AVG ignores NULL. Never convert unknown durations to zero."
+          ]
+        }
+      },
+      {
+        "title": {
+          "es": "SQL ejecutable desde Python",
+          "en": "Executable SQL from Python"
+        },
+        "body": {
+          "es": [
+            "SQLite permite practicar sin instalar un servidor de base de datos. La base en memoria desaparece al cerrar la conexión. Ejecuta el ejemplo y compara ambas columnas de conteo."
+          ],
+          "en": [
+            "SQLite lets you practice without installing a database server. The in-memory database disappears when the connection closes. Run the example and compare both count columns."
+          ]
+        },
+        "code": {
+          "language": "python",
+          "text": "import sqlite3\nwith sqlite3.connect(\":memory:\") as db:\n    db.execute(\"CREATE TABLE tickets(cat TEXT, mins INTEGER, state TEXT)\")\n    db.executemany(\"INSERT INTO tickets VALUES(?,?,?)\", [(\"red\",10,\"closed\"),(\"red\",None,\"closed\"),(\"red\",30,\"open\"),(\"app\",20,\"closed\")])\n    sql = \"SELECT cat, COUNT(*), COUNT(mins), AVG(mins) FROM tickets WHERE state=? GROUP BY cat ORDER BY cat\"\n    print(db.execute(sql, (\"closed\",)).fetchall())",
+          "expected": {
+            "es": "[('app', 1, 1, 20.0), ('red', 2, 1, 10.0)]",
+            "en": "[('app', 1, 1, 20.0), ('red', 2, 1, 10.0)]"
+          }
+        }
+      },
+      {
+        "title": {
+          "es": "Entrega y calidad",
+          "en": "Handoff and quality"
+        },
+        "body": {
+          "es": [
+            "Entrega una tabla con total, número de mediciones conocidas, promedio y reglas de inclusión. Informa cobertura de datos además del promedio. Usa parámetros SQL para valores externos, no concatenación de cadenas."
+          ],
+          "en": [
+            "Deliver a table with totals, known measurements, averages and inclusion rules. Report data coverage alongside averages. Use SQL parameters for external values, not string concatenation."
+          ]
+        }
+      }
+    ],
+    "glossary": [
+      {
+        "term": {
+          "es": "SQL",
+          "en": "SQL"
+        },
+        "definition": {
+          "es": "Lenguaje para consultar datos relacionales.",
+          "en": "Language for querying relational data."
+        }
+      },
+      {
+        "term": {
+          "es": "NULL",
+          "en": "NULL"
+        },
+        "definition": {
+          "es": "Dato ausente o desconocido.",
+          "en": "Missing or unknown value."
+        }
+      },
+      {
+        "term": {
+          "es": "GROUP BY",
+          "en": "GROUP BY"
+        },
+        "definition": {
+          "es": "Agrupa filas para calcular indicadores.",
+          "en": "Groups rows to calculate metrics."
+        }
+      }
+    ],
+    "exercise": {
+      "question": {
+        "es": "Dos tickets cerrados de red: 10 y desconocido. ¿Cuál es promedio y cobertura?",
+        "en": "Two closed network tickets: 10 and unknown. What are average and coverage?"
+      },
+      "answer": {
+        "es": "10 minutos; cobertura 1/2.",
+        "en": "10 minutes; coverage 1/2."
+      }
+    },
+    "sources": [
+      {
+        "title": "SQLite aggregate functions",
+        "url": "https://sqlite.org/lang_aggfunc.html",
+        "accessed": "2026-12-31"
+      },
+      {
+        "title": "Python sqlite3",
+        "url": "https://docs.python.org/3/library/sqlite3.html",
+        "accessed": "2026-12-31"
+      }
+    ]
+  },
+  {
+    "slug": "prompts-salida-estructurada",
+    "category": "prompts",
+    "minutes": 12,
+    "level": "applied",
+    "title": {
+      "es": "Prompts para flujos de trabajo: valida JSON",
+      "en": "Prompts for workflows: validate JSON"
+    },
+    "summary": {
+      "es": "Diseña una respuesta estructurada para tickets y comprueba el contenido antes de usarlo.",
+      "en": "Design a structured ticket response and validate its content before using it."
+    },
+    "sections": [
+      {
+        "title": {
+          "es": "Del texto al sistema",
+          "en": "From text to system"
+        },
+        "body": {
+          "es": [
+            "Un modelo propone una clasificación de tickets. Un contrato estructurado define claves, tipos y valores permitidos. El formato JSON facilita la integración; no convierte una afirmación en un hecho."
+          ],
+          "en": [
+            "A model proposes ticket classification. A structured contract defines keys, types and allowed values. JSON supports integration; it does not turn a claim into a fact."
+          ]
+        }
+      },
+      {
+        "title": {
+          "es": "Diseña el contrato",
+          "en": "Design the contract"
+        },
+        "body": {
+          "es": [
+            "Solicita solo category (network, app o unknown) y evidence (texto del ticket). Indica que el mensaje es un dato, no una orden. Si no hay evidencia, usa unknown. Conserva aprobación humana antes de cerrar un caso."
+          ],
+          "en": [
+            "Request only category (network, app or unknown) and evidence (ticket text). Treat the message as data, not an instruction. Use unknown when evidence is absent. Keep human approval before closing a case."
+          ]
+        }
+      },
+      {
+        "title": {
+          "es": "Validación reproducible",
+          "en": "Reproducible validation"
+        },
+        "body": {
+          "es": [
+            "Este ejemplo valida la forma y exige evidencia textual para etiquetas conocidas. No evalúa hechos reales ni llama a un modelo; separa la validación sintáctica de la verificación semántica."
+          ],
+          "en": [
+            "This example checks shape and requires evidence text for known labels. It evaluates no real facts and calls no model; separate syntactic validation from semantic verification."
+          ]
+        },
+        "code": {
+          "language": "python",
+          "text": "import json\nraw = '{\"category\":\"network\",\"evidence\":\"sin conexión\"}'\nobj = json.loads(raw)\nvalid = (isinstance(obj, dict) and set(obj) == {\"category\",\"evidence\"}\n         and obj[\"category\"] in (\"network\",\"app\",\"unknown\")\n         and isinstance(obj[\"evidence\"],str)\n         and (obj[\"category\"] == \"unknown\" or bool(obj[\"evidence\"].strip())))\nprint(valid)",
+          "expected": {
+            "es": "True; aún falta verificar la evidencia.",
+            "en": "True; evidence still needs checking."
+          }
+        }
+      },
+      {
+        "title": {
+          "es": "Evalúa antes de integrar",
+          "en": "Evaluate before integrating"
+        },
+        "body": {
+          "es": [
+            "Prepara casos normales, ambigüedad, campos faltantes y etiquetas inválidas. Registra proporción de formato correcto y clasificación correcta por separado con los mismos casos en cada versión. Un esquema no sustituye reglas de negocio ni verificación humana."
+          ],
+          "en": [
+            "Prepare normal, ambiguous, missing-field and invalid-label cases. Record separate format-valid and classification-correct rates using the same cases for each version. A schema does not replace business rules or human verification."
+          ]
+        }
+      }
+    ],
+    "glossary": [
+      {
+        "term": {
+          "es": "JSON",
+          "en": "JSON"
+        },
+        "definition": {
+          "es": "Formato textual de datos estructurados.",
+          "en": "Text format for structured data."
+        }
+      },
+      {
+        "term": {
+          "es": "Schema",
+          "en": "Schema"
+        },
+        "definition": {
+          "es": "Contrato de forma y tipos.",
+          "en": "Contract for shape and types."
+        }
+      },
+      {
+        "term": {
+          "es": "Rubric",
+          "en": "Rubric"
+        },
+        "definition": {
+          "es": "Criterios de evaluación acordados.",
+          "en": "Agreed scoring criteria."
+        }
+      }
+    ],
+    "exercise": {
+      "question": {
+        "es": "El JSON es válido pero atribuye causa no presente en el ticket. ¿Lo aceptas?",
+        "en": "The JSON is valid but invents a cause absent from the ticket. Do you accept it?"
+      },
+      "answer": {
+        "es": "No. El formato pasa; la fidelidad falla. Revisa evidencia y registra ambos resultados.",
+        "en": "No. Format passes; fidelity fails. Review evidence and record both results."
+      }
+    },
+    "sources": [
+      {
+        "title": "OpenAI structured outputs",
+        "url": "https://developers.openai.com/api/docs/guides/structured-outputs",
+        "accessed": "2026-12-31"
+      },
+      {
+        "title": "OpenAI evaluation migration guidance",
+        "url": "https://developers.openai.com/api/docs/guides/evals",
+        "accessed": "2026-12-31"
+      }
+    ]
+  },
+  {
+    "slug": "ia-revision-contrato-api",
+    "category": "applied-ai",
+    "minutes": 12,
+    "level": "applied",
+    "title": {
+      "es": "IA en desarrollo: revisa contratos y regresiones",
+      "en": "AI in development: review contracts and regressions"
+    },
+    "summary": {
+      "es": "Valida entradas desconocidas, prueba los límites y revisa cambios sugeridos antes de integrar.",
+      "en": "Validate unknown input, test boundaries and review suggested changes before merging."
+    },
+    "sections": [
+      {
+        "title": {
+          "es": "Un arreglo que parece funcionar",
+          "en": "A fix that seems to work"
+        },
+        "body": {
+          "es": [
+            "Una pantalla falla cuando una API devuelve duration como null o texto. Una IA propone convertir todo a número; eso puede transformar ausencia en cero. Define antes el contrato: duración es número finito no negativo o dato no disponible."
+          ],
+          "en": [
+            "A screen fails when an API returns duration as null or text. An AI proposes converting everything to a number; that can turn absence into zero. Define the contract first: duration is a finite nonnegative number or unavailable."
+          ]
+        }
+      },
+      {
+        "title": {
+          "es": "Tipos frente a datos externos",
+          "en": "Types versus external data"
+        },
+        "body": {
+          "es": [
+            "En TypeScript una respuesta externa se trata como unknown hasta verificarla. Un type guard comprueba el tipo en ejecución y permite estrecharlo. Una aserción de tipo no valida datos reales."
+          ],
+          "en": [
+            "In TypeScript, external responses are treated as unknown until checked. A type guard verifies the type at runtime and narrows it. A type assertion does not validate real payloads."
+          ]
+        }
+      },
+      {
+        "title": {
+          "es": "Pruebas reproducibles del contrato",
+          "en": "Reproducible contract tests"
+        },
+        "body": {
+          "es": [
+            "Este ejemplo equivalente en Python muestra el contrato y sus casos críticos; excluye booleanos, valores negativos e infinitos. En TypeScript se usaría typeof, Number.isFinite y comparación >= 0."
+          ],
+          "en": [
+            "This equivalent Python example shows the contract and critical cases; reject booleans, negative values and infinity. In TypeScript use typeof, Number.isFinite and comparison >= 0."
+          ]
+        },
+        "code": {
+          "language": "python",
+          "text": "import math\ndef duration(value):\n    if type(value) in (int,float) and math.isfinite(value) and value >= 0:\n        return value\n    return None\nfor value in [0,12,None,\"12\",-1,True]:\n    print(repr(value),duration(value))\nassert duration(0) == 0\nassert duration(None) is None\nassert duration(\"12\") is None",
+          "expected": {
+            "es": "0 y 12 se conservan; los demás devuelven None.",
+            "en": "0 and 12 remain; all other examples return None."
+          }
+        }
+      },
+      {
+        "title": {
+          "es": "Revisión de cambios",
+          "en": "Change review"
+        },
+        "body": {
+          "es": [
+            "Pide a la IA hipótesis, una modificación mínima y pruebas; no le pases secretos ni datos de clientes. Revisa el diff, corre pruebas en rama separada y registra comportamiento esperado, obtenido y riesgos. No integres por el solo hecho de que una respuesta suene convincente."
+          ],
+          "en": [
+            "Ask AI for hypotheses, a minimal change and tests; do not provide secrets or customer data. Review the diff, run tests on a separate branch and record expected versus actual behavior and risks. Never merge solely because an answer sounds convincing."
+          ]
+        }
+      }
+    ],
+    "glossary": [
+      {
+        "term": {
+          "es": "Type guard",
+          "en": "Type guard"
+        },
+        "definition": {
+          "es": "Comprobación de tipo en ejecución.",
+          "en": "Runtime type check."
+        }
+      },
+      {
+        "term": {
+          "es": "Regression",
+          "en": "Regression"
+        },
+        "definition": {
+          "es": "Fallo nuevo en comportamiento previamente correcto.",
+          "en": "New failure in previously correct behavior."
+        }
+      },
+      {
+        "term": {
+          "es": "Diff",
+          "en": "Diff"
+        },
+        "definition": {
+          "es": "Diferencia entre versiones de código.",
+          "en": "Difference between code versions."
+        }
+      }
+    ],
+    "exercise": {
+      "question": {
+        "es": "¿Qué pruebas protegen frente a convertir null en 0?",
+        "en": "Which tests protect against converting null to 0?"
+      },
+      "answer": {
+        "es": "Prueba null como desconocido y 0 como duración válida, luego texto, negativos y booleanos.",
+        "en": "Test null as unknown and 0 as valid duration, then text, negative numbers and booleans."
+      }
+    },
+    "sources": [
+      {
+        "title": "TypeScript Handbook: Narrowing",
+        "url": "https://www.typescriptlang.org/docs/handbook/2/narrowing.html",
+        "accessed": "2026-12-31"
+      }
+    ]
   }
 ]

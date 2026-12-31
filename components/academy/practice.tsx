@@ -3,6 +3,8 @@ import {useState} from "react"
 import {CheckCircle2,FlaskConical,RotateCcw} from "lucide-react"
 import type {Language,LessonCategory,Localized} from "@/lib/academy"
 
+import TechnicalLab,{technicalQuestions} from "./technical-lab"
+
 type Pair=Localized
 const p=(es:string,en:string):Pair=>({es,en})
 type Question={question:Pair;choices:Pair[];correct:number;why:Pair}
@@ -89,10 +91,10 @@ function AppliedAI({lang,second}:{lang:Language;second:boolean}){
  </div>
 }
 export default function AcademyPractice({lang,category,slug,second}:{lang:Language;category:LessonCategory;slug:string;second:boolean}){
- const [key,setKey]=useState(0),es=lang==="es",q=Q[slug]
+ const [key,setKey]=useState(0),es=lang==="es",q=Q[slug]??technicalQuestions[slug]
  return <section id="microlab" className="academy-reading-section academy-microlab">
   <div className="academy-lab-heading"><div><p className="academy-kicker"><FlaskConical size={17} aria-hidden="true"/>{es?"PRÁCTICA INTERACTIVA":"INTERACTIVE PRACTICE"}</p><h2>{es?"El microlaboratorio":"The micro-lab"}</h2></div><button className="academy-reset" aria-label={es?"Reiniciar práctica y pregunta":"Reset practice and question"} onClick={()=>setKey(k=>k+1)}><RotateCcw size={16} aria-hidden="true"/>{es?"Reiniciar":"Reset"}</button></div>
-  <div key={key}>{category==="cybersecurity"?<Cyber lang={lang} second={second}/>:category==="automation"?<Automation lang={lang} second={second}/>:category==="data"?<DataLab lang={lang} second={second}/>:category==="prompts"?<Prompts lang={lang} second={second}/>:<AppliedAI lang={lang} second={second}/>}
+  <div key={key}>{technicalQuestions[slug]?<TechnicalLab lang={lang} slug={slug}/>:category==="cybersecurity"?<Cyber lang={lang} second={second}/>:category==="automation"?<Automation lang={lang} second={second}/>:category==="data"?<DataLab lang={lang} second={second}/>:category==="prompts"?<Prompts lang={lang} second={second}/>:<AppliedAI lang={lang} second={second}/>}
   {q&&<ChoiceQuiz q={q} lang={lang}/>}</div>
   <p className="academy-lab-hint"><CheckCircle2 size={15} aria-hidden="true"/>{es?"Todo sucede aquí con datos ficticios. Sin cuentas, sin seguimiento y sin cambios reales.":"Everything happens here using fictional data. No accounts, tracking or real changes."}</p>
  </section>

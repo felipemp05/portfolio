@@ -168,4 +168,64 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://www.felipemp.dev/en/lab/blog/ia-para-escribir-pruebas-unitarias"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.felipemp.dev/lab/blog/ia-para-escribir-pruebas-unitarias"/>
   </url>
+  <url>
+    <loc>https://www.felipemp.dev/lab/blog/triaje-eventos-seguridad</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.felipemp.dev/lab/blog/triaje-eventos-seguridad"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.felipemp.dev/en/lab/blog/triaje-eventos-seguridad"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.felipemp.dev/lab/blog/triaje-eventos-seguridad"/>
+  </url>
+  <url>
+    <loc>https://www.felipemp.dev/en/lab/blog/triaje-eventos-seguridad</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.felipemp.dev/lab/blog/triaje-eventos-seguridad"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.felipemp.dev/en/lab/blog/triaje-eventos-seguridad"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.felipemp.dev/lab/blog/triaje-eventos-seguridad"/>
+  </url>
+  <url>
+    <loc>https://www.felipemp.dev/lab/blog/automatizacion-api-fiable</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.felipemp.dev/lab/blog/automatizacion-api-fiable"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.felipemp.dev/en/lab/blog/automatizacion-api-fiable"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.felipemp.dev/lab/blog/automatizacion-api-fiable"/>
+  </url>
+  <url>
+    <loc>https://www.felipemp.dev/en/lab/blog/automatizacion-api-fiable</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.felipemp.dev/lab/blog/automatizacion-api-fiable"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.felipemp.dev/en/lab/blog/automatizacion-api-fiable"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.felipemp.dev/lab/blog/automatizacion-api-fiable"/>
+  </url>
+  <url>
+    <loc>https://www.felipemp.dev/lab/blog/sql-indicadores-soporte</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.felipemp.dev/lab/blog/sql-indicadores-soporte"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.felipemp.dev/en/lab/blog/sql-indicadores-soporte"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.felipemp.dev/lab/blog/sql-indicadores-soporte"/>
+  </url>
+  <url>
+    <loc>https://www.felipemp.dev/en/lab/blog/sql-indicadores-soporte</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.felipemp.dev/lab/blog/sql-indicadores-soporte"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.felipemp.dev/en/lab/blog/sql-indicadores-soporte"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.felipemp.dev/lab/blog/sql-indicadores-soporte"/>
+  </url>
+  <url>
+    <loc>https://www.felipemp.dev/lab/blog/prompts-salida-estructurada</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.felipemp.dev/lab/blog/prompts-salida-estructurada"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.felipemp.dev/en/lab/blog/prompts-salida-estructurada"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.felipemp.dev/lab/blog/prompts-salida-estructurada"/>
+  </url>
+  <url>
+    <loc>https://www.felipemp.dev/en/lab/blog/prompts-salida-estructurada</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.felipemp.dev/lab/blog/prompts-salida-estructurada"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.felipemp.dev/en/lab/blog/prompts-salida-estructurada"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.felipemp.dev/lab/blog/prompts-salida-estructurada"/>
+  </url>
+  <url>
+    <loc>https://www.felipemp.dev/lab/blog/ia-revision-contrato-api</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.felipemp.dev/lab/blog/ia-revision-contrato-api"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.felipemp.dev/en/lab/blog/ia-revision-contrato-api"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.felipemp.dev/lab/blog/ia-revision-contrato-api"/>
+  </url>
+  <url>
+    <loc>https://www.felipemp.dev/en/lab/blog/ia-revision-contrato-api</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.felipemp.dev/lab/blog/ia-revision-contrato-api"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.felipemp.dev/en/lab/blog/ia-revision-contrato-api"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.felipemp.dev/lab/blog/ia-revision-contrato-api"/>
+  </url>
 </urlset>

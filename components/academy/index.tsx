@@ -14,7 +14,7 @@ export default function AcademyIndex({lang}:{lang:Language}) {
    <p className="academy-kicker"><BookOpen size={17} aria-hidden="true"/>{es?"APRENDE A TU RITMO":"LEARN AT YOUR PACE"}</p>
    <h1>{es?"Academia tecnológica":"Technology academy"}</h1>
    <p className="academy-lede">{es?"Entiende la teoría y ponla en práctica, desde cero.":"Understand the theory and put it into practice, from scratch."}</p>
-   <p className="academy-learning-meta">{cards.length} {es?"lecciones · Nivel inicial":"lessons · Beginner"}</p>
+   <p className="academy-learning-meta">{cards.length} {es?"lecciones · Inicial a técnico aplicado":"lessons · Beginner to applied"}</p>
 
   </header>
   <section id="lecciones" className="academy-learning-catalog" aria-labelledby="academy-lessons-heading">

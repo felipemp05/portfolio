@@ -19,7 +19,7 @@ function results(lang,q){
 }
 const accounts=['cuentas-seguras-y-phishing']
 const csv=['automatizacion-datos-confiables','primeros-datos-tablas-csv']
-const ai=['ia-como-companera-de-depuracion','ia-para-escribir-pruebas-unitarias']
+const ai=['ia-como-companera-de-depuracion','ia-para-escribir-pruebas-unitarias','ia-revision-contrato-api']
 for(const lang of ['es','en']){
  test(lang+' glossary, exact acronyms, localized alias and false positives',()=>{
   for(const q of ['MFA','mfa?','phishing','2FA'])assert.deepEqual(results(lang,q),accounts)
@@ -29,7 +29,7 @@ for(const lang of ['es','en']){
   assert.deepEqual(results(lang,lang==='es'?'inteligencia artificial':'artificial intelligence'),ai)
   assert.deepEqual(results(lang,lang==='es'?'MEDIANA':'MEDIAN'),['metricas-graficas-y-conclusiones'])
   assert.deepEqual(results(lang,'xqz-not-a-match'),[])
-  assert.equal(results(lang,'').length,10)
+  assert.equal(results(lang,'').length,15)
   assert.deepEqual(results(lang,'MFA phishing'),accounts)
   assert.deepEqual(results(lang,'MFA CSV'),[])
  })

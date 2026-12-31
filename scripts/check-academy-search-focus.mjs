@@ -10,7 +10,7 @@ for(const lang of ['es','en']) for(const w of [320,390]){
  await p.goto(base+path);
  const q=p.locator('input[type=search]'),st=p.locator('.academy-search-count[role=status]');
  ok(await st.count()===1,'status mounted'); await st.evaluate(e=>e.dataset.original='1');
- for(const [qtext,count] of [['MFA',1],['phishing',1],['CSV',2],[lang==='es'?'inteligencia artificial':'artificial intelligence',2],['IA',2],['AI',2]]){
+ for(const [qtext,count] of [['MFA',1],['phishing',1],['CSV',2],[lang==='es'?'inteligencia artificial':'artificial intelligence',3],['IA',3],['AI',3]]){
   await q.fill(qtext);
   ok(await p.locator('.academy-path-lesson:visible').count()===count,qtext);
   ok((await st.textContent()).startsWith(count+' '),'count');
