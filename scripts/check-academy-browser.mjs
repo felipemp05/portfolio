@@ -76,16 +76,45 @@ for(const lang of ['es','en']){
   ok(await page.locator('.academy-path-lesson:visible').count()===0,'collapse works')
   if(screenshotDir&&lang==='es'&&w===390){await buttons.nth(0).click();await page.screenshot({path:screenshotDir+'/academy-path-after-390.png',fullPage:true});results.screenshots.push('academy-path-after-390.png');await buttons.nth(0).click()}
   const query=page.locator('input[type=search]')
+  const status=page.locator('.academy-search-count[role=status]')
+  ok(await status.count()===1,'persistent status exists before search '+lang+' '+w)
+  await status.evaluate(el=>{el.dataset.testPersistent='yes'})
   await query.fill(lang==='es'?'prompts':'prompt')
+  ok(await status.getAttribute('data-test-persistent')==='yes','same status node after search '+lang+' '+w)
+  ok(await status.getAttribute('aria-live')==='polite'&&(await status.textContent()).trim().length>0,'polite populated status '+lang+' '+w)
   ok(await page.locator('.academy-path-lesson:visible').count()>=2,'search across all paths')
   const hit=page.locator('.academy-path-heading button:visible').first()
   await hit.click()
   ok(await hit.getAttribute('aria-expanded')==='false','search group collapses')
   await hit.click()
   ok(await hit.getAttribute('aria-expanded')==='true','search group reopens')
+  if(w===390){
+   for(const [term,slugs] of [
+    ['MFA',['cuentas-seguras-y-phishing']],
+    ['phishing',['cuentas-seguras-y-phishing']],
+    ['CSV',['automatizacion-datos-confiables','primeros-datos-tablas-csv']],
+    [lang==='es'?'inteligencia artificial':'artificial intelligence',['ia-como-companera-de-depuracion','ia-para-escribir-pruebas-unitarias']],
+    ['IA',['ia-como-companera-de-depuracion','ia-para-escribir-pruebas-unitarias']],
+    ['AI',['ia-como-companera-de-depuracion','ia-para-escribir-pruebas-unitarias']],
+    [lang==='es'?'mediana':'median',['metricas-graficas-y-conclusiones']],
+   ]){
+    await query.fill(term)
+    const visible=await page.locator('.academy-path-lesson:visible a').evaluateAll(links=>links.map(link=>link.getAttribute('href')?.split('/').pop()))
+    ok(JSON.stringify(visible)===JSON.stringify(slugs),'localized glossary search '+lang+' '+term)
+    ok((await page.locator('.academy-search-count').textContent()).startsWith(String(slugs.length)+' '),'search count '+lang+' '+term)
+    await overflow('search '+lang+' '+term)
+   }
+  }
   await query.fill('xqz-not-a-match')
   ok(await page.locator('.academy-path-lesson:visible').count()===0,'empty search')
-  await page.locator('.academy-empty button').click()
+  await page.locator('.academy-empty button').focus()
+  await page.keyboard.press('Enter')
+  ok(await query.evaluate(el=>document.activeElement===el),'empty clear returns keyboard focus '+lang+' '+w)
+  await query.fill('xqz-not-a-match')
+  await page.locator('.academy-clear-search').focus()
+  await page.keyboard.press('Enter')
+  ok(await query.evaluate(el=>document.activeElement===el),'toolbar clear returns keyboard focus '+lang+' '+w)
+  ok(await status.getAttribute('data-test-persistent')==='yes','status persisted after clear '+lang+' '+w)
   ok(await page.locator('.academy-path-heading button:visible').count()===5,'reset restores all paths')
   ok(await page.locator('.academy-path-lesson:visible').count()===0,'reset restores collapsed default')
   await page.locator('.tech-section-nav a').nth(2).click()
@@ -114,7 +143,10 @@ for(const lang of ['es','en']){
  await page.waitForURL('**'+otherRoot+'/blog')
  ok(await page.locator('h1').count()===1,'switch locale works')
  await page.goto(base+path+'#noticias')
- await page.locator('.academy-related-link').click()
+ // Wait for the localized link after the cross-locale navigation; Next may still be replacing the previous route's lower section.
+ await page.locator('.academy-related-link[href='+JSON.stringify(news)+']').waitFor()
+ ok(await page.locator('.academy-related-link').getAttribute('href')===news,'localized legacy news link '+lang)
+ await page.locator('.academy-related-link[href='+JSON.stringify(news)+']').click()
  await page.waitForURL('**'+news)
  ok(await page.locator('.academy-news-card').count()===6,'legacy news anchor link works')
  await page.locator('.tech-language').click()

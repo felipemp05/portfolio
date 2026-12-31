@@ -1,9 +1,10 @@
 "use client"
 
-import {useState} from "react"
+import {useRef,useState} from "react"
 import Link from "next/link"
 import {ArrowRight,Bot,ChartNoAxesCombined,ChevronDown,Search,ShieldCheck,Terminal,Workflow,X} from "lucide-react"
 import type {Language,LessonCard,LessonCategory} from "@/lib/academy"
+import {matchesLesson,searchWords} from "@/lib/academy-search"
 
 const icons={cybersecurity:ShieldCheck,automation:Workflow,data:ChartNoAxesCombined,prompts:Terminal,"applied-ai":Bot}
 type CategoryOption={id:LessonCategory;label:string;description:string}
@@ -11,23 +12,24 @@ const copy={
  es:{search:"Buscar una lección",placeholder:"Ej. contraseñas, datos, prompts…",shown:"lecciones encontradas",none:"No encontramos lecciones con esa búsqueda.",clear:"Borrar búsqueda",lessons:"lecciones",practice:"práctica"},
  en:{search:"Find a lesson",placeholder:"E.g. passwords, data, prompts…",shown:"lessons found",none:"No lessons match that search.",clear:"Clear search",lessons:"lessons",practice:"practice"}
 } as const
-function normalize(value:string){return value.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().trim()}
 export default function Catalog({lang,items,categories,base}:{lang:Language;items:LessonCard[];categories:CategoryOption[];base:string}){
  const t=copy[lang]
  const [category,setCategory]=useState<LessonCategory|null>(null)
  const [query,setQuery]=useState("")
  const [searchCollapsed,setSearchCollapsed]=useState<LessonCategory[]>([])
  const updateQuery=(value:string)=>{setQuery(value);setSearchCollapsed([])}
- const words=normalize(query).split(/\s+/).filter(Boolean)
+ const searchRef=useRef<HTMLInputElement>(null)
+ const clearSearch=()=>{updateQuery("");searchRef.current?.focus()}
+ const words=searchWords(query)
  const searching=words.length>0
- const matches=(item:LessonCard)=>words.every(word=>normalize(item.title+" "+item.summary+" "+(categories.find(c=>c.id===item.category)?.label||"")).includes(word))
+ const matches=(item:LessonCard)=>matchesLesson(item,categories.find(c=>c.id===item.category)?.label||"",words)
  const visible=items.filter(matches)
  return <div className="academy-catalog">
   <div className="academy-catalog-tools academy-catalog-search">
-   <label className="academy-search"><span>{t.search}</span><span><Search size={17} aria-hidden="true"/><input type="search" value={query} onChange={e=>updateQuery(e.target.value)} placeholder={t.placeholder} maxLength={100}/></span></label>
-   {query&&<button type="button" aria-label={t.clear} onClick={()=>updateQuery("")} className="academy-clear-search"><X size={18} aria-hidden="true"/></button>}
+   <label className="academy-search"><span>{t.search}</span><span><Search size={17} aria-hidden="true"/><input ref={searchRef} type="search" value={query} onChange={e=>updateQuery(e.target.value)} placeholder={t.placeholder} maxLength={100}/></span></label>
+   {query&&<button type="button" aria-label={t.clear} onClick={clearSearch} className="academy-clear-search"><X size={18} aria-hidden="true"/></button>}
   </div>
-  {searching&&<p role="status" className="academy-search-count">{visible.length} {t.shown}</p>}
+  <p role="status" aria-live="polite" aria-atomic="true" className="academy-search-count">{searching?visible.length+" "+t.shown:""}</p>
   <div className="academy-path-list">
    {categories.map((c,i)=>{
     const Icon=icons[c.id],all=items.filter(item=>item.category===c.id),filtered=all.filter(matches)
@@ -42,6 +44,6 @@ export default function Catalog({lang,items,categories,base}:{lang:Language;item
     </section>
    })}
   </div>
-  {searching&&visible.length===0&&<div className="academy-empty"><p>{t.none}</p><button type="button" className="academy-button" onClick={()=>updateQuery("")}>{t.clear}</button></div>}
+  {searching&&visible.length===0&&<div className="academy-empty"><p>{t.none}</p><button type="button" className="academy-button" onClick={clearSearch}>{t.clear}</button></div>}
  </div>
 }

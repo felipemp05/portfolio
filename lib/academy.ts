@@ -1,4 +1,5 @@
 import type { Metadata } from "next"
+import {lessonSearchTerms} from "./academy-search"
 import lessonData from "@/content/academy-lessons.json"
 import newsData from "@/content/academy-news.json"
 
@@ -14,7 +15,7 @@ export interface Lesson {
   sources:{title:string;url:string;accessed:string}[];
 }
 export interface NewsItem {id:string;category:NewsCategory;date:string;title:Localized;summary:Localized;why:Localized;source:{title:string;url:string}}
-export interface LessonCard {slug:string;category:LessonCategory;minutes:number;title:string;summary:string;order:number}
+export interface LessonCard {slug:string;category:LessonCategory;minutes:number;title:string;summary:string;order:number;searchTerms:string[]}
 export const EDITION_DATE="2026-12-30"
 export const CATEGORY_IDS:readonly LessonCategory[]=["cybersecurity","automation","data","prompts","applied-ai"]
 export const CATEGORIES:Record<LessonCategory,{label:Localized;description:Localized}> = {
@@ -32,7 +33,7 @@ export const NEWS=(newsData as NewsItem[]).slice().sort((a,b)=>b.date.localeComp
 export function academyPath(lang:Language,slug?:string) {const base=lang==="es"?"/lab/blog":"/en/lab/blog";return slug?base+"/"+slug:base}
 export function labPath(lang:Language){return lang==="es"?"/lab":"/en/lab"}
 export function getLesson(slug:string){return LESSONS.find(lesson=>lesson.slug===slug)}
-export function cardsFor(lang:Language):LessonCard[]{return LESSONS.map((lesson,index)=>({slug:lesson.slug,category:lesson.category,minutes:lesson.minutes,title:lesson.title[lang],summary:lesson.summary[lang],order:index+1}))}
+export function cardsFor(lang:Language):LessonCard[]{return LESSONS.map((lesson,index)=>({slug:lesson.slug,category:lesson.category,minutes:lesson.minutes,title:lesson.title[lang],summary:lesson.summary[lang],order:index+1,searchTerms:lessonSearchTerms(lesson,lang)}))}
 export function formatEditorialDate(date:string,lang:Language){return new Intl.DateTimeFormat(lang==="es"?"es-CO":"en-US",{dateStyle:"medium",timeZone:"UTC"}).format(new Date(date+"T00:00:00Z"))}
 export function academyMetadata(lang:Language,lesson?:Lesson):Metadata {
   const brand=lang==="es"?"Academia tecnológica · Felipe Muñoz":"Technology academy · Felipe Muñoz";
