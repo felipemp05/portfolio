@@ -1,0 +1,128 @@
+[
+  {
+    "id": "numpy-260-20261228",
+    "category": "opensource",
+    "date": "2026-12-28",
+    "title": {
+      "es": "NumPy 2.6.0: nuevas herramientas para calcular con datos",
+      "en": "NumPy 2.6.0 adds tools for working with data"
+    },
+    "summary": {
+      "es": "El proyecto NumPy, una biblioteca de código abierto para trabajar con números en Python, publicó la versión 2.6.0. Entre los cambios destacan top_k, que selecciona los mayores o menores valores de un conjunto, y minmax, que calcula sus extremos en una sola pasada.",
+      "en": "NumPy, an open-source Python library for numerical computing, released version 2.6.0. Highlights include top_k, which selects the largest or smallest values in a collection, and minmax, which calculates both extremes in one pass."
+    },
+    "why": {
+      "es": "Si analizas calificaciones o ventas ficticias, estas funciones ayudan a ordenar prioridades y detectar valores extremos. Revisa los cambios incompatibles en las notas antes de actualizar un proyecto.",
+      "en": "When analyzing fictional grades or sales figures, these functions can help you rank priorities and identify extreme values. Check the release notes for compatibility changes before updating a project."
+    },
+    "source": {
+      "title": "NumPy repository — v2.6.0 release notes",
+      "url": "https://github.com/numpy/numpy/releases/tag/v2.6.0"
+    }
+  },
+  {
+    "id": "gemini-helium-20261218",
+    "category": "ai",
+    "date": "2026-12-18",
+    "title": {
+      "es": "Google presenta Gemini Helium para tareas de alta frecuencia",
+      "en": "Google introduces Gemini Helium for high-volume tasks"
+    },
+    "summary": {
+      "es": "Google presentó un modelo de IA orientado a realizar tareas frecuentes y flujos de varios pasos con mayor eficiencia. Su anuncio describe usos como correcciones puntuales de código, clasificación de documentos y automatización; el despliegue comenzó en Gemini, Google AI Studio y su API.",
+      "en": "Google introduced an AI model designed to handle frequent tasks and multi-step workflows more efficiently. Its announcement describes uses such as targeted code fixes, document classification and automation; rollout began in Gemini, Google AI Studio and the API."
+    },
+    "why": {
+      "es": "Un modelo adecuado para una tarea repetitiva no tiene que ser el más grande. Mide la calidad, el tiempo y el coste con tus propios ejemplos de prueba antes de confiarle una automatización real.",
+      "en": "The right model for a repeated task does not have to be the largest. Measure quality, speed and cost using your own test examples before entrusting it with a real automation."
+    },
+    "source": {
+      "title": "Google — Introducing Gemini Helium",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/"
+    }
+  },
+  {
+    "id": "nodejs-security-26151-20261217",
+    "category": "cybersecurity",
+    "date": "2026-12-17",
+    "title": {
+      "es": "Node.js 26.15.1 corrige un fallo crítico de seguridad",
+      "en": "Node.js 26.15.1 fixes a critical security issue"
+    },
+    "summary": {
+      "es": "El proyecto Node.js publicó la versión 26.15.1 con una corrección crítica en el componente que interpreta JSON, un formato habitual para intercambiar datos entre aplicaciones. El aviso oficial confirma que las versiones anteriores de la rama 26.x están afectadas, pero no las ramas 22 y 24 por este fallo concreto.",
+      "en": "The Node.js project released version 26.15.1 with a critical fix in the component that reads JSON, a common data exchange format. The official advisory confirms that earlier versions of the 26.x line are affected but the 22 and 24 lines are not affected by this specific issue."
+    },
+    "why": {
+      "es": "Si gestionas un servicio con Node.js 26, comprueba la versión con node --version y aplica la actualización oficial a 26.15.1 o posterior; reinicia los servicios actualizados. En un entorno de trabajo, coordina el cambio con el responsable autorizado y sus pruebas de recuperación.",
+      "en": "If you manage a Node.js 26 service, check the version with node --version, apply the official update to 26.15.1 or later, and restart updated services. In a work environment, coordinate the change with the authorized maintainer and their recovery tests."
+    },
+    "source": {
+      "title": "Node.js — official security advisory (CVE-2026-143945)",
+      "url": "https://nodejs.org/en/blog/vulnerability/december-2026-json-parse-vulnerability"
+    }
+  },
+  {
+    "id": "vscode-1151-20261215",
+    "category": "technology",
+    "date": "2026-12-15",
+    "title": {
+      "es": "VS Code 1.151 mejora el trabajo remoto y las automatizaciones",
+      "en": "VS Code 1.151 improves remote work and automation"
+    },
+    "summary": {
+      "es": "La actualización estable de Visual Studio Code añade una forma de continuar sesiones de agentes de desarrollo desde otros dispositivos mediante GitHub Environments. También introduce en vista previa la administración remota de tareas repetitivas y su ejecución programada sin un cliente conectado, mientras el equipo anfitrión permanezca activo.",
+      "en": "The stable Visual Studio Code update adds a way to continue development agent sessions from other devices using GitHub Environments. It also introduces preview features for remote management of recurring tasks and scheduled runs without a connected client, provided the host computer remains operational."
+    },
+    "why": {
+      "es": "Las automatizaciones pueden ayudar a repetir revisiones y pruebas de código. Configúralas primero en un proyecto de ejemplo, con permisos mínimos y revisando sus registros; las funciones en vista previa todavía pueden cambiar.",
+      "en": "Automation can help repeat code reviews and tests. Set it up first in a sample project with minimal permissions and review its logs; preview features may still change."
+    },
+    "source": {
+      "title": "Microsoft — Visual Studio Code 1.151 release notes",
+      "url": "https://code.visualstudio.com/updates/v1_151"
+    }
+  },
+  {
+    "id": "gpt63-astra-20261211",
+    "category": "ai",
+    "date": "2026-12-11",
+    "title": {
+      "es": "GPT-6.3 Astra llega a la API para tareas de desarrollo e investigación",
+      "en": "GPT-6.3 Astra arrives in the API for development and research"
+    },
+    "summary": {
+      "es": "OpenAI anunció GPT-6.3 Astra en su API, orientado a programación, análisis e investigación complejos. Una API es una interfaz que permite que tu programa se comunique con otro servicio, sin tener que utilizar manualmente su página web.",
+      "en": "OpenAI announced GPT-6.3 Astra in its API for demanding coding, analysis and research. An API is an interface that lets your program communicate with another service without manually using its website."
+    },
+    "why": {
+      "es": "Puedes usar IA para proponer cambios en un programa o ayudar a entender código. Comprueba el resultado con pruebas y documentación, no envíes claves ni información personal y revisa los límites y costes de la API antes de integrarla.",
+      "en": "You can use AI to propose program changes or help explain code. Check results against tests and documentation, never share credentials or personal data, and review API limits and costs before integrating it."
+    },
+    "source": {
+      "title": "OpenAI — Model Release Notes, December 11, 2026",
+      "url": "https://help.openai.com/en/articles/9624314-model-release-notes"
+    }
+  },
+  {
+    "id": "godot-48-20261210",
+    "category": "opensource",
+    "date": "2026-12-10",
+    "title": {
+      "es": "Godot 4.8 estable: un motor libre para crear videojuegos",
+      "en": "Godot 4.8 stable: an open-source engine for making games"
+    },
+    "summary": {
+      "es": "El proyecto Godot publicó su versión estable 4.8, con nuevas funciones y mejoras de rendimiento y facilidad de uso. Un motor de videojuegos es el conjunto de herramientas que ayuda a dibujar escenas, gestionar objetos, reproducir audio y controlar interacciones sin construir todo desde cero.",
+      "en": "The Godot project published stable version 4.8, adding features as well as usability and performance improvements. A game engine is a collection of tools that help render scenes, manage objects, play audio and control interactions without building everything from scratch."
+    },
+    "why": {
+      "es": "Es un buen repositorio para explorar el código y aprender cómo funciona un proyecto de videojuegos comunitario. Si ya tienes un juego, prueba el motor en una copia o rama independiente antes de migrarlo.",
+      "en": "It is a useful repository for exploring the source and learning how a community game engine works. If you already have a game, test the engine on a separate copy or branch before migrating it."
+    },
+    "source": {
+      "title": "Godot Engine repository — 4.8-stable release",
+      "url": "https://github.com/godotengine/godot/releases/tag/4.8-stable"
+    }
+  }
+]
