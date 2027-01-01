@@ -7,10 +7,13 @@ const news=JSON.parse(read('content/academy-news.json'))
 const categories=['cybersecurity','automation','data','prompts','applied-ai']
 const locales=['es','en']
 const bilingual=(field)=>{for(const locale of locales)assert.ok(typeof field[locale]==='string'&&field[locale].trim().length>0)}
-test('initial edition has 15 complete lessons and three per topic',()=>{
- assert.equal(lessons.length,15)
- assert.equal(new Set(lessons.map(l=>l.slug)).size,15)
- for(const category of categories)assert.equal(lessons.filter(l=>l.category===category).length,3)
+test('edition has 17 complete lessons and progressive topic paths',()=>{
+ assert.equal(lessons.length,17)
+ assert.equal(new Set(lessons.map(l=>l.slug)).size,17)
+ for(const category of categories)assert.equal(lessons.filter(l=>l.category===category).length,['automation','data'].includes(category)?4:3)
+ assert.equal(lessons.at(-2).slug,'sql-relaciones-y-calidad')
+ assert.equal(lessons.at(-1).slug,'automatizacion-ci-regresiones')
+ for(const category of categories){const path=lessons.filter(l=>l.category===category);assert.ok(path.slice(0,2).every(l=>!l.level));assert.ok(path.slice(2).every(l=>l.level==='applied'))}
  for(const lesson of lessons){
   assert.match(lesson.slug,/^[a-z0-9]+(?:-[a-z0-9]+)*$/);assert.ok(lesson.minutes>=5);bilingual(lesson.title);bilingual(lesson.summary)
   assert.ok(lesson.sections.length>=4)
