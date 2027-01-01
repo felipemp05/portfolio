@@ -30,9 +30,18 @@ test('each lesson has accessible interactive practice and a distinct quiz',()=>{
  assert.match(practice,/role="status"/);assert.match(practice,/aria-pressed/);assert.doesNotMatch(practice,/fetch\(|localStorage|eval\(|new Function/)
 })
 test('dated curated bulletin has six unique sourced items and all four categories',()=>{
+ const component=read('components/academy/news.tsx')
+ const edition=component.match(/const NEWS_EDITION_DATE="(\d{4}-\d{2}-\d{2})"/)?.[1]
+ assert.equal(edition,'2026-12-31');assert.match(component,/dateTime=\{NEWS_EDITION_DATE\}/)
  assert.equal(news.length,6);assert.equal(new Set(news.map(n=>n.id)).size,6)
+ assert.equal(new Set(news.map(n=>n.source.url)).size,6)
+ assert.deepEqual(news.map(n=>n.date),[...news.map(n=>n.date)].sort().reverse())
+ const archived=JSON.parse(read('content/academy-news-archive-2026-12-30.json'))
+ assert.equal(archived.length,6)
+ const originalIds=new Set(archived.map(n=>n.id))
+ assert.equal(news.filter(n=>!originalIds.has(n.id)).length,5)
  for(const category of ['ai','cybersecurity','technology','opensource'])assert.ok(news.some(n=>n.category===category))
- for(const item of news){assert.match(item.date,/^2026-12-\d{2}$/);assert.ok(item.date<='2026-12-30');bilingual(item.title);bilingual(item.summary);bilingual(item.why);assert.equal(new URL(item.source.url).protocol,'https:');assert.ok(item.source.title)}
+ for(const item of news){assert.match(item.date,/^2026-12-\d{2}$/);assert.ok(item.date<=edition);bilingual(item.title);bilingual(item.summary);bilingual(item.why);assert.equal(new URL(item.source.url).protocol,'https:');assert.ok(item.source.title)}
 })
 
 test('learning, projects and news have distinct route navigation and static lesson links',()=>{
