@@ -228,4 +228,28 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://www.felipemp.dev/en/lab/blog/ia-revision-contrato-api"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.felipemp.dev/lab/blog/ia-revision-contrato-api"/>
   </url>
+  <url>
+    <loc>https://www.felipemp.dev/lab/blog/sql-relaciones-y-calidad</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.felipemp.dev/lab/blog/sql-relaciones-y-calidad"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.felipemp.dev/en/lab/blog/sql-relaciones-y-calidad"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.felipemp.dev/lab/blog/sql-relaciones-y-calidad"/>
+  </url>
+  <url>
+    <loc>https://www.felipemp.dev/en/lab/blog/sql-relaciones-y-calidad</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.felipemp.dev/lab/blog/sql-relaciones-y-calidad"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.felipemp.dev/en/lab/blog/sql-relaciones-y-calidad"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.felipemp.dev/lab/blog/sql-relaciones-y-calidad"/>
+  </url>
+  <url>
+    <loc>https://www.felipemp.dev/lab/blog/automatizacion-ci-regresiones</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.felipemp.dev/lab/blog/automatizacion-ci-regresiones"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.felipemp.dev/en/lab/blog/automatizacion-ci-regresiones"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.felipemp.dev/lab/blog/automatizacion-ci-regresiones"/>
+  </url>
+  <url>
+    <loc>https://www.felipemp.dev/en/lab/blog/automatizacion-ci-regresiones</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.felipemp.dev/lab/blog/automatizacion-ci-regresiones"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.felipemp.dev/en/lab/blog/automatizacion-ci-regresiones"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.felipemp.dev/lab/blog/automatizacion-ci-regresiones"/>
+  </url>
 </urlset>

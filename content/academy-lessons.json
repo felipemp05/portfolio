@@ -2159,5 +2159,379 @@
         "accessed": "2026-12-31"
       }
     ]
+  },
+  {
+    "slug": "sql-relaciones-y-calidad",
+    "category": "data",
+    "minutes": 16,
+    "level": "applied",
+    "title": {
+      "es": "SQL técnico: relaciona tablas sin duplicar tus indicadores",
+      "en": "Technical SQL: join tables without duplicating metrics"
+    },
+    "summary": {
+      "es": "Aprende JOIN, claves, cardinalidad y conteos de control con un reporte de equipos y tickets.",
+      "en": "Learn joins, keys, cardinality and reconciliation counts with a team-and-ticket report."
+    },
+    "sections": [
+      {
+        "title": {
+          "es": "El reporte que perdió un equipo",
+          "en": "The report that lost a team"
+        },
+        "body": {
+          "es": [
+            "Antes de continuar, practica SQL aplicado: indicadores de soporte. Ahora imagina que eres analista de una mesa de ayuda y debes informar cuántos tickets tiene cada equipo, incluso si alguno no recibió ninguno.",
+            "No copies todos los datos en una sola hoja. Conserva equipos, tickets y eventos en tablas separadas; así el nombre de un equipo se mantiene en un lugar. Usa datos de ejemplo, no información privada."
+          ],
+          "en": [
+            "First practice Applied SQL: support metrics. Now imagine you are a service desk analyst reporting ticket counts for every team, including teams without tickets.",
+            "Do not copy everything into a single sheet. Keep teams, tickets and events in separate tables so a team name is maintained in one place. Use example data, not private information."
+          ]
+        }
+      },
+      {
+        "title": {
+          "es": "Claves y relaciones",
+          "en": "Keys and relationships"
+        },
+        "body": {
+          "es": [
+            "La tabla teams tiene id como clave primaria: cada equipo aparece una vez. La columna tickets.team_id indica a cuál equipo pertenece un ticket; es una clave foránea cuando se declara esa restricción. Es una relación uno a muchos: un equipo puede tener varios tickets y un ticket pertenece a un equipo.",
+            "Un JOIN combina las filas utilizando una condición ON. INNER JOIN devuelve parejas que coinciden. LEFT JOIN conserva las filas de la izquierda aunque no exista pareja; en ese caso, los campos de la derecha se completan con NULL."
+          ],
+          "en": [
+            "The teams table uses id as its primary key: each team appears once. The tickets.team_id column identifies the team a ticket belongs to; it is a foreign key when that constraint is declared. This is one-to-many: a team may have several tickets and a ticket belongs to one team.",
+            "A JOIN combines rows using an ON condition. INNER JOIN returns matching pairs. LEFT JOIN preserves the rows on the left even when no match exists; fields from the right become NULL."
+          ]
+        }
+      },
+      {
+        "title": {
+          "es": "Ejecuta un reporte en memoria",
+          "en": "Run an in-memory report"
+        },
+        "body": {
+          "es": [
+            "Crea tres equipos y tres tickets ficticios con SQLite de Python. COUNT(t.id) cuenta tickets conocidos, no filas vacías producidas por LEFT JOIN. El reporte debe conservar al equipo 3 con cero. Las claves foráneas se activan para esta conexión; no se crea un archivo de base de datos ni se conecta a un servicio externo."
+          ],
+          "en": [
+            "Create three fictional teams and three tickets with Python SQLite. COUNT(t.id) counts known tickets, not empty rows produced by a LEFT JOIN. The report must retain team 3 with zero. Foreign keys are enabled for this connection; no database file or remote service is used."
+          ]
+        },
+        "code": {
+          "language": "python",
+          "text": "import sqlite3\ndb = sqlite3.connect(\":memory:\")\ndb.execute(\"PRAGMA foreign_keys = ON\")\ndb.executescript(\"\"\"\nCREATE TABLE teams(id INTEGER PRIMARY KEY);\nCREATE TABLE tickets(\n  id INTEGER PRIMARY KEY,\n  team_id INTEGER NOT NULL REFERENCES teams(id)\n);\nCREATE TABLE events(\n  id INTEGER PRIMARY KEY,\n  ticket_id INTEGER NOT NULL REFERENCES tickets(id)\n);\nINSERT INTO teams VALUES (1),(2),(3);\nINSERT INTO tickets VALUES (10,1),(11,1),(12,2);\nINSERT INTO events VALUES (100,10),(101,10),(102,11);\n\"\"\")\nrows = db.execute(\"\"\"\nSELECT teams.id, COUNT(tickets.id)\nFROM teams LEFT JOIN tickets\n  ON tickets.team_id = teams.id\nGROUP BY teams.id ORDER BY teams.id\n\"\"\").fetchall()\nassert rows == [(1,2),(2,1),(3,0)]\nprint(rows)\nassert sum(n for _, n in rows) == 3\njoined = db.execute(\"\"\"\nSELECT COUNT(tickets.id),\n       COUNT(DISTINCT tickets.id)\nFROM teams LEFT JOIN tickets\n  ON tickets.team_id = teams.id\nLEFT JOIN events ON events.ticket_id = tickets.id\nWHERE teams.id = 1\n\"\"\").fetchone()\nassert joined == (3, 2)\nprint(joined)\ndb.close()",
+          "expected": {
+            "es": "[(1, 2), (2, 1), (3, 0)]: total 3 tickets. La segunda consulta muestra (3, 2): tres filas, dos tickets distintos.",
+            "en": "[(1, 2), (2, 1), (3, 0)]: total 3 tickets. The second query shows (3, 2): three rows, two distinct tickets."
+          }
+        }
+      },
+      {
+        "title": {
+          "es": "El error de duplicación",
+          "en": "The double-counting error"
+        },
+        "body": {
+          "es": [
+            "El ticket 10 tiene dos eventos y el 11 solo uno. Si agregas LEFT JOIN events ON events.ticket_id = tickets.id, las filas del equipo 1 pasan de dos a tres. COUNT(tickets.id) contará tres aunque sigan existiendo dos tickets.",
+            "Para contar tickets únicos, usa COUNT(DISTINCT tickets.id). Si el indicador es el total de eventos, COUNT(events.id) sí tiene sentido. Para sumar una duración del ticket sin repetirla, agrega eventos por ticket en una subconsulta antes de cruzarlos; no uses SUM(DISTINCT duración), porque dos tickets podrían tener la misma duración."
+          ],
+          "en": [
+            "Ticket 10 has two events and ticket 11 has one. If you add LEFT JOIN events ON events.ticket_id = tickets.id, team 1 goes from two rows to three. COUNT(tickets.id) returns three even though only two tickets exist.",
+            "For unique tickets, use COUNT(DISTINCT tickets.id). If the metric measures events, COUNT(events.id) is appropriate. To total ticket duration without repetition, aggregate events per ticket in a subquery before joining; do not use SUM(DISTINCT duration), since two tickets can have the same duration."
+          ]
+        }
+      },
+      {
+        "title": {
+          "es": "Entrega profesional: valida el total",
+          "en": "Professional deliverable: reconcile the total"
+        },
+        "body": {
+          "es": [
+            "Antes de publicar: comprueba que los ids sean únicos, busca tickets sin equipo, conserva equipos sin tickets y compara el total agrupado con el total original. Si necesitas filtrar tickets por fecha, colocar ese filtro en el ON del LEFT JOIN puede conservar equipos sin coincidencias; un filtro WHERE sobre columnas de tickets puede eliminarlos.",
+            "Incluye al reporte la fecha de corte, unidad de medida y una consulta reproducible; utiliza una cuenta autorizada de lectura para fuentes corporativas. Si los totales no cuadran, marca el reporte como pendiente y explica dónde está la diferencia."
+          ],
+          "en": [
+            "Before sharing: check unique IDs, look for tickets without a team, retain teams without tickets and reconcile grouped totals with the original count. If you need to filter tickets by date, including the filter in the LEFT JOIN ON condition can preserve teams without matches; a WHERE filter on ticket columns may discard them.",
+            "Include the cutoff date, measurement unit and reproducible query in your report; use authorized read-only access for corporate data. If totals do not reconcile, mark the report as pending and explain where the discrepancy is."
+          ]
+        }
+      }
+    ],
+    "glossary": [
+      {
+        "term": {
+          "es": "Clave primaria",
+          "en": "Primary key"
+        },
+        "definition": {
+          "es": "Identificador único de cada fila.",
+          "en": "A unique identifier for each row."
+        }
+      },
+      {
+        "term": {
+          "es": "Clave foránea",
+          "en": "Foreign key"
+        },
+        "definition": {
+          "es": "Restricción que conecta valores con una clave de otra tabla.",
+          "en": "A constraint linking values to a key in another table."
+        }
+      },
+      {
+        "term": {
+          "es": "Cardinalidad",
+          "en": "Cardinality"
+        },
+        "definition": {
+          "es": "Cantidad de registros que se relacionan entre tablas.",
+          "en": "Number of records related across tables."
+        }
+      },
+      {
+        "term": {
+          "es": "LEFT JOIN",
+          "en": "LEFT JOIN"
+        },
+        "definition": {
+          "es": "Unión que conserva cada fila izquierda, aun sin coincidencia.",
+          "en": "Join retaining each left row, even without a match."
+        }
+      },
+      {
+        "term": {
+          "es": "Conciliación",
+          "en": "Reconciliation"
+        },
+        "definition": {
+          "es": "Comparar totales de origen y destino para detectar diferencias.",
+          "en": "Comparing source and destination totals to detect discrepancies."
+        }
+      }
+    ],
+    "exercise": {
+      "question": {
+        "es": "El equipo A tiene 2 tickets de 20 min cada uno. Uno de ellos posee tres eventos y el otro uno. ¿Por qué SUM(tickets.minutes) después de unir eventos da 80 y SUM(DISTINCT tickets.minutes) da 20? ¿Cuál es el total correcto?",
+        "en": "Team A has two 20-minute tickets. One has three events and the other one. Why does SUM(tickets.minutes) after joining events return 80 while SUM(DISTINCT tickets.minutes) returns 20? What is the correct total?"
+      },
+      "answer": {
+        "es": "80 suma cuatro filas de eventos, 20 elimina valores iguales aunque sean tickets diferentes. Total correcto 40 min. Suma primero por ticket o agrega los eventos a una fila por ticket antes de unir.",
+        "en": "80 sums four event rows; 20 removes equal values even for different tickets. Correct total: 40 minutes. Sum at the ticket level or aggregate events to one row per ticket before joining."
+      }
+    },
+    "sources": [
+      {
+        "title": "SQLite SELECT",
+        "url": "https://www.sqlite.org/lang_select.html",
+        "accessed": "2026-12-31"
+      },
+      {
+        "title": "SQLite aggregate functions",
+        "url": "https://www.sqlite.org/lang_aggfunc.html",
+        "accessed": "2026-12-31"
+      },
+      {
+        "title": "Python sqlite3",
+        "url": "https://docs.python.org/3/library/sqlite3.html",
+        "accessed": "2026-12-31"
+      },
+      {
+        "title": "SQLite Foreign Key Support",
+        "url": "https://www.sqlite.org/foreignkeys.html",
+        "accessed": "2026-12-31"
+      }
+    ]
+  },
+  {
+    "slug": "automatizacion-ci-regresiones",
+    "category": "automation",
+    "minutes": 16,
+    "level": "applied",
+    "title": {
+      "es": "Automatización técnica: integra pruebas y controles de calidad (CI)",
+      "en": "Technical automation: integrate tests and quality gates (CI)"
+    },
+    "summary": {
+      "es": "Diseña una revisión reproducible antes de integrar cambios: pruebas, evidencia, permisos y decisión ante fallos.",
+      "en": "Design a reproducible review before merging changes: tests, evidence, permissions and failure decisions."
+    },
+    "sections": [
+      {
+        "title": {
+          "es": "Del script local a un equipo de desarrollo",
+          "en": "From a local script to a development team"
+        },
+        "body": {
+          "es": [
+            "Completa primero Automatiza una API sin duplicar operaciones. Un script confiable no basta cuando varias personas trabajan en el mismo repositorio. En una mesa de ayuda se corrige el cálculo de tiempos: si una modificación interpreta datos ausentes como cero, los indicadores podrían quedar incorrectos.",
+            "Integración continua (CI) ejecuta comprobaciones tras eventos de desarrollo, por ejemplo una propuesta de cambio (pull request). El propósito es detectar regresiones temprano; CI no equivale a desplegar a producción ni a demostrar que una aplicación no tiene errores."
+          ],
+          "en": [
+            "First finish Automate an API without duplicating operations. A reliable script is not enough when several people work in one repository. A service desk fixes its duration calculation: if a change treats missing data as zero, metrics can become wrong.",
+            "Continuous integration (CI) runs checks after development events, such as a pull request. Its purpose is early regression detection; CI does not mean deploying to production or proving an application is bug-free."
+          ]
+        }
+      },
+      {
+        "title": {
+          "es": "Separa comprobaciones y permisos",
+          "en": "Separate checks and permissions"
+        },
+        "body": {
+          "es": [
+            "Un flujo de trabajo (workflow) agrupa tareas; cada job se ejecuta en un entorno de trabajo, y sus steps contienen comandos o acciones. El runner es el equipo que los ejecuta. Un proceso razonable: instalación reproducible de dependencias, análisis estático, pruebas, construcción y resultado visible. No todos los proyectos requieren exactamente los mismos controles.",
+            "Para CI de lectura usa permisos mínimos, dependencias y acciones revisadas, y nada de secretos reales en registros o casos de prueba. Prueba aportes externos sin darles credenciales privilegiadas. En un repositorio de práctica, configura explícitamente reglas de protección si quieres exigir resultados correctos y revisión antes de integrar."
+          ],
+          "en": [
+            "A workflow groups tasks; each job runs in an execution environment, and its steps contain commands or actions. A runner executes them. A reasonable pipeline: reproducible dependency installation, static analysis, tests, build and visible results. Not every project needs identical checks.",
+            "For read-only CI, use minimum permissions, reviewed dependencies and actions, and no real secrets in logs or fixtures. Test external contributions without granting privileged credentials. In a practice repository, explicitly configure protection rules if passing checks and review must be required before merging."
+          ]
+        }
+      },
+      {
+        "title": {
+          "es": "Prueba el comportamiento real",
+          "en": "Test actual behavior"
+        },
+        "body": {
+          "es": [
+            "Guarda el ejemplo en test_duracion.py en una carpeta nueva y ejecuta python -m unittest -v test_duracion. Solo usa biblioteca estándar y datos ficticios. El contrato del ejemplo acepta enteros no negativos; no admite texto ni booleanos. El runner de pruebas produce un resultado distinto de cero si falla una prueba; ese resultado se usa para detener una etapa automática.",
+            "Para practicar el fallo, cambia temporalmente la función a return value or 0 en una copia del ejemplo. Vuelve a ejecutar las pruebas; restablece la versión correcta y verifica que vuelvan a aprobar. Conservar cero y distinguir ausencia es el comportamiento esperado."
+          ],
+          "en": [
+            "Save the example as test_duracion.py in a new folder and run python -m unittest -v test_duracion. It uses only the standard library and fictional data. This example's contract accepts nonnegative integers; it rejects strings and booleans. The test runner returns a nonzero status if a test fails; the status can halt an automated stage.",
+            "To practice a failure, temporarily change the function to return value or 0 in a copy of the example. Run the tests again; restore the correct version and verify they pass. Retaining zero and distinguishing missing data is the intended behavior."
+          ]
+        },
+        "code": {
+          "language": "python",
+          "text": "import unittest\n\ndef duration(value):\n    if type(value) is int and value >= 0:\n        return value\n    return None\n\nclass DurationTests(unittest.TestCase):\n    def test_zero_and_positive(self):\n        self.assertEqual(duration(0), 0)\n        self.assertEqual(duration(15), 15)\n    def test_missing_or_invalid(self):\n        for value in (None, -1, \"15\", True):\n            with self.subTest(value=value):\n                self.assertIsNone(duration(value))\n\nif __name__ == \"__main__\":\n    unittest.main(verbosity=2)",
+          "expected": {
+            "es": "Dos pruebas OK; hay cuatro subcasos de entradas inválidas. Con return value or 0 debe haber al menos un fallo.",
+            "en": "Two tests OK, including four invalid-input subcases. Using return value or 0 must produce at least one failure."
+          }
+        }
+      },
+      {
+        "title": {
+          "es": "Interpreta la evidencia de CI",
+          "en": "Interpret CI evidence"
+        },
+        "body": {
+          "es": [
+            "Supón que la revisión pide test, lint y build. Test aprobó, lint aprobó, build no se ejecutó: no conocemos el resultado de build y no se debe tratar como éxito. Si test falla, examina primero la evidencia concreta (caso esperado/obtenido) y corrige el código en una rama, sin eliminar la prueba para conseguir color verde.",
+            "Un check en verde de un commit anterior no certifica el nuevo cambio. Comprueba que todos los controles requeridos correspondan a la revisión evaluada. La política del equipo determina qué controles requerir y qué excepciones están autorizadas; nunca simules una aprobación."
+          ],
+          "en": [
+            "Suppose the review requires test, lint and build. Test passed, lint passed, build did not run: the build result is unknown and must not be treated as success. If tests fail, inspect specific evidence (expected versus actual) and fix code on a branch without deleting the test to get a green result.",
+            "A green check from an older commit does not certify the new change. Make sure all required checks correspond to the revision under review. Team policy determines required checks and authorized exceptions; never fabricate an approval."
+          ]
+        }
+      },
+      {
+        "title": {
+          "es": "Simulación de entrega y recuperación",
+          "en": "Delivery and recovery simulation"
+        },
+        "body": {
+          "es": [
+            "Para practicar en casa, ejecuta el proceso localmente y registra commit, controles, estado, hora y decisión. Un registro ficticio: revision B, lint aprobado, test aprobado, build aprobado, revisión pendiente. La CI pasó en este ejemplo, pero la integración sigue pendiente de revisión.",
+            "En un entorno real, si después de integrar surge un fallo de servicio, conserva registros, avisa al responsable y sigue el plan de recuperación aprobado. Revertir un cambio es otra modificación y también requiere pruebas; no ejecutes despliegues ni borres datos desde este microlab. Si usas GitHub Actions, consulta su documentación para configurar el workflow en un repositorio de prueba y confirma las cuotas antes de ejecutar trabajos alojados."
+          ],
+          "en": [
+            "To practice at home, run the process locally and record commit, checks, status, time and decision. Fictional record: revision B, lint passed, test passed, build passed, review pending. CI passed in this example, but merging still awaits review.",
+            "In a real environment, if an integrated change causes a service failure, preserve logs, notify the responsible person and follow the approved recovery plan. Reverting a change is another modification and requires testing too; never deploy or delete data from this microlab. If using GitHub Actions, consult its documentation to configure a workflow in a practice repository and check quotas before running hosted jobs."
+          ]
+        }
+      }
+    ],
+    "glossary": [
+      {
+        "term": {
+          "es": "CI",
+          "en": "CI"
+        },
+        "definition": {
+          "es": "Integración continua: controles automáticos repetidos sobre cambios de código.",
+          "en": "Continuous integration: repeated automated checks on code changes."
+        }
+      },
+      {
+        "term": {
+          "es": "Runner",
+          "en": "Runner"
+        },
+        "definition": {
+          "es": "Entorno que ejecuta tareas de un workflow.",
+          "en": "Environment that runs workflow tasks."
+        }
+      },
+      {
+        "term": {
+          "es": "Pull request",
+          "en": "Pull request"
+        },
+        "definition": {
+          "es": "Propuesta de cambios que puede revisarse antes de integrar.",
+          "en": "Proposed changes that can be reviewed before merging."
+        }
+      },
+      {
+        "term": {
+          "es": "Check requerido",
+          "en": "Required check"
+        },
+        "definition": {
+          "es": "Resultado cuya aprobación exige una regla configurada.",
+          "en": "A result that a configured rule requires to pass."
+        }
+      },
+      {
+        "term": {
+          "es": "Regresión",
+          "en": "Regression"
+        },
+        "definition": {
+          "es": "Fallo introducido en un comportamiento que antes funcionaba.",
+          "en": "A failure introduced into previously working behavior."
+        }
+      }
+    ],
+    "exercise": {
+      "question": {
+        "es": "La revisión B tiene tres controles en verde, pero corresponden a la revisión A. ¿Qué evidencia falta antes de decidir integrar B?",
+        "en": "Revision B shows three green checks, but they belong to revision A. What evidence is missing before deciding to merge B?"
+      },
+      "answer": {
+        "es": "Ejecuta o verifica los controles requeridos que correspondan a B, revisa sus resultados y el diff de B, documenta riesgos y recoge las aprobaciones exigidas por las reglas del equipo.",
+        "en": "Run or verify the required checks for B, review their results and B's diff, document risks and collect approvals required by team rules."
+      }
+    },
+    "sources": [
+      {
+        "title": "GitHub Actions quickstart",
+        "url": "https://docs.github.com/en/actions/get-started/quickstart",
+        "accessed": "2026-12-31"
+      },
+      {
+        "title": "GitHub token permissions",
+        "url": "https://docs.github.com/en/actions/tutorials/authenticate-with-github_token",
+        "accessed": "2026-12-31"
+      },
+      {
+        "title": "GitHub protected branches",
+        "url": "https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches",
+        "accessed": "2026-12-31"
+      },
+      {
+        "title": "Python unittest",
+        "url": "https://docs.python.org/3/library/unittest.html",
+        "accessed": "2026-12-31"
+      }
+    ]
   }
 ]

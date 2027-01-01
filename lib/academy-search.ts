@@ -3,6 +3,7 @@ import type {Language,Lesson,LessonCard} from "./academy"
 // Only index the localized glossary terms and a few curated aliases, not the
 // entire lesson body or glossary definitions.
 const aliases:Record<string,Record<Language,readonly string[]>>={
+ "automatizacion-ci-regresiones":{es:["integración continua"],en:["continuous integration"]},
  "ia-revision-contrato-api":{es:["inteligencia artificial","AI"],en:["artificial intelligence","IA"]},
  "cuentas-seguras-y-phishing":{
   es:["suplantación de identidad","doble factor","2FA"],
@@ -18,7 +19,7 @@ const aliases:Record<string,Record<Language,readonly string[]>>={
  },
 }
 
-const wholeWords=new Set(["ia","ai","mfa","csv","2fa"])
+const wholeWords=new Set(["ia","ai","mfa","csv","2fa","ci"])
 
 function normalize(value:string){
  return value.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase()

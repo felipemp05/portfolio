@@ -29,9 +29,12 @@ for(const lang of ['es','en']){
   assert.deepEqual(results(lang,lang==='es'?'inteligencia artificial':'artificial intelligence'),ai)
   assert.deepEqual(results(lang,lang==='es'?'MEDIANA':'MEDIAN'),['metricas-graficas-y-conclusiones'])
   assert.deepEqual(results(lang,'xqz-not-a-match'),[])
-  assert.equal(results(lang,'').length,15)
+  assert.equal(results(lang,'').length,17)
   assert.deepEqual(results(lang,'MFA phishing'),accounts)
   assert.deepEqual(results(lang,'MFA CSV'),[])
+  assert.deepEqual(results(lang,'LEFT JOIN'),['sql-relaciones-y-calidad'])
+  assert.deepEqual(results(lang,'CI'),['automatizacion-ci-regresiones'])
+  assert.deepEqual(results(lang,lang==='es'?'integración continua':'continuous integration'),['automatizacion-ci-regresiones'])
  })
 }
 test('catalog connects the same matcher and localized glossary index',()=>{

@@ -1,5 +1,68 @@
 [
   {
+    "id": "nodejs-27-alpha-06-20261230",
+    "category": "technology",
+    "date": "2026-12-30",
+    "title": {
+      "es": "Node.js 27 ofrece una versión de prueba para desarrolladores",
+      "en": "Node.js 27 offers a preview for developers"
+    },
+    "summary": {
+      "es": "El proyecto Node.js publicó la versión preliminar 27.0.0-alpha.0.6.0. Incluye soporte para File API y marca URLPattern y el objeto global navigator como estables dentro de esta versión de prueba. No es una versión recomendada para producción.",
+      "en": "The Node.js project released preview version 27.0.0-alpha.0.6.0. It adds File API support and classifies URLPattern and the global navigator object as stable within this preview. It is not recommended for production."
+    },
+    "why": {
+      "es": "Puedes explorar estas interfaces en una máquina virtual o copia separada del proyecto. Mantén la versión LTS (con soporte a largo plazo) de tus aplicaciones reales y comprueba las pruebas antes de cambiarla.",
+      "en": "Explore these interfaces in a virtual machine or separate project copy. Keep real applications on a supported long-term support (LTS) release and check their tests before upgrading."
+    },
+    "source": {
+      "title": "Node.js — v27.0.0-alpha.0.6.0 release notes",
+      "url": "https://nodejs.org/en/blog/release/v27.0.0-alpha.0.6.0"
+    }
+  },
+  {
+    "id": "google-testing-environment-20261229",
+    "category": "cybersecurity",
+    "date": "2026-12-29",
+    "title": {
+      "es": "Google informa de un incidente en un entorno de pruebas",
+      "en": "Google reports a testing environment security incident"
+    },
+    "summary": {
+      "es": "Google comunicó que entre el 24 y 25 de diciembre sufrió acceso externo no autorizado a un entorno de pruebas aislado. Según la empresa, se copiaron partes del código de Gemini 4 Hydrogen y Carbon; en el momento del comunicado no había indicios de acceso a datos de clientes, usuarios o entrenamiento. La investigación sigue abierta.",
+      "en": "Google reported unauthorized external access to an isolated testing environment on December 24 and 25. The company says code from Gemini 4 Hydrogen and Carbon was copied; at the time of the statement there was no indication of access to customer, user or training data. The investigation remains ongoing."
+    },
+    "why": {
+      "es": "Incluso los entornos de prueba necesitan permisos limitados, credenciales protegidas y registros de actividad. En el trabajo, si detectas un acceso inesperado, conserva las evidencias y notifícalo según el procedimiento de incidentes, sin investigar cuentas ajenas por tu cuenta.",
+      "en": "Even test environments need limited permissions, protected credentials and activity logs. At work, preserve evidence of unexpected access and report it through the incident procedure rather than investigating other people's accounts yourself."
+    },
+    "source": {
+      "title": "Google — Security Engineering and Google Cloud statement",
+      "url": "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/"
+    }
+  },
+  {
+    "id": "pgbadger-140-20261229",
+    "category": "opensource",
+    "date": "2026-12-29",
+    "title": {
+      "es": "pgBadger 14.0 mejora el análisis de registros de PostgreSQL",
+      "en": "pgBadger 14.0 improves PostgreSQL log analysis"
+    },
+    "summary": {
+      "es": "HexaCluster publicó el 29 de diciembre el anuncio de pgBadger 14.0, lanzado el día 26. Esta herramienta abierta transforma los registros de PostgreSQL en informes de actividad. La actualización añade informes de auditoría pgAudit, historial de consultas y filtros por base de datos, usuario y aplicación.",
+      "en": "HexaCluster published its announcement of pgBadger 14.0 on December 29, following the release on December 26. This open tool turns PostgreSQL logs into activity reports. The update adds pgAudit reporting, query history, and filters for database, user and application."
+    },
+    "why": {
+      "es": "Con registros ficticios, busca las consultas que más tiempo consumen y distingue frecuencia de duración. No subas archivos de registros reales a repositorios públicos: pueden contener identificadores o datos sensibles. Si ya usas sus informes incrementales, revisa la guía de migración.",
+      "en": "Using fictional logs, identify time-consuming queries and distinguish frequency from duration. Do not upload real logs to public repositories: they can contain identifiers or sensitive data. If you already use incremental reports, read the migration guidance."
+    },
+    "source": {
+      "title": "PostgreSQL.org — pgBadger v14.0 release announcement",
+      "url": "https://www.postgresql.org/about/news/pgbadger-v140-has-been-released-3506/"
+    }
+  },
+  {
     "id": "numpy-260-20261228",
     "category": "opensource",
     "date": "2026-12-28",
@@ -21,108 +84,45 @@
     }
   },
   {
-    "id": "gemini-helium-20261218",
-    "category": "ai",
-    "date": "2026-12-18",
-    "title": {
-      "es": "Google presenta Gemini Helium para tareas de alta frecuencia",
-      "en": "Google introduces Gemini Helium for high-volume tasks"
-    },
-    "summary": {
-      "es": "Google presentó un modelo de IA orientado a realizar tareas frecuentes y flujos de varios pasos con mayor eficiencia. Su anuncio describe usos como correcciones puntuales de código, clasificación de documentos y automatización; el despliegue comenzó en Gemini, Google AI Studio y su API.",
-      "en": "Google introduced an AI model designed to handle frequent tasks and multi-step workflows more efficiently. Its announcement describes uses such as targeted code fixes, document classification and automation; rollout began in Gemini, Google AI Studio and the API."
-    },
-    "why": {
-      "es": "Un modelo adecuado para una tarea repetitiva no tiene que ser el más grande. Mide la calidad, el tiempo y el coste con tus propios ejemplos de prueba antes de confiarle una automatización real.",
-      "en": "The right model for a repeated task does not have to be the largest. Measure quality, speed and cost using your own test examples before entrusting it with a real automation."
-    },
-    "source": {
-      "title": "Google — Introducing Gemini Helium",
-      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/"
-    }
-  },
-  {
-    "id": "nodejs-security-26151-20261217",
-    "category": "cybersecurity",
-    "date": "2026-12-17",
-    "title": {
-      "es": "Node.js 26.15.1 corrige un fallo crítico de seguridad",
-      "en": "Node.js 26.15.1 fixes a critical security issue"
-    },
-    "summary": {
-      "es": "El proyecto Node.js publicó la versión 26.15.1 con una corrección crítica en el componente que interpreta JSON, un formato habitual para intercambiar datos entre aplicaciones. El aviso oficial confirma que las versiones anteriores de la rama 26.x están afectadas, pero no las ramas 22 y 24 por este fallo concreto.",
-      "en": "The Node.js project released version 26.15.1 with a critical fix in the component that reads JSON, a common data exchange format. The official advisory confirms that earlier versions of the 26.x line are affected but the 22 and 24 lines are not affected by this specific issue."
-    },
-    "why": {
-      "es": "Si gestionas un servicio con Node.js 26, comprueba la versión con node --version y aplica la actualización oficial a 26.15.1 o posterior; reinicia los servicios actualizados. En un entorno de trabajo, coordina el cambio con el responsable autorizado y sus pruebas de recuperación.",
-      "en": "If you manage a Node.js 26 service, check the version with node --version, apply the official update to 26.15.1 or later, and restart updated services. In a work environment, coordinate the change with the authorized maintainer and their recovery tests."
-    },
-    "source": {
-      "title": "Node.js — official security advisory (CVE-2026-143945)",
-      "url": "https://nodejs.org/en/blog/vulnerability/december-2026-json-parse-vulnerability"
-    }
-  },
-  {
-    "id": "vscode-1151-20261215",
-    "category": "technology",
-    "date": "2026-12-15",
-    "title": {
-      "es": "VS Code 1.151 mejora el trabajo remoto y las automatizaciones",
-      "en": "VS Code 1.151 improves remote work and automation"
-    },
-    "summary": {
-      "es": "La actualización estable de Visual Studio Code añade una forma de continuar sesiones de agentes de desarrollo desde otros dispositivos mediante GitHub Environments. También introduce en vista previa la administración remota de tareas repetitivas y su ejecución programada sin un cliente conectado, mientras el equipo anfitrión permanezca activo.",
-      "en": "The stable Visual Studio Code update adds a way to continue development agent sessions from other devices using GitHub Environments. It also introduces preview features for remote management of recurring tasks and scheduled runs without a connected client, provided the host computer remains operational."
-    },
-    "why": {
-      "es": "Las automatizaciones pueden ayudar a repetir revisiones y pruebas de código. Configúralas primero en un proyecto de ejemplo, con permisos mínimos y revisando sus registros; las funciones en vista previa todavía pueden cambiar.",
-      "en": "Automation can help repeat code reviews and tests. Set it up first in a sample project with minimal permissions and review its logs; preview features may still change."
-    },
-    "source": {
-      "title": "Microsoft — Visual Studio Code 1.151 release notes",
-      "url": "https://code.visualstudio.com/updates/v1_151"
-    }
-  },
-  {
-    "id": "gpt63-astra-20261211",
-    "category": "ai",
-    "date": "2026-12-11",
-    "title": {
-      "es": "GPT-6.3 Astra llega a la API para tareas de desarrollo e investigación",
-      "en": "GPT-6.3 Astra arrives in the API for development and research"
-    },
-    "summary": {
-      "es": "OpenAI anunció GPT-6.3 Astra en su API, orientado a programación, análisis e investigación complejos. Una API es una interfaz que permite que tu programa se comunique con otro servicio, sin tener que utilizar manualmente su página web.",
-      "en": "OpenAI announced GPT-6.3 Astra in its API for demanding coding, analysis and research. An API is an interface that lets your program communicate with another service without manually using its website."
-    },
-    "why": {
-      "es": "Puedes usar IA para proponer cambios en un programa o ayudar a entender código. Comprueba el resultado con pruebas y documentación, no envíes claves ni información personal y revisa los límites y costes de la API antes de integrarla.",
-      "en": "You can use AI to propose program changes or help explain code. Check results against tests and documentation, never share credentials or personal data, and review API limits and costs before integrating it."
-    },
-    "source": {
-      "title": "OpenAI — Model Release Notes, December 11, 2026",
-      "url": "https://help.openai.com/en/articles/9624314-model-release-notes"
-    }
-  },
-  {
-    "id": "godot-48-20261210",
+    "id": "rust-11010-20261224",
     "category": "opensource",
-    "date": "2026-12-10",
+    "date": "2026-12-24",
     "title": {
-      "es": "Godot 4.8 estable: un motor libre para crear videojuegos",
-      "en": "Godot 4.8 stable: an open-source engine for making games"
+      "es": "Rust 1.101 incorpora opciones para compilaciones reproducibles",
+      "en": "Rust 1.101 adds options for reproducible builds"
     },
     "summary": {
-      "es": "El proyecto Godot publicó su versión estable 4.8, con nuevas funciones y mejoras de rendimiento y facilidad de uso. Un motor de videojuegos es el conjunto de herramientas que ayuda a dibujar escenas, gestionar objetos, reproducir audio y controlar interacciones sin construir todo desde cero.",
-      "en": "The Godot project published stable version 4.8, adding features as well as usability and performance improvements. A game engine is a collection of tools that help render scenes, manage objects, play audio and control interactions without building everything from scratch."
+      "es": "La versión estable 1.101.0 de Rust incluye una opción de Cargo, trim-paths, para evitar ciertas rutas absolutas en archivos compilados. También permite seleccionar el perfil de compilación predeterminado; un perfil define ajustes como el nivel de optimización.",
+      "en": "Rust's stable 1.101.0 release adds Cargo's trim-paths setting to avoid certain absolute paths in compiled artifacts. It also allows a default build profile to be chosen; profiles define settings such as the optimization level."
     },
     "why": {
-      "es": "Es un buen repositorio para explorar el código y aprender cómo funciona un proyecto de videojuegos comunitario. Si ya tienes un juego, prueba el motor en una copia o rama independiente antes de migrarlo.",
-      "en": "It is a useful repository for exploring the source and learning how a community game engine works. If you already have a game, test the engine on a separate copy or branch before migrating it."
+      "es": "Reducir las rutas locales puede ayudar a que dos compilaciones realizadas en equipos distintos sean más parecidas y a no exponer el nombre de usuario del equipo. Prueba la configuración en un proyecto de ejemplo y comprueba los símbolos de depuración si los necesitas.",
+      "en": "Removing local paths can help builds on different computers produce more similar results and avoid exposing machine usernames. Try the settings in a sample project and verify debugging symbols if you need them."
     },
     "source": {
-      "title": "Godot Engine repository — 4.8-stable release",
-      "url": "https://github.com/godotengine/godot/releases/tag/4.8-stable"
+      "title": "Rust Release Team — Rust 1.101.0",
+      "url": "https://blog.rust-lang.org/2026/12/24/Rust-1.101.0/"
+    }
+  },
+  {
+    "id": "claude-56-20261221",
+    "category": "ai",
+    "date": "2026-12-21",
+    "title": {
+      "es": "Anthropic anuncia Claude Opus y Sonnet 5.6",
+      "en": "Anthropic announces Claude Opus and Sonnet 5.6"
+    },
+    "summary": {
+      "es": "Anthropic presentó Claude Opus 5.6 y Sonnet 5.6 para programación, análisis y diseño. Según su anuncio, Opus mejora en tareas visuales y Sonnet pasa a ser el modelo predeterminado del plan gratuito en claude.ai. El proveedor también describe restricciones para tareas de alto riesgo.",
+      "en": "Anthropic introduced Claude Opus 5.6 and Sonnet 5.6 for coding, analysis and design. Its announcement reports visual-task improvements in Opus and makes Sonnet the default model on claude.ai's free plan. The provider also describes restrictions on high-risk tasks."
+    },
+    "why": {
+      "es": "Para elegir una herramienta de IA, prueba el mismo ejercicio con ejemplos inventados y comprueba si el código funciona, explica sus decisiones y respeta los requisitos. Un anuncio del proveedor no garantiza el resultado en tu propio proyecto.",
+      "en": "When choosing an AI tool, test the same exercise with fictional examples and check whether its code runs, explains its decisions and respects requirements. A provider announcement does not guarantee results on your own project."
+    },
+    "source": {
+      "title": "Anthropic — Claude Opus 5.6 and Claude Sonnet 5.6 announcement",
+      "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6"
     }
   }
 ]

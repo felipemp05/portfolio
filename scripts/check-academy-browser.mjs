@@ -5,6 +5,8 @@ const base=process.env.ACADEMY_BASE_URL || 'http://127.0.0.1:41758'
 const screenshotDir=process.env.ACADEMY_SCREENSHOT_DIR
 const lessons=JSON.parse(fs.readFileSync(new URL('../content/academy-lessons.json',import.meta.url),'utf8'))
 const browser=await chromium.launch({executablePath:process.env.CHROMIUM_EXECUTABLE || undefined,headless:true,args:['--no-sandbox','--disable-dev-shm-usage']})
+const pathCategories=['cybersecurity','automation','data','prompts','applied-ai']
+const topicCount=j=>lessons.filter(l=>l.category===pathCategories[j]).length
 const results={checks:0,errors:[],routes:[],screenshots:[]}
 function ok(condition,label){assert.ok(condition,label);results.checks++}
 const ctx=await browser.newContext({viewport:{width:1440,height:960},locale:'es-CO',reducedMotion:'reduce'})
@@ -65,11 +67,11 @@ for(const lang of ['es','en']){
   ok(targets,'44px min controls')
   const buttons=page.locator('.academy-path-heading button')
   await buttons.nth(0).focus();await page.keyboard.press('Enter')
-  ok(await page.locator('.academy-path-lesson:visible').count()===3,'keyboard opens three lessons')
+  ok(await page.locator('.academy-path-lesson:visible').count()===topicCount(0),'keyboard opens all lessons in category')
   ok(await buttons.nth(0).getAttribute('aria-expanded')==='true','first expanded')
   for(let j=1;j<5;j++){
    await buttons.nth(j).click()
-   ok(await page.locator('.academy-path-lesson:visible').count()===3,'only chosen category shows '+j)
+   ok(await page.locator('.academy-path-lesson:visible').count()===topicCount(j),'only chosen category shows '+j)
    ok(await buttons.nth(j-1).getAttribute('aria-expanded')==='false','other category closes')
   }
   await buttons.nth(4).click()
@@ -90,6 +92,8 @@ for(const lang of ['es','en']){
   ok(await hit.getAttribute('aria-expanded')==='true','search group reopens')
   if(w===390){
    for(const [term,slugs] of [
+    ['CI',['automatizacion-ci-regresiones']],
+    ['LEFT JOIN',['sql-relaciones-y-calidad']],
     ['MFA',['cuentas-seguras-y-phishing']],
     ['phishing',['cuentas-seguras-y-phishing']],
     ['CSV',['automatizacion-datos-confiables','primeros-datos-tablas-csv']],
@@ -157,7 +161,7 @@ for(const lang of ['es','en']){
  await page.locator('.academy-path-lesson:visible a').first().click()
  await page.waitForURL('**'+path+'/'+lessons[0].slug)
  ok(await page.locator('#microlab').count()===1,'lesson entry via topic path')
- const correct=[1,2,0,1,2,0,1,2,0,1,1,0,1,1,2]
+ const correct=[1,2,0,1,2,0,1,2,0,1,1,0,1,1,2,1,2]
  for(let i=0;i<lessons.length;i++){
   const l=lessons[i],route=path+'/'+l.slug
   await page.goto(base+route);await page.waitForSelector('#microlab')
@@ -184,7 +188,7 @@ for(const lang of ['es','en']){
   if(i===6){const checks=lab.locator('input[type=checkbox]');for(let k=0;k<4;k++)await checks.nth(k).check();ok((await lab.locator('.academy-prompt').textContent()).includes('4/4'),'all prompt parts')}
   if(i===7){await lab.locator('.academy-inline-buttons button').nth(0).click();ok((await lab.locator('.academy-preview').textContent()).includes('75%'),'version A');await lab.locator('.academy-inline-buttons button').nth(1).click();ok((await lab.locator('.academy-preview').textContent()).includes('100%'),'version B')}
   if(i>=8&&i<10){await lab.locator('.academy-inline-buttons button').nth(0).click();await lab.locator('.academy-action').click();ok((await lab.locator('.academy-preview').textContent()).includes(i===8?'2/3':'4/5'),'bad fix catches test');await lab.locator('.academy-inline-buttons button').nth(1).click();await lab.locator('.academy-action').click();ok((await lab.locator('.academy-preview').textContent()).includes(i===8?'3/3':'5/5'),'right fix passes')}
-  if(i>=10){const picks=[[1,0,2],[0,1,2],[1,2,0],[0,1,2],[1,2,0]][i-10],cases=lab.locator('fieldset');ok(await cases.count()===3,'three technical cases');ok(await lab.locator('.academy-action').isDisabled(),'incomplete technical run blocked');for(let j=0;j<3;j++){const radio=cases.nth(j).locator('input').nth((picks[j]+1)%3);await radio.check();ok(await radio.isChecked(),'selected wrong fixture');}await lab.locator('.academy-action').click();ok((await lab.locator('[role=status]').textContent()).includes('0/3'),'wrong technical case feedback '+l.slug);for(let j=0;j<3;j++){const radio=cases.nth(j).locator('input').nth(picks[j]);await radio.check();ok(await radio.isChecked(),'selected correct fixture');}await lab.locator('.academy-action').click();ok((await lab.locator('[role=status]').textContent()).includes('3/3'),'correct technical case feedback '+l.slug);await page.setViewportSize({width:320,height:844});await overflow(lang+' applied technical 320');await page.setViewportSize({width:390,height:844});}
+  if(i>=10){const picks=[[1,0,2],[0,1,2],[1,2,0],[0,1,2],[1,2,0],[1,2,0],[2,0,1]][i-10],cases=lab.locator('fieldset');ok(await cases.count()===3,'three technical cases');ok(await lab.locator('.academy-action').isDisabled(),'incomplete technical run blocked');for(let j=0;j<3;j++){const radio=cases.nth(j).locator('input').nth((picks[j]+1)%3);await radio.check();ok(await radio.isChecked(),'selected wrong fixture');}await lab.locator('.academy-action').click();ok((await lab.locator('[role=status]').textContent()).includes('0/3'),'wrong technical case feedback '+l.slug);for(let j=0;j<3;j++){const radio=cases.nth(j).locator('input').nth(picks[j]);await radio.check();ok(await radio.isChecked(),'selected correct fixture');}await lab.locator('.academy-action').click();ok((await lab.locator('[role=status]').textContent()).includes('3/3'),'correct technical case feedback '+l.slug);await page.setViewportSize({width:320,height:844});await overflow(lang+' applied technical 320');await page.setViewportSize({width:390,height:844});}
   if(screenshotDir&&lang==='es'&&i===5){await page.locator('#microlab').screenshot({path:screenshotDir+'/academy-interactive-390.png'});results.screenshots.push('academy-interactive-390.png')}
   await page.locator('.academy-reset').click();ok(await quiz.evaluateAll(nodes=>nodes.every(n=>n.getAttribute('aria-pressed')==='false')),'quiz reset')
   ok(await page.locator('.academy-quiz .academy-feedback').textContent()==='','feedback reset')

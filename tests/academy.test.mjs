@@ -7,10 +7,13 @@ const news=JSON.parse(read('content/academy-news.json'))
 const categories=['cybersecurity','automation','data','prompts','applied-ai']
 const locales=['es','en']
 const bilingual=(field)=>{for(const locale of locales)assert.ok(typeof field[locale]==='string'&&field[locale].trim().length>0)}
-test('initial edition has 15 complete lessons and three per topic',()=>{
- assert.equal(lessons.length,15)
- assert.equal(new Set(lessons.map(l=>l.slug)).size,15)
- for(const category of categories)assert.equal(lessons.filter(l=>l.category===category).length,3)
+test('edition has 17 complete lessons and progressive topic paths',()=>{
+ assert.equal(lessons.length,17)
+ assert.equal(new Set(lessons.map(l=>l.slug)).size,17)
+ for(const category of categories)assert.equal(lessons.filter(l=>l.category===category).length,['automation','data'].includes(category)?4:3)
+ assert.equal(lessons.at(-2).slug,'sql-relaciones-y-calidad')
+ assert.equal(lessons.at(-1).slug,'automatizacion-ci-regresiones')
+ for(const category of categories){const path=lessons.filter(l=>l.category===category);assert.ok(path.slice(0,2).every(l=>!l.level));assert.ok(path.slice(2).every(l=>l.level==='applied'))}
  for(const lesson of lessons){
   assert.match(lesson.slug,/^[a-z0-9]+(?:-[a-z0-9]+)*$/);assert.ok(lesson.minutes>=5);bilingual(lesson.title);bilingual(lesson.summary)
   assert.ok(lesson.sections.length>=4)
@@ -30,9 +33,18 @@ test('each lesson has accessible interactive practice and a distinct quiz',()=>{
  assert.match(practice,/role="status"/);assert.match(practice,/aria-pressed/);assert.doesNotMatch(practice,/fetch\(|localStorage|eval\(|new Function/)
 })
 test('dated curated bulletin has six unique sourced items and all four categories',()=>{
+ const component=read('components/academy/news.tsx')
+ const edition=component.match(/const NEWS_EDITION_DATE="(\d{4}-\d{2}-\d{2})"/)?.[1]
+ assert.equal(edition,'2026-12-31');assert.match(component,/dateTime=\{NEWS_EDITION_DATE\}/)
  assert.equal(news.length,6);assert.equal(new Set(news.map(n=>n.id)).size,6)
+ assert.equal(new Set(news.map(n=>n.source.url)).size,6)
+ assert.deepEqual(news.map(n=>n.date),[...news.map(n=>n.date)].sort().reverse())
+ const archived=JSON.parse(read('content/academy-news-archive-2026-12-30.json'))
+ assert.equal(archived.length,6)
+ const originalIds=new Set(archived.map(n=>n.id))
+ assert.equal(news.filter(n=>!originalIds.has(n.id)).length,5)
  for(const category of ['ai','cybersecurity','technology','opensource'])assert.ok(news.some(n=>n.category===category))
- for(const item of news){assert.match(item.date,/^2026-12-\d{2}$/);assert.ok(item.date<='2026-12-30');bilingual(item.title);bilingual(item.summary);bilingual(item.why);assert.equal(new URL(item.source.url).protocol,'https:');assert.ok(item.source.title)}
+ for(const item of news){assert.match(item.date,/^2026-12-\d{2}$/);assert.ok(item.date<=edition);bilingual(item.title);bilingual(item.summary);bilingual(item.why);assert.equal(new URL(item.source.url).protocol,'https:');assert.ok(item.source.title)}
 })
 
 test('learning, projects and news have distinct route navigation and static lesson links',()=>{
